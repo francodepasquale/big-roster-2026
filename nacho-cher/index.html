@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#efe7db">
+  <title>El aroma de tus 15 · BIG × CHER</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="BIG × CHER con Nacho Mer: que el aroma de los 15 de miles de cumpleañeras sea CHER.">
+  <meta property="og:title" content="El aroma de tus 15 · BIG × CHER">
+  <meta property="og:description" content="En cada fiesta de 15, Nacho Mer le regala a la cumpleañera un kit CHER. Así se ve la propuesta.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script type="module" src="app.js?v=1"></script>
+</head>
+<body class="is-cargando sin-barra">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="tt-corazon" viewBox="0 0 48 48"><path d="M24 41.5c-.7 0-1.4-.3-2-.8C14 33.8 5 27 5 17.8 5 12 9.4 7.5 15 7.5c3.6 0 6.8 1.8 9 4.7 2.2-2.9 5.4-4.7 9-4.7 5.6 0 10 4.5 10 10.3C43 27 34 33.8 26 40.7c-.6.5-1.3.8-2 .8z"/></symbol>
+    <symbol id="tt-comentario" viewBox="0 0 48 48"><path d="M24 6C13.5 6 5 13.3 5 22.4c0 5.3 2.9 10 7.4 13l-1.3 5.8c-.2.9.7 1.6 1.5 1.2l7-3.4c1.4.3 2.9.4 4.4.4 10.5 0 19-7.3 19-16.4S34.5 6 24 6zm-9.5 19a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2zm9.5 0a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2zm9.5 0a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></symbol>
+    <symbol id="tt-guardar" viewBox="0 0 48 48"><path d="M12 5h24c1.7 0 3 1.3 3 3v34.2c0 1.2-1.4 1.9-2.4 1.2L24 34.6l-12.6 8.8c-1 .7-2.4 0-2.4-1.2V8c0-1.7 1.3-3 3-3z"/></symbol>
+    <symbol id="tt-compartir" viewBox="0 0 48 48"><path d="M27 8.3c0-1.3 1.5-2 2.5-1.2l15 12.4c.8.7.8 1.9 0 2.6l-15 12.4c-1 .8-2.5.1-2.5-1.2V27c-9.6 0-16.3 2.6-21.2 9.4-.5.7-1.6.3-1.5-.6C5.8 24.4 13.5 16.8 27 15.6V8.3z"/></symbol>
+    <symbol id="tt-nota" viewBox="0 0 24 24"><path d="M19 3.5v11.2a3.3 3.3 0 1 1-1.8-2.9V7.2l-8 1.9v7.6a3.3 3.3 0 1 1-1.8-2.9V6.2c0-.5.3-.9.8-1l9.9-2.3c.5-.1.9.2.9.6z"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 48 48"><path d="M15 9.6c0-1.6 1.7-2.5 3-1.7l21.2 14.4c1.2.8 1.2 2.6 0 3.4L18 40.1c-1.3.8-3-.1-3-1.7V9.6z"/></symbol>
+    <symbol id="red-tiktok" viewBox="0 0 48 48"><path d="M34 6c.6 4.6 3.6 7.8 8 8.2v6.3c-2.9.1-5.6-.8-8-2.4v12.6C34 38.7 28.6 44 22 44S10 38.7 10 32.1c0-6.9 5.9-12.4 13-11.8v6.5c-3.3-.8-6.4 1.7-6.4 5.2 0 2.9 2.4 5.3 5.4 5.3s5.4-2.4 5.4-5.3V6h6.6z"/></symbol>
+    <symbol id="red-instagram" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M15 5h18a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10H15A10 10 0 0 1 5 33V15A10 10 0 0 1 15 5zm0 4a6 6 0 0 0-6 6v18a6 6 0 0 0 6 6h18a6 6 0 0 0 6-6V15a6 6 0 0 0-6-6H15zm9 6a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm10.5-7a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></symbol>
+    <symbol id="red-youtube" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M44 15.5c-.5-2-2-3.5-4-4C36.4 10.5 24 10.5 24 10.5s-12.4 0-16 1c-2 .5-3.5 2-4 4-1 3.6-1 8.5-1 8.5s0 4.9 1 8.5c.5 2 2 3.5 4 4 3.6 1 16 1 16 1s12.4 0 16-1c2-.5 3.5-2 4-4 1-3.6 1-8.5 1-8.5s0-4.9-1-8.5zM20 30.5v-13l10.8 6.5L20 30.5z"/></symbol>
+    <symbol id="ic-publico" viewBox="0 0 48 48"><path d="M17 23a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zm15.5 1a6 6 0 1 1 0-12 6 6 0 0 1 0 12zM4 38.5C4 31.6 9.8 27 17 27s13 4.6 13 11.5c0 1.4-1.1 2.5-2.5 2.5h-21C5.1 41 4 39.9 4 38.5zm29.5 2.5c.3-.8.5-1.6.5-2.5 0-3.6-1.4-6.8-3.8-9.1.8-.2 1.6-.3 2.4-.3 5.8 0 11.4 3.6 11.4 9.4 0 1.4-1.1 2.5-2.5 2.5h-8z"/></symbol>
+    <symbol id="ic-frasco" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M17 4h14v9h-3v4h3.5L38 23.5V40a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V23.5L16.5 17H20v-4h-3V4zm4 3v3h6V7h-6zm-1.5 21h9v8h-9v-8z"/></symbol>
+    <symbol id="ic-charla" viewBox="0 0 48 48"><path d="M24 4a8 8 0 0 1 8 8v10a8 8 0 0 1-16 0V12a8 8 0 0 1 8-8zm-13 17.5a2 2 0 0 1 2 2c0 6 4.9 10.5 11 10.5s11-4.5 11-10.5a2 2 0 0 1 4 0c0 7.5-5.7 13.5-13 14.4V41h5a2 2 0 0 1 0 4H17a2 2 0 0 1 0-4h5v-3.1c-7.3-.9-13-6.9-13-14.4a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="ic-splash" viewBox="0 0 48 48"><path d="M19 4h10a2 2 0 0 1 2 2v5h-14V6a2 2 0 0 1 2-2zm-3 10h16a2 2 0 0 1 2 2v24a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V16a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="ic-cofre" viewBox="0 0 48 48"><path d="M6 12a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3v6H6v-6zm2 9h32v18a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V21zm11 4a2 2 0 0 0 0 4h10a2 2 0 0 0 0-4H19z"/></symbol>
+    <symbol id="ic-labial" viewBox="0 0 48 48"><path d="M20 4h8a2 2 0 0 1 2 2v14H18V6a2 2 0 0 1 2-2zm-5 19h18a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H15a2 2 0 0 1-2-2V25a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="ic-regalo" viewBox="0 0 48 48"><path d="M17.5 5c3 0 5.3 2.3 6.5 5.3C25.2 7.3 27.5 5 30.5 5a5.5 5.5 0 0 1 4.7 8.4H40a3 3 0 0 1 3 3V21a2 2 0 0 1-2 2H26v-9.6h-4V23H7a2 2 0 0 1-2-2v-4.6a3 3 0 0 1 3-3h4.8A5.5 5.5 0 0 1 17.5 5zm0 4a1.5 1.5 0 0 0 0 3h3.6c-.8-1.8-2-3-3.6-3zm13 0c-1.6 0-2.8 1.2-3.6 3h3.6a1.5 1.5 0 0 0 0-3zM8 26h14v17H11a3 3 0 0 1-3-3V26zm18 0h14v14a3 3 0 0 1-3 3H26V26z"/></symbol>
+    <symbol id="ic-spray" viewBox="0 0 48 48"><path d="M10 14h10v6h2a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4h2v-6zm22-3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm8-4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm0 8a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm-8 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm8 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM12 6h6v5h-6V6z"/></symbol>
+    <symbol id="ic-luna" viewBox="0 0 48 48"><path d="M27.5 5.2c-1.4-.2-2.1 1.4-1.2 2.4A14 14 0 0 1 12.7 30c-1.2-.3-2.2.9-1.6 2A18.5 18.5 0 1 0 27.5 5.2z"/></symbol>
+    <symbol id="ic-reloj" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M24 4a20 20 0 1 1 0 40 20 20 0 0 1 0-40zm0 7a2 2 0 0 0-2 2v11.8c0 .6.3 1.2.8 1.6l7 5a2 2 0 1 0 2.4-3.2L26 23.8V13a2 2 0 0 0-2-2z"/></symbol>
+    <symbol id="ic-verificada" viewBox="0 0 48 48"><path d="M20.6 4.9a5 5 0 0 1 6.8 0l2.4 2.2 3.3-.3a5 5 0 0 1 5.4 4.1l.6 3.2 2.8 1.8a5 5 0 0 1 1.6 6.6L42 25.4l.7 3.2a5 5 0 0 1-3 5.9l-3 1.3-1.3 3a5 5 0 0 1-5.9 3l-3.2-.7-2.9 1.6a5 5 0 0 1-6.6-1.6l-1.8-2.8-3.2-.6A5 5 0 0 1 7.6 32l.3-3.3-2.2-2.4a5 5 0 0 1 0-6.8l2.2-2.4-.3-3.3a5 5 0 0 1 4.1-5.4l3.2-.6 1.8-2.8a5 5 0 0 1 4-2.2zm11.2 13.4a2 2 0 0 0-2.8.1l-7.4 8-3.2-3.2a2 2 0 1 0-2.8 2.8l4.7 4.7a2 2 0 0 0 2.9-.1l8.8-9.5a2 2 0 0 0-.2-2.8z"/></symbol>
+    <symbol id="flecha" viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="chevron" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <div class="estudio" aria-hidden="true"><img class="estudio__plano" src="assets/productos/onyx-100.webp" alt="" width="1024" height="1538" loading="lazy" decoding="async"></div>
+  <canvas class="tres" aria-hidden="true"></canvas>
+
+  <div class="cargador" role="status" aria-live="polite">
+    <div class="cargador__frasco" aria-hidden="true">
+      <svg viewBox="0 0 160 220">
+        <defs>
+          <clipPath id="vidrio-carga"><path d="M44 92 L60 76 H100 L116 92 V182 L100 198 H60 L44 182 Z"/></clipPath>
+          <linearGradient id="jugo-carga" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6c79a"/>
+            <stop offset="1" stop-color="#d98b4f"/>
+          </linearGradient>
+        </defs>
+        <rect class="cargador__tapa" x="60" y="8" width="40" height="40" rx="3"/>
+        <rect class="cargador__hueco" x="68" y="16" width="24" height="24" rx="1.5"/>
+        <rect class="cargador__cuello" x="66" y="50" width="28" height="24" rx="2"/>
+        <g clip-path="url(#vidrio-carga)">
+          <rect class="cargador__fondo" x="40" y="70" width="80" height="132"/>
+          <rect class="cargador__jugo" x="40" y="198" width="80" height="132"/>
+        </g>
+        <path class="cargador__vidrio" d="M44 92 L60 76 H100 L116 92 V182 L100 198 H60 L44 182 Z"/>
+        <rect class="cargador__mono" x="69" y="112" width="22" height="34" rx="1"/>
+      </svg>
+      <p class="cargador__n">0</p>
+    </div>
+    <button class="activar" type="button" data-activar-sonido><span class="activar__ondas" aria-hidden="true"><i></i><i></i><i></i></span><span class="activar__texto">Activar sonido</span></button>
+    <p class="sr-only">Cargando la propuesta</p>
+  </div>
+
+  <header class="barra">
+    <a class="lockup" href="#inicio" aria-label="BIG × CHER, volver al inicio" data-ir="inicio">
+      <img class="lockup__big" src="assets/img/big-isologo.svg" alt="" width="98" height="109">
+      <span class="lockup__x" aria-hidden="true">×</span>
+      <span class="logo-cher lockup__cher" aria-hidden="true"></span>
+    </a>
+    <div class="isla-caja">
+      <button class="isla" type="button" aria-label="Abrir el índice" aria-expanded="false" aria-controls="indice">
+        <span class="isla__capitulo">Portada</span>
+        <span class="isla__gotas" aria-hidden="true"></span>
+      </button>
+      <nav class="indice" id="indice" aria-label="Índice" inert aria-hidden="true"></nav>
+    </div>
+    <button class="sonido" type="button" aria-pressed="true" aria-label="Sonido">
+      <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+  </header>
+  <div class="indice-fondo" hidden></div>
+
+  <div class="escenario">
+
+    <section class="capa frasco" aria-label="El primer spray">
+      <button class="frasco__tocar" type="button" aria-label="Perfumar"></button>
+    </section>
+
+    <section class="capa portada" aria-labelledby="t-portada">
+      <div class="recuadro portada__tarjeta">
+        <div class="recuadro__panel portada__panel">
+          <h1 id="t-portada" class="portada__titulo" aria-label="El aroma de tus 15 es CHER.">
+            <span class="l" aria-hidden="true"><span>El aroma</span></span>
+            <span class="l" aria-hidden="true"><span>de tus 15</span></span>
+            <span class="l" aria-hidden="true"><span>es <span class="logo-cher portada__cher"></span></span></span>
+          </h1>
+          <p class="texto portada__texto">Cada fin de semana, Nacho Mer se escapa un rato de la pista con la cumpleañera para charlar a cámara y hacerle un regalo. Queremos que ese regalo sea un kit CHER.</p>
+        </div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i>Con Nacho Mer</span>
+          <button class="boton-pill" type="button" data-siguiente>Ver la propuesta<svg aria-hidden="true"><use href="#flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="capa idea" aria-labelledby="t-idea">
+      <div class="recuadro idea__tarjeta">
+        <div class="recuadro__cabeza"><h2 id="t-idea" class="titulo"><span class="l"><span>Los 15 se viven una noche.</span></span><span class="l"><span>El perfume la trae de vuelta.</span></span></h2></div>
+        <div class="recuadro__panel idea__panel">
+          <p class="idea__insight">A los 15 ya tienen perfumes. Lo que no tienen es <b>el perfume de esa noche.</b></p>
+          <ul class="filas idea__filas">
+            <li class="fila"><span class="icono-caja"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-charla"/></svg></span><p class="fila__titulo">Nacho se lleva a la cumpleañera y a su mejor amiga a charlar a cámara</p></li>
+            <li class="fila"><span class="icono-caja"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-regalo"/></svg></span><p class="fila__titulo">Le pregunta qué perfume usa y le regala un kit CHER</p></li>
+            <li class="fila"><span class="icono-caja"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-spray"/></svg></span><p class="fila__titulo">Se perfuma, perfuma a su amiga y vuelve a la pista oliendo a CHER</p></li>
+          </ul>
+        </div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i>Cada vez que se ponga CHER, vuelve a sus 15</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="capa alcance" aria-labelledby="t-alcance">
+      <div class="recuadro alcance__total">
+        <div class="recuadro__cabeza"><h2 id="t-alcance" class="titulo"><span class="l"><span><b class="cifra" data-cifra="4.6" data-formato="millones">4,6 M</b></span></span><span class="l"><span>de seguidores.</span></span></h2></div>
+        <div class="alcance__redes"></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i>Chicas en la misma edad que la clienta de CHER</span>
+        </div>
+      </div>
+      <div class="recuadro alcance__por">
+        <div class="recuadro__cabeza"><p class="recuadro__titulo">Por qué funciona</p></div>
+        <ul class="recuadro__panel filas alcance__razones"></ul>
+        <div class="recuadro__pie">
+          <span class="estado alcance__prueba"><i></i></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="capa nacho" aria-labelledby="t-nacho">
+      <div class="recuadro nacho__tarjeta">
+        <div class="nacho__grid">
+          <div class="recuadro__panel nacho__foto-panel">
+            <div class="nacho__foto"><img src="assets/fotos/nacho-rosa.webp" alt="Nacho Mer" width="900" height="1400" decoding="async"></div>
+            <p class="nacho__bio mano">«Creando momentos inolvidables»</p>
+          </div>
+          <div class="nacho__datos">
+            <div class="recuadro__panel nacho__texto">
+              <h2 id="t-nacho" class="titulo"><span class="l"><span>Nacho Mer.</span></span><span class="l"><span class="titulo__suave">El invitado que todas quieren en su fiesta.</span></span></h2>
+              <p class="texto">Recorre el cumpleaños entrevistando a los invitados, y el momento más esperado de la noche es su regalo a la cumpleañera: se la lleva fuera del salón, charla con ella a cámara y le regala productos de beauty.</p>
+            </div>
+            <ul class="recuadro__panel filas nacho__redes"></ul>
+          </div>
+        </div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i>CHER ya aparece en esos regalos. Que sea el regalo de cada charla</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="capa momento" aria-labelledby="t-momento">
+      <div class="recuadro momento__recuadro">
+        <div class="recuadro__cabeza"><h2 id="t-momento" class="titulo"><span class="l"><span>Cinco pasos.</span></span><span class="l"><span class="titulo__suave">Una charla que huele a CHER.</span></span></h2></div>
+        <ol class="recuadro__panel momento__pasos"></ol>
+      </div>
+    </section>
+
+    <section class="capa kits" aria-labelledby="t-kits">
+      <div class="recuadro kits__recuadro">
+        <div class="recuadro__cabeza kits__cabeza">
+          <h2 id="t-kits" class="titulo"><span class="l"><span>Un kit CHER para</span></span><span class="l"><span>cada cumpleañera.</span></span></h2>
+        </div>
+        <div class="kits__tabs" role="tablist" aria-label="Kits"></div>
+        <div class="recuadro__panel kits__fichas"></div>
+        <div class="recuadro__pie">
+          <span class="estado kits__nota"><i></i></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="capa hoy" aria-labelledby="t-hoy">
+      <div class="recuadro hoy__recuadro">
+        <div class="recuadro__cabeza"><h2 id="t-hoy" class="titulo"><span class="l"><span>El formato ya funciona.</span></span><span class="l"><span class="titulo__suave">Solo falta CHER.</span></span></h2></div>
+        <div class="recuadro__panel hoy__fichas"></div>
+        <div class="recuadro__pie">
+          <span class="hoy__cuentas" aria-hidden="true"></span>
+          <a class="boton-pill" data-enlace-tt href="#" target="_blank" rel="noopener">Ver en TikTok<svg aria-hidden="true"><use href="#flecha"/></svg></a>
+        </div>
+      </div>
+      <div class="recuadro hoy__suma">
+        <div class="recuadro__cabeza"><p class="recuadro__titulo">Los cuatro videos</p><span class="recuadro__dato">Oct–nov 2026</span></div>
+        <dl class="recuadro__panel filas hoy__totales"></dl>
+      </div>
+    </section>
+
+    <section class="capa guion" aria-labelledby="t-guion">
+      <div class="recuadro guion__recuadro">
+        <div class="recuadro__cabeza"><h2 id="t-guion" class="titulo"><span class="l"><span>El video CHER.</span></span><span class="l"><span class="titulo__suave">Cuatro escenas, menos de un minuto.</span></span></h2></div>
+        <ol class="recuadro__panel guion__escenas"></ol>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i>En colaboración con @cherbeautyok</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="capa cierre" aria-labelledby="t-cierre">
+      <div class="recuadro cierre__tarjeta">
+        <div class="recuadro__panel">
+          <h2 id="t-cierre" class="cierre__titulo"><span class="l"><span>CHER, ¿le regalamos</span></span><span class="l"><span>el aroma de sus 15?</span></span></h2>
+          <p class="texto">Si les gusta la idea, definimos juntos los kits, las fiestas y las fechas. Nacho y la cumpleañera hacen el resto.</p>
+        </div>
+        <div class="recuadro__pie">
+          <span class="cierre__marcas"><img src="assets/img/big-isologo.svg" alt="BIG" width="98" height="109"><span aria-hidden="true">×</span><span class="logo-cher" role="img" aria-label="CHER"></span></span>
+          <a class="boton-pill" data-correo href="mailto:contacto@bigagency.com.ar?subject=CHER%20%C3%97%20Nacho%20Mer%20%C2%B7%20El%20aroma%20de%20tus%2015">¿Hablamos?<svg aria-hidden="true"><use href="#flecha"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="telefono" aria-hidden="true">
+      <div class="telefono__pantalla">
+        <img class="tt__poster" alt="" width="540" height="960">
+        <video class="tt__video" muted playsinline loop preload="none"></video>
+        <div class="tt__guion">
+          <img class="tt__cuadro" alt="" width="540" height="960">
+          <p class="tt__rotulo"><span></span></p>
+          <p class="tt__tc">00:00</p>
+          <p class="tt__marca"><span class="logo-cher"></span><span>Colaboración pagada</span></p>
+        </div>
+        <div class="tt__sombra"></div>
+        <p class="tt__arriba"><span>Siguiendo</span><b>Para ti</b></p>
+        <div class="tt__riel">
+          <div class="tt__avatar"><img src="assets/fotos/inachomer.webp" alt="" width="307" height="527"><i></i></div>
+          <p class="tt__accion"><svg><use href="#tt-corazon"/></svg><span data-dato="megusta">0</span></p>
+          <p class="tt__accion"><svg><use href="#tt-comentario"/></svg><span data-dato="comentarios">0</span></p>
+          <p class="tt__accion"><svg><use href="#tt-guardar"/></svg><span data-dato="guardados">0</span></p>
+          <p class="tt__accion"><svg><use href="#tt-compartir"/></svg><span data-dato="compartidos">0</span></p>
+          <div class="tt__disco"><img src="assets/fotos/inachomer.webp" alt="" width="307" height="527"></div>
+        </div>
+        <div class="tt__pie">
+          <p class="tt__usuario">inachitomer</p>
+          <p class="tt__texto"></p>
+          <p class="tt__musica"><svg><use href="#tt-nota"/></svg><span>sonido original - inachomer</span></p>
+        </div>
+        <div class="tt__progreso"><i></i><span class="tt__marcas"></span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="siguiente" aria-hidden="true"><span class="siguiente__texto">Deslizá</span><svg><use href="#chevron"/></svg></p>
+
+  <main class="recorrido">
+    <section class="tramo" id="inicio" data-tramo="frasco" style="--largo:100"></section>
+    <section class="tramo" id="portada" data-tramo="portada" style="--largo:100"></section>
+    <section class="tramo" id="idea" data-tramo="idea" style="--largo:200"></section>
+    <section class="tramo" id="nacho" data-tramo="nacho" style="--largo:100"></section>
+    <section class="tramo" id="momento" data-tramo="momento" style="--largo:420"></section>
+    <section class="tramo" id="kits" data-tramo="kits" style="--largo:270"></section>
+    <section class="tramo" id="hoy" data-tramo="hoy" style="--largo:420"></section>
+    <section class="tramo" id="video" data-tramo="guion" style="--largo:360"></section>
+    <section class="tramo" id="cierre" data-tramo="cierre" style="--largo:110"></section>
+  </main>
+</body>
+</html>
