@@ -4,22 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#2257a8">
-  <title>Verano 2027 · Todos a la costa · BIG</title>
+  <title>Temporada BIG · Verano 2027</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Este verano hagamos algo BIG: los 29 creadores, dónde y cuándo va a estar cada uno en la costa.">
-  <meta property="og:title" content="Verano 2027 · Todos a la costa · BIG">
-  <meta property="og:description" content="Este verano hagamos algo BIG: todos a la costa.">
+  <meta property="og:title" content="Temporada BIG · Verano 2027">
+  <meta property="og:description" content="Los 29 creadores de BIG: dónde y cuándo va a estar cada uno este verano.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/damion.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261127a">
+  <link rel="stylesheet" href="styles.css?v=20261130a">
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
   <script src="assets/vendor/gsap.min.js" defer></script>
-  <script type="module" src="app.js?v=20261127a"></script>
+  <script type="module" src="app.js?v=20261130a"></script>
 </head>
 <body class="is-cargando sin-barra oficina" data-parada="portada">
-  <h1 class="sr-only">Verano 2027 · Todos a la costa. Este verano hagamos algo BIG.</h1>
+  <h1 class="sr-only">Temporada BIG · Verano 2027.</h1>
 
   <!-- de fondo: la escena 3D (o una foto de la escena si no hay WebGL) -->
   <!-- (fotos de la escena hechas con materiales/pruebas/respaldo.mjs; lazy: con WebGL no se cargan porque no se muestran) -->
@@ -75,17 +75,13 @@
       <p class="sr-only" data-numeros-texto></p>
     </section>
 
-    <!-- 2 · ¿A dónde nos vamos?: el mapa con las pilas de cartas y el recuadro del destino -->
+    <!-- 2 · ¿A dónde nos vamos?: solo el mapa, grande, con las pilas de cartas; al tocar un lugar se abre quiénes van -->
     <section class="capa" data-capa="mapa" aria-labelledby="t-mapa">
-      <div class="zona zona--mapa" data-zona="mapa"></div>
-      <div class="recuadro destino" data-destino>
-        <div class="recuadro__cabeza"><h2 id="t-mapa" class="recuadro__titulo recuadro__titulo--grande">¿A dónde nos vamos?</h2><span class="recuadro__dato" data-destino-dato></span></div>
-        <div class="recuadro__panel destino__lugares" role="group" aria-label="Destinos" data-lugares></div>
+      <div class="titulo-carta vidrio"><h2 id="t-mapa">¿A dónde nos vamos?</h2></div>
+      <div class="zona zona--mapa zona--mapa-solo" data-zona="mapa"></div>
+      <div class="recuadro destino" data-destino aria-live="polite">
+        <div class="recuadro__cabeza destino__cabeza" data-destino-cabeza></div>
         <div class="recuadro__panel destino__panel" data-scroll-libre><ul class="filas" data-destino-lista></ul></div>
-        <div class="recuadro__pie">
-          <span class="estado" style="--c:#A8794E"><i></i><span>Todos disponibles para viajar</span></span>
-          <button class="boton-pill" type="button" data-ir="llevalo">Llevalo a la costa<svg aria-hidden="true"><use href="#i-despegue"/></svg></button>
-        </div>
       </div>
     </section>
 
@@ -94,42 +90,22 @@
       <div class="zona zona--mapa" data-zona="mapa-llevalo"></div>
       <div class="zona zona--mano" data-zona="mano"></div>
       <div class="recuadro pasaje" data-pasaje>
-        <div class="recuadro__cabeza"><h2 id="t-llevalo" class="recuadro__titulo recuadro__titulo--grande">¿A dónde lo llevamos?</h2><span class="recuadro__dato" data-pasaje-dato></span></div>
+        <div class="recuadro__cabeza"><h2 id="t-llevalo" class="recuadro__titulo recuadro__titulo--grande pasaje__titulo">Ellos están en CABA. <span>¿A dónde los llevamos?</span></h2><span class="recuadro__dato" data-pasaje-dato></span></div>
         <div class="recuadro__panel"><div class="filas" data-pasaje-filas></div></div>
         <div class="recuadro__pie" data-pasaje-pie></div>
       </div>
     </section>
 
-    <!-- 4 · ¿Quién está cuándo?: un sol que elige el día, las cartas de los que están y el calendario -->
+    <!-- 4 · ¿Quién está cuándo?: solo el calendario, con la cara de cada uno donde y cuando va a estar (la cara abre su ficha) -->
     <section class="capa" data-capa="cuando" aria-labelledby="t-cuando">
-      <div class="zona zona--dia" data-zona="dia"></div>
-      <div class="zona zona--fuera" data-zona="fuera-cuando"></div>
       <div class="recuadro cuando" data-cuando>
         <div class="recuadro__cabeza"><h2 id="t-cuando" class="recuadro__titulo recuadro__titulo--grande">¿Quién está cuándo?</h2><span class="recuadro__dato" data-dia-dato></span></div>
-        <div class="recuadro__panel cuando__dia" data-dia-panel></div>
         <div class="recuadro__panel cuando__panel" data-scroll-libre><div class="calendario" role="table" aria-label="Calendario de la temporada" data-calendario></div></div>
         <div class="recuadro__pie cuando__pie" data-cuando-pie></div>
       </div>
     </section>
 
-    <!-- 5 · El carrete del verano: el mazo, carta por carta -->
-    <section class="capa" data-capa="carrete" aria-labelledby="t-carrete">
-      <div class="zona zona--pila" data-zona="pila"></div>
-      <div class="recuadro carrete" data-carrete>
-        <div class="recuadro__cabeza"><h2 id="t-carrete" class="recuadro__titulo recuadro__titulo--grande">El carrete del verano.</h2><span class="recuadro__dato" data-carrete-dato></span></div>
-        <div class="recuadro__panel" aria-live="polite"><div class="filas" data-carrete-filas></div></div>
-        <div class="recuadro__panel carrete__tira" role="group" aria-label="Los 29" data-tira></div>
-        <div class="recuadro__pie">
-          <span class="carrete__flechas">
-            <button class="redondo vidrio" type="button" data-carrete-paso="-1" aria-label="Anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
-            <button class="redondo vidrio" type="button" data-carrete-paso="1" aria-label="Siguiente" data-tip="Siguiente"><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
-          </span>
-          <button class="boton-pill" type="button" data-ver-ficha>Ver su ficha<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6 · Las fichas: las 29 cartas repartidas por destino, los filtros y la ficha de cada uno -->
+    <!-- 5 · Las fichas: las 29 cartas repartidas por destino, los filtros y la ficha de cada uno -->
     <section class="capa" data-capa="fichas" aria-labelledby="t-fichas">
       <div class="titulo-carta titulo-carta--filtros vidrio">
         <h2 id="t-fichas">Las fichas.</h2>
@@ -148,7 +124,7 @@
       </div>
     </section>
 
-    <!-- 7 · ¿Qué hacen este verano?: las activaciones como cartas y la charla que arma el plan -->
+    <!-- 6 · ¿Qué hacen este verano?: las activaciones como cartas y la charla que arma el plan -->
     <section class="capa" data-capa="plan" aria-labelledby="t-plan">
       <div class="zona zona--acciones" data-zona="acciones"></div>
       <div class="zona zona--mazo" data-zona="mazo-plan"></div>
@@ -158,14 +134,14 @@
       </div>
     </section>
 
-    <!-- 8 · Todos a la costa: el título al atardecer y un solo mail con todo -->
+    <!-- 7 · Temporada BIG: el título al atardecer y un solo mail con todo -->
     <section class="capa" data-capa="cierre" aria-labelledby="t-cierre">
       <div class="recuadro cierre" data-cierre>
         <div class="recuadro__cabeza cierre__cabeza"><h2 id="t-cierre" class="recuadro__titulo recuadro__titulo--grande">Nosotros ya tenemos planes.</h2><p class="cierre__mano">¿Ustedes?</p></div>
         <div class="recuadro__panel cierre__panel" data-scroll-libre><ul class="filas" data-cierre-filas></ul></div>
         <div class="recuadro__pie">
           <span class="estado"><i></i><span>contacto@bigagency.com.ar</span></span>
-          <a class="boton-pill" href="mailto:contacto@bigagency.com.ar" data-correo>Contactanos<svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <button class="boton-pill" type="button" data-copiar-plan>Copiar el plan<svg aria-hidden="true"><use href="#i-copiar"/></svg></button><span class="sr-only" role="status" aria-live="polite" data-copiado></span>
         </div>
       </div>
     </section>
