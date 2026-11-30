@@ -6,17 +6,17 @@
   <meta name="theme-color" content="#2257a8">
   <title>Temporada BIG · Verano 2027</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Este verano hagamos algo BIG: los 29 creadores, dónde y cuándo va a estar cada uno en la costa.">
+  <meta name="description" content="Este verano hagamos algo BIG: los 27 creadores, dónde y cuándo va a estar cada uno en la costa.">
   <meta property="og:title" content="Temporada BIG · Verano 2027">
-  <meta property="og:description" content="Los 29 creadores de BIG: dónde y cuándo va a estar cada uno este verano.">
+  <meta property="og:description" content="Los 27 creadores de BIG: dónde y cuándo va a estar cada uno este verano.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/damion.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261130a">
+  <link rel="stylesheet" href="styles.css?v=20261130b">
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
   <script src="assets/vendor/gsap.min.js" defer></script>
-  <script type="module" src="app.js?v=20261130a"></script>
+  <script type="module" src="app.js?v=20261130b"></script>
 </head>
 <body class="is-cargando sin-barra oficina" data-parada="portada">
   <h1 class="sr-only">Temporada BIG · Verano 2027.</h1>
@@ -67,15 +67,7 @@
       </div>
     </section>
 
-    <!-- 1 · Llegamos a la playa: tres cartas con los números -->
-    <section class="capa" data-capa="playa" aria-labelledby="t-playa">
-      <div class="titulo-carta vidrio"><h2 id="t-playa">Llegamos a la playa.</h2></div>
-      <div class="zona zona--numeros" data-zona="numeros"></div>
-      <div class="zona zona--mazo" data-zona="mazo-playa"></div>
-      <p class="sr-only" data-numeros-texto></p>
-    </section>
-
-    <!-- 2 · ¿A dónde nos vamos?: solo el mapa, grande, con las pilas de cartas; al tocar un lugar se abre quiénes van -->
+    <!-- 1 · ¿A dónde nos vamos?: solo el mapa, grande, con las pilas de cartas; al tocar un lugar se abre quiénes van -->
     <section class="capa" data-capa="mapa" aria-labelledby="t-mapa">
       <div class="titulo-carta vidrio"><h2 id="t-mapa">¿A dónde nos vamos?</h2></div>
       <div class="zona zona--mapa zona--mapa-solo" data-zona="mapa"></div>
@@ -85,27 +77,7 @@
       </div>
     </section>
 
-    <!-- 3 · Llevalo a la costa: las cartas de CABA en abanico y el pasaje -->
-    <section class="capa" data-capa="llevalo" aria-labelledby="t-llevalo">
-      <div class="zona zona--mapa" data-zona="mapa-llevalo"></div>
-      <div class="zona zona--mano" data-zona="mano"></div>
-      <div class="recuadro pasaje" data-pasaje>
-        <div class="recuadro__cabeza"><h2 id="t-llevalo" class="recuadro__titulo recuadro__titulo--grande pasaje__titulo">Ellos están en CABA. <span>¿A dónde los llevamos?</span></h2><span class="recuadro__dato" data-pasaje-dato></span></div>
-        <div class="recuadro__panel"><div class="filas" data-pasaje-filas></div></div>
-        <div class="recuadro__pie" data-pasaje-pie></div>
-      </div>
-    </section>
-
-    <!-- 4 · ¿Quién está cuándo?: solo el calendario, con la cara de cada uno donde y cuando va a estar (la cara abre su ficha) -->
-    <section class="capa" data-capa="cuando" aria-labelledby="t-cuando">
-      <div class="recuadro cuando" data-cuando>
-        <div class="recuadro__cabeza"><h2 id="t-cuando" class="recuadro__titulo recuadro__titulo--grande">¿Quién está cuándo?</h2><span class="recuadro__dato" data-dia-dato></span></div>
-        <div class="recuadro__panel cuando__panel" data-scroll-libre><div class="calendario" role="table" aria-label="Calendario de la temporada" data-calendario></div></div>
-        <div class="recuadro__pie cuando__pie" data-cuando-pie></div>
-      </div>
-    </section>
-
-    <!-- 5 · Las fichas: las 29 cartas repartidas por destino, los filtros y la ficha de cada uno -->
+    <!-- 2 · Las fichas: las 27 cartas repartidas por destino, los filtros y la ficha de cada uno -->
     <section class="capa" data-capa="fichas" aria-labelledby="t-fichas">
       <div class="titulo-carta titulo-carta--filtros vidrio">
         <h2 id="t-fichas">Las fichas.</h2>
@@ -124,7 +96,7 @@
       </div>
     </section>
 
-    <!-- 6 · ¿Qué hacen este verano?: las activaciones como cartas y la charla que arma el plan -->
+    <!-- 3 · ¿Qué hacen este verano?: las activaciones como cartas y la charla que arma el plan -->
     <section class="capa" data-capa="plan" aria-labelledby="t-plan">
       <div class="zona zona--acciones" data-zona="acciones"></div>
       <div class="zona zona--mazo" data-zona="mazo-plan"></div>
@@ -134,7 +106,7 @@
       </div>
     </section>
 
-    <!-- 7 · Temporada BIG: el título al atardecer y un solo mail con todo -->
+    <!-- 4 · Temporada BIG: el título al atardecer y el plan para copiar -->
     <section class="capa" data-capa="cierre" aria-labelledby="t-cierre">
       <div class="recuadro cierre" data-cierre>
         <div class="recuadro__cabeza cierre__cabeza"><h2 id="t-cierre" class="recuadro__titulo recuadro__titulo--grande">Nosotros ya tenemos planes.</h2><p class="cierre__mano">¿Ustedes?</p></div>
@@ -150,7 +122,7 @@
   <!-- el mando: atrás y adelante (con el ícono del capítulo que viene) -->
   <nav class="mando vidrio" aria-label="Navegación">
     <button class="redondo" type="button" data-mando="atras" aria-label="Anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
-    <button class="redondo mando__sig" type="button" data-mando="adelante" aria-label="Siguiente" data-tip="Siguiente"><svg class="mando__icono" aria-hidden="true"><use href="#i-binoculares"/></svg><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
+    <button class="redondo mando__sig" type="button" data-mando="adelante" aria-label="Siguiente" data-tip="Siguiente"><svg class="mando__icono" aria-hidden="true"><use href="#i-mapa"/></svg><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
   </nav>
   <div class="tip" role="tooltip" aria-hidden="true"></div>
 </body>

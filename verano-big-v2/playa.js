@@ -1,4 +1,4 @@
-import*as a from"three";import{lienzo as I,azar as L,arena as E,felpa as N,textura as z,fbmPeriodico as _,ARENA_LADO as F}from"./texturas.js?v=20261130a";const V=`
+import*as a from"three";import{lienzo as I,azar as L,arena as E,felpa as N,textura as z,fbmPeriodico as _,ARENA_LADO as F}from"./texturas.js?v=20261130b";const V=`
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vnoise(vec2 p) {
   vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f);
