@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7fa441">
+  <title>Con todo · Dean &amp; Dennys × BIG</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="La propuesta de BIG para Dean &amp; Dennys, armada como se arma una hamburguesa.">
+  <meta property="og:title" content="Con todo · Dean &amp; Dennys × BIG">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mr-dafoe.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script type="module" src="app.js?v=3"></script>
+</head>
+<body class="is-cargando sin-barra">
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <!-- ingredientes (de abajo hacia arriba) -->
+    <symbol id="ing-pan" viewBox="0 0 48 48"><path d="M4 20.5h40v4.6C44 33.3 37.6 39 29.6 39H18.4C10.4 39 4 33.3 4 25.1z"/></symbol>
+    <symbol id="ing-salsa" viewBox="0 0 48 48"><path d="M4 20.2c3.4-1.6 6.8-1.6 10.2 0s6.8 1.6 10.2 0 6.8-1.6 10.2 0c3 1.4 6 1.5 9.4.2v5.2c-2.2.5-3.4 1.8-3.6 4.2-.2 2.2-1.4 3.4-3.1 3.4s-2.9-1.2-3.1-3.4c-.2-2-1-3.2-2.8-3.4H24.6c-1.6.2-2.4 1.2-2.6 3-.2 2.6-1.5 4-3.4 4s-3.2-1.4-3.4-4c-.1-1.8-.9-2.8-2.5-3H8.2C5.6 26.6 4 24.8 4 22.6z"/></symbol>
+    <symbol id="ing-carne" viewBox="0 0 48 48"><path d="M4.6 23.2c.9-3 3.7-3.6 6.2-3.9 2.4-.3 3.9-1.9 6.5-1.8 2.5.1 3.6 1.2 5.9 1.1 2.4-.1 3.8-1.4 6.4-1.2 2.4.2 3.6 1.4 6 1.5 2.6.1 5.2 1 6.3 3.3.9 2 .1 3.4.3 5.2.2 2-1.4 3.6-3.8 3.9-2.3.3-3.7 1.6-6.3 1.6-2.4 0-3.6-1.1-6-1.1s-3.7 1.2-6.2 1.1c-2.5-.1-3.6-1.3-6-1.4-2.6-.1-4.5-.4-6.2-1.9-1.5-1.4-1.6-3-1.3-4.5.2-.7.1-1.3.2-1.9z"/></symbol>
+    <symbol id="ing-cheddar" viewBox="0 0 48 48"><path d="M3 17.5h42l-4.8 6.8c-.9 1.3-1.1 2.5-1.1 3.8v3.6a2.9 2.9 0 0 1-5.8 0v-3.2c0-1.5-1.4-2.2-2.7-1.5l-1.2.7c-1.2.7-1.7 1.7-1.7 3.1v4.3a2.9 2.9 0 0 1-5.8 0v-5.3c0-1.4-.8-2.4-2-2.8L8.4 25z"/></symbol>
+    <symbol id="ing-cebolla" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25c3-6.5 7-6.5 9.5 0s6.5 6.5 9.5 0 6.5-6.5 9.5 0 6 4.5 9.5-1"/><path d="M7 33.5c2.8-4.2 5.8-4.2 8 0s5.2 4.2 8 0"/><path d="M27 34c2.2-3.4 4.8-3.4 7 0s4.6 3.2 7-.4"/><path d="M12 15c2.4-2.6 5-2.6 7 0s4.6 2.6 7 0"/></g></symbol>
+    <symbol id="ing-tapa" viewBox="0 0 48 48"><path d="M3.5 30.4C3.5 18.6 12.7 9.5 24 9.5s20.5 9.1 20.5 20.9c0 2.4-1.7 3.9-3.9 3.9H7.4c-2.2 0-3.9-1.5-3.9-3.9z"/></symbol>
+    <symbol id="ing-ticket" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M12 5h24a2 2 0 0 1 2 2v36l-3.5-2.5L31 43l-3.5-2.5L24 43l-3.5-2.5L17 43l-3.5-2.5L10 43V7a2 2 0 0 1 2-2zm5 9v3h14v-3H17zm0 7v3h14v-3H17zm0 7v3h9v-3h-9z"/></symbol>
+        <symbol id="logo-b" viewBox="59 667.5 98 109"><path d="M 87.390625 762.320312 C 87.34375 762.535156 87.289062 762.746094 87.222656 762.957031 L 87.140625 763.21875 L 86.875 763.796875 L 86.519531 764.285156 L 86.117188 764.726562 L 85.628906 765.128906 L 85.09375 765.4375 L 84.515625 765.703125 L 83.9375 765.835938 L 83.316406 765.925781 L 82.691406 765.882812 L 82.070312 765.792969 L 81.488281 765.617188 L 80.957031 765.347656 L 80.421875 764.992188 L 79.976562 764.550781 L 79.578125 764.0625 L 79.265625 763.527344 L 79.042969 762.996094 L 79.035156 762.960938 C 78.949219 762.570312 78.878906 762.175781 78.824219 761.78125 L 78.820312 761.753906 L 78.6875 760.242188 L 78.6875 758.691406 L 78.773438 757.179688 L 78.910156 755.628906 L 79.175781 754.117188 L 79.488281 752.609375 L 79.933594 751.144531 L 80.421875 749.679688 L 81.402344 747.148438 L 82.425781 744.617188 L 83.582031 742.132812 L 84.828125 739.6875 L 86.117188 737.292969 L 87.5 734.984375 L 89.011719 732.675781 L 90.570312 730.453125 L 92.171875 728.234375 L 93.90625 726.105469 L 95.6875 724.0625 L 97.554688 722.066406 L 99.472656 720.113281 L 101.472656 718.292969 L 104.277344 716.070312 L 107.082031 713.894531 L 109.972656 711.765625 L 112.867188 709.722656 L 115.804688 707.679688 L 118.742188 705.726562 L 121.769531 703.820312 L 124.796875 701.953125 L 127.867188 700.179688 L 130.390625 698.703125 C 130.785156 698.472656 131.164062 698.222656 131.53125 697.953125 L 132.003906 697.601562 L 133.027344 696.804688 L 133.964844 695.914062 L 134.808594 694.9375 L 135.609375 693.917969 L 136.277344 692.808594 L 136.902344 691.699219 L 137.4375 690.5 L 137.835938 689.300781 L 138.148438 688.011719 L 138.414062 686.769531 L 138.503906 685.484375 L 138.546875 684.195312 L 138.460938 682.910156 L 138.28125 681.621094 L 138.011719 680.378906 L 137.65625 679.136719 L 137.167969 677.9375 L 136.589844 676.738281 L 135.964844 675.628906 L 135.210938 674.5625 L 134.410156 673.585938 L 133.519531 672.652344 L 132.539062 671.808594 L 131.515625 671.011719 L 130.402344 670.300781 L 129.289062 669.722656 L 128.089844 669.191406 L 126.886719 668.746094 L 125.597656 668.4375 L 124.351562 668.214844 L 123.707031 668.128906 C 123.246094 668.066406 122.78125 668.035156 122.3125 668.035156 L 59.726562 668.035156 L 59.726562 776.003906 L 156.171875 776.003906 L 156.484375 732.765625 L 156.4375 731.03125 L 156.304688 729.257812 L 156.082031 727.523438 L 155.773438 725.792969 L 155.328125 724.105469 L 154.792969 722.417969 L 154.167969 720.777344 L 153.457031 719.179688 L 152.65625 717.625 L 151.765625 716.113281 L 150.789062 714.652344 L 150.203125 713.875 C 149.878906 713.445312 149.527344 713.039062 149.148438 712.660156 L 148.742188 712.253906 L 147.671875 711.320312 L 146.558594 710.433594 L 145.402344 709.632812 L 144.199219 708.921875 L 142.910156 708.300781 L 141.617188 707.769531 L 140.285156 707.28125 L 138.949219 706.925781 L 137.523438 706.660156 L 136.996094 706.574219 C 136.429688 706.484375 135.855469 706.417969 135.28125 706.382812 L 134.71875 706.347656 L 133.339844 706.347656 L 132.457031 706.402344 C 132.097656 706.425781 131.738281 706.460938 131.378906 706.507812 L 131.160156 706.535156 C 130.742188 706.589844 130.332031 706.660156 129.925781 706.753906 L 129.15625 706.925781 L 128.347656 707.164062 C 127.375 707.449219 126.410156 707.765625 125.457031 708.117188 L 124.707031 708.390625 L 122.523438 709.234375 L 120.433594 710.210938 L 118.339844 711.230469 L 116.292969 712.339844 L 114.335938 713.539062 L 112.378906 714.828125 L 110.507812 716.160156 L 108.640625 717.582031 L 106.859375 719.089844 L 105.167969 720.644531 L 103.476562 722.285156 L 101.917969 723.972656 L 100.40625 725.75 L 98.9375 727.523438 L 98.9375 727.570312 L 97.691406 729.476562 L 96.488281 731.386719 L 95.375 733.339844 L 94.308594 735.339844 L 93.328125 737.382812 L 92.4375 739.46875 L 91.59375 741.554688 L 90.835938 743.683594 L 90.167969 745.859375 L 89.546875 748.035156 L 89.011719 750.210938 L 88.523438 752.429688 L 88.167969 754.652344 L 87.855469 756.914062 L 87.632812 759.179688 L 87.5 761.398438 L 87.476562 761.714844 C 87.460938 761.917969 87.433594 762.121094 87.390625 762.320312 "/></symbol>
+    <symbol id="ing-lechuga" viewBox="0 0 48 48"><path d="M4 26.5c2.2-3.6 4.6-4.4 7-2.4 1.6-3.4 4.4-4.2 7-1.6 1.8-3.2 4.6-3.8 7-1.2 2.2-2.8 5-3 7.2-.2 2.4-2.4 5.2-2 7.2 1 1.6-.4 3.2.2 4.6 1.8-1.4 3.8-4.6 5.4-8.6 5.2-1.8 1.8-4.2 2.4-6.8 1.6-2.2 1.6-4.8 1.8-7.2.6-2.4 1.2-5 1-7.2-.6-2.6.8-5.2.4-7.2-1.4-2-.6-3.4-1.8-4-2.8z"/></symbol>
+    <symbol id="ic-estrella5" viewBox="0 0 48 48"><path d="M24 3.5l5.6 14.3 15.3.9-11.8 9.8 3.9 14.9L24 35.1 11 43.4l3.9-14.9L3.1 18.7l15.3-.9z"/></symbol>
+    <!-- interfaz -->
+    <symbol id="flecha" viewBox="0 0 16 16"><path d="M3.5 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="chevron" viewBox="0 0 16 16"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="mas" viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="tilde" viewBox="0 0 16 16"><path d="M3.6 8.4l2.9 2.9 6-6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="cruz" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="copiar" viewBox="0 0 16 16"><rect x="5.6" y="5.6" width="7.4" height="7.4" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 10.2V4.8A1.8 1.8 0 0 1 4.8 3h5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="red-tiktok" viewBox="0 0 48 48"><path d="M34 6c.6 4.6 3.6 7.8 8 8.2v6.3c-2.9.1-5.6-.8-8-2.4v12.6C34 38.7 28.6 44 22 44S10 38.7 10 32.1c0-6.9 5.9-12.4 13-11.8v6.5c-3.3-.8-6.4 1.7-6.4 5.2 0 2.9 2.4 5.3 5.4 5.3s5.4-2.4 5.4-5.3V6h6.6z"/></symbol>
+    <symbol id="red-instagram" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M15 5h18a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10H15A10 10 0 0 1 5 33V15A10 10 0 0 1 15 5zm0 4a6 6 0 0 0-6 6v18a6 6 0 0 0 6 6h18a6 6 0 0 0 6-6V15a6 6 0 0 0-6-6H15zm9 6a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm10.5-7a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></symbol>
+    <symbol id="red-youtube" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M44 15.5c-.5-2-2-3.5-4-4C36.4 10.5 24 10.5 24 10.5s-12.4 0-16 1c-2 .5-3.5 2-4 4-1 3.6-1 8.5-1 8.5s0 4.9 1 8.5c.5 2 2 3.5 4 4 3.6 1 16 1 16 1s12.4 0 16-1c2-.5 3.5-2 4-4 1-3.6 1-8.5 1-8.5s0-4.9-1-8.5zM20 30.5v-13l10.8 6.5L20 30.5z"/></symbol>
+    <symbol id="ic-avion" viewBox="0 0 48 48"><path d="M41.6 6.4c1.9 1.9 1.6 4.8-.4 6.7L33 21l5.2 18.4c.2.8 0 1.6-.6 2.2l-1.4 1.4a1.6 1.6 0 0 1-2.5-.3L25.6 28.4l-6.8 6.4.8 5.3c.1.6-.1 1.2-.5 1.6l-1 1a1.4 1.4 0 0 1-2.2-.3l-3.7-6.6-6.6-3.7a1.4 1.4 0 0 1-.3-2.2l1-1c.4-.4 1-.6 1.6-.5l5.3.8 6.4-6.8L5.3 14.3a1.6 1.6 0 0 1-.3-2.5l1.4-1.4c.6-.6 1.4-.8 2.2-.6L27 15l7.9-8.2c1.9-2 4.8-2.3 6.7-.4z"/></symbol>
+    <symbol id="ic-personas" viewBox="0 0 48 48"><path d="M17 23a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zm15.5 1a6 6 0 1 1 0-12 6 6 0 0 1 0 12zM4 38.5C4 31.6 9.8 27 17 27s13 4.6 13 11.5c0 1.4-1.1 2.5-2.5 2.5h-21C5.1 41 4 39.9 4 38.5zm29.5 2.5c.3-.8.5-1.6.5-2.5 0-3.6-1.4-6.8-3.8-9.1.8-.2 1.6-.3 2.4-.3 5.8 0 11.4 3.6 11.4 9.4 0 1.4-1.1 2.5-2.5 2.5h-8z"/></symbol>
+    <symbol id="ic-local" viewBox="0 0 48 48"><path d="M7 8h34l3.5 9.6a5 5 0 0 1-9.4 3 5 5 0 0 1-7.6 0 5 5 0 0 1-7 0 5 5 0 0 1-7.6 0 5 5 0 0 1-9.4-3z"/><path d="M9 25.6c1.4.5 3 .5 4.5 0V40h7v-9a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v9h7V25.6c1.5.5 3.1.5 4.5 0V40a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z"/></symbol>
+    <symbol id="ic-fabrica" viewBox="0 0 48 48"><path d="M4 40V21.5c0-1.2 1.3-1.9 2.3-1.3L15 25.6v-4.1c0-1.2 1.3-1.9 2.3-1.3l8.7 5.4v-4.1c0-1.2 1.3-1.9 2.3-1.3L35 24V8a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v32a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></symbol>
+    <symbol id="ic-mapa" viewBox="0 0 48 48"><path d="M3 11.4 15 6.5v30.9L3 42.3zM18 6.5l12 4.9v30.9l-12-4.9zM33 11.4l12-4.9v30.9l-12 4.9z"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M24 4c8 0 14 6.1 14 14 0 9.6-10 19.7-12.6 22.2a2 2 0 0 1-2.8 0C20 37.7 10 27.6 10 18 10 10.1 16 4 24 4zm0 8.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></symbol>
+    <symbol id="ic-megafono" viewBox="0 0 48 48"><path d="M33 8.6v30.8c0 1.4-1.5 2.2-2.6 1.4L21 34h-8.4l2.5 6.9a2 2 0 0 1-1.9 2.7h-2.4a2 2 0 0 1-1.9-1.3L6 33.7A6 6 0 0 1 2 28v-8a6 6 0 0 1 6-6h13l9.4-6.8c1.1-.8 2.6 0 2.6 1.4zM38 17.8a1.8 1.8 0 0 1 2.5-.3 8 8 0 0 1 0 13 1.8 1.8 0 0 1-2.2-2.8 4.4 4.4 0 0 0 0-7.4 1.8 1.8 0 0 1-.3-2.5z"/></symbol>
+    <symbol id="ic-alcance" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M24 10c10 0 17.6 7.6 20.4 12.2a3.4 3.4 0 0 1 0 3.6C41.6 30.4 34 38 24 38S6.4 30.4 3.6 25.8a3.4 3.4 0 0 1 0-3.6C6.4 17.6 14 10 24 10zm0 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
+    <symbol id="ic-marcas" viewBox="0 0 48 48"><path d="M24 4l4.6 3.4 5.7-.3 1.9 5.4 4.8 3.1-1.5 5.5 1.5 5.5-4.8 3.1-1.9 5.4-5.7-.3L24 39l-4.6-3.4-5.7.3-1.9-5.4L7 27.4l1.5-5.5L7 16.4l4.8-3.1 1.9-5.4 5.7.3z"/><path d="M15.5 36.5 13 45l5.2-2.4L22 46l2-6.5zM32.5 36.5 35 45l-5.2-2.4L26 46l-2-6.5z"/></symbol>
+    <symbol id="ic-estrella" viewBox="0 0 48 48"><path d="M22.2 5.6c.7-1.5 2.9-1.5 3.6 0l4.7 9.6 10.6 1.5c1.7.3 2.3 2.3 1.1 3.5l-7.7 7.4 1.8 10.5c.3 1.7-1.5 2.9-3 2.1L24 35.2l-9.3 5c-1.5.8-3.3-.4-3-2.1l1.8-10.5-7.7-7.4c-1.2-1.2-.6-3.2 1.1-3.5l10.6-1.5z"/></symbol>
+    <symbol id="ic-camara" viewBox="0 0 48 48"><path d="M6 13h23a4 4 0 0 1 4 4v2.7l7.5-4.7c1.3-.8 3 .1 3 1.7v14.6c0 1.6-1.7 2.5-3 1.7L33 28.3V31a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4z"/></symbol>
+    <symbol id="ic-claqueta" viewBox="0 0 48 48"><path d="M5 20h38v18a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM4.2 13.8 38.6 6.4a2.6 2.6 0 0 1 3.1 2l.8 3.8-38.4 8.3-.8-3.8a2.6 2.6 0 0 1 .9-2.9z"/></symbol>
+    <symbol id="ic-objetivo" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M24 4a20 20 0 1 1 0 40 20 20 0 0 1 0-40zm0 6a14 14 0 1 0 0 28 14 14 0 0 0 0-28zm0 5.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zm0 5.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
+    <symbol id="ic-pantalla" viewBox="0 0 48 48"><path d="M6 6h36a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H27v8h5a2 2 0 0 1 0 4H16a2 2 0 0 1 0-4h5v-8H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/></symbol>
+    <symbol id="ic-calendario" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M15 4a2 2 0 0 1 2 2v2h14V6a2 2 0 0 1 4 0v2h4a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4h4V6a2 2 0 0 1 2-2zM9 18v20h30V18H9zm5 5h6v6h-6z"/></symbol>
+    <symbol id="ic-persona" viewBox="0 0 48 48"><path d="M24 6a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM8 40c0-7.7 7.2-12 16-12s16 4.3 16 12c0 1.7-1.3 3-3 3H11c-1.7 0-3-1.3-3-3z"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M24 4a20 20 0 1 1 0 40 20 20 0 0 1 0-40zm9.4 12.6a2 2 0 0 0-2.8 0L21 26.2l-4.6-4.6a2 2 0 1 0-2.8 2.8l6 6a2 2 0 0 0 2.8 0l11-11a2 2 0 0 0 0-2.8z"/></symbol>
+    <symbol id="ic-mail" viewBox="0 0 48 48"><path d="M8 9h32a4 4 0 0 1 4 4v1L24 26 4 14v-1a4 4 0 0 1 4-4zM4 18.6l18.9 11.3a2.2 2.2 0 0 0 2.2 0L44 18.6V35a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/></symbol>
+    <symbol id="ic-web" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M24 4a20 20 0 1 1 0 40 20 20 0 0 1 0-40zm-3.3 4.4A16 16 0 0 0 8.1 22h7.1c.3-5 1.9-9.7 5.5-13.6zM8.1 26a16 16 0 0 0 12.6 13.6c-3.6-3.9-5.2-8.6-5.5-13.6H8.1zm19.2 13.6A16 16 0 0 0 39.9 26h-7.1c-.3 5-1.9 9.7-5.5 13.6zM39.9 22A16 16 0 0 0 27.3 8.4c3.6 3.9 5.2 8.6 5.5 13.6h7.1zM24 9.3c-3 3.4-4.5 7.8-4.8 12.7h9.6c-.3-4.9-1.8-9.3-4.8-12.7zM19.2 26c.3 4.9 1.8 9.3 4.8 12.7 3-3.4 4.5-7.8 4.8-12.7h-9.6z"/></symbol>
+    <symbol id="ic-play" viewBox="0 0 48 48"><path d="M15 9.6c0-1.6 1.7-2.5 3-1.7l21.2 14.4c1.2.8 1.2 2.6 0 3.4L18 40.1c-1.3.8-3-.1-3-1.7V9.6z"/></symbol>
+    <symbol id="ic-corazon" viewBox="0 0 48 48"><path d="M24 41.5c-.7 0-1.4-.3-2-.8C14 33.8 5 27 5 17.8 5 12 9.4 7.5 15 7.5c3.6 0 6.8 1.8 9 4.7 2.2-2.9 5.4-4.7 9-4.7 5.6 0 10 4.5 10 10.3C43 27 34 33.8 26 40.7c-.6.5-1.3.8-2 .8z"/></symbol>
+    <symbol id="ic-comentario" viewBox="0 0 48 48"><path d="M24 6C13.5 6 5 13.3 5 22.4c0 5.3 2.9 10 7.4 13l-1.3 5.8c-.2.9.7 1.6 1.5 1.2l7-3.4c1.4.3 2.9.4 4.4.4 10.5 0 19-7.3 19-16.4S34.5 6 24 6z"/></symbol>
+    <symbol id="ic-compartir" viewBox="0 0 48 48"><path d="M27 8.3c0-1.3 1.5-2 2.5-1.2l15 12.4c.8.7.8 1.9 0 2.6l-15 12.4c-1 .8-2.5.1-2.5-1.2V27c-9.6 0-16.3 2.6-21.2 9.4-.5.7-1.6.3-1.5-.6C5.8 24.4 13.5 16.8 27 15.6V8.3z"/></symbol>
+    <symbol id="ic-reporte" viewBox="0 0 48 48"><path d="M8 40V27a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v13zm12 0V17a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v23zm12 0V9a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v31zM5 42h38a1.5 1.5 0 0 1 0 3H5a1.5 1.5 0 0 1 0-3z"/></symbol>
+    <symbol id="ic-moto" viewBox="0 0 48 48"><path fill-rule="evenodd" d="M30 9a2 2 0 0 1 2-2h4.4a2 2 0 0 1 1.9 1.4l3.4 11.4A8 8 0 1 1 33.1 29H21.5a8 8 0 1 1-12.4-8.6l1.9-3.8A3 3 0 0 1 13.7 15H24a2 2 0 0 1 2 2v6h6.4l-2.8-9.4A2 2 0 0 1 30 13zM14 25a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm22 0a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></symbol>
+  </svg>
+
+  <!-- sin WebGL: el set en CSS y la foto de la hamburguesa -->
+  <div class="plano" aria-hidden="true"><div class="plano__burger"><img src="assets/burger/entera.webp" alt=""></div></div>
+  <canvas class="tres" aria-hidden="true"></canvas>
+
+  <div class="cargador" role="status" aria-live="polite">
+    <div class="cargador__plancha" aria-hidden="true">
+      <svg viewBox="0 0 240 150">
+        <defs>
+          <radialGradient id="carne-carga" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#7a3d1f"/><stop offset=".7" stop-color="#4b2412"/><stop offset="1" stop-color="#2c140a"/></radialGradient>
+        </defs>
+        <rect class="cargador__base" x="6" y="18" width="228" height="124" rx="16"/>
+        <g class="cargador__grasa"></g>
+        <path class="cargador__carne" fill="url(#carne-carga)" d=""/>
+      </svg>
+    </div>
+    <p class="cargador__texto">Prendiendo la plancha</p>
+    <p class="cargador__n">0</p>
+    <button class="activar" type="button" data-activar-sonido><span class="activar__ondas" aria-hidden="true"><i></i><i></i><i></i></span><span class="activar__texto">Activar sonido</span></button>
+    <p class="sr-only">Cargando la propuesta</p>
+  </div>
+
+  <header class="barra">
+    <a class="lockup" href="#inicio" aria-label="Dean &amp; Dennys × BIG, volver al inicio" data-ir="inicio">
+      <img class="lockup__dd lockup__dd--tinta" src="assets/img/dd-tinta.webp" alt="" width="487" height="268"><img class="lockup__dd lockup__dd--blanco" src="assets/img/dd-blanco.webp" alt="" width="487" height="268">
+      <span class="lockup__x" aria-hidden="true">×</span>
+      <svg class="lockup__big" viewBox="0 0 98 109" aria-hidden="true"><use href="#logo-b"/></svg>
+    </a>
+    <div class="isla-caja">
+      <button class="isla" type="button" aria-label="Abrir el índice" aria-expanded="false" aria-controls="indice">
+        <span class="isla__pila" aria-hidden="true"></span>
+        <span class="isla__capitulo">Portada</span>
+      </button>
+      <nav class="indice" id="indice" aria-label="Índice" inert aria-hidden="true"></nav>
+    </div>
+    <button class="sonido" type="button" aria-pressed="true" aria-label="Sonido">
+      <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+  </header>
+  <div class="indice-fondo" hidden></div>
+
+  <div class="escenario">
+
+    <section class="capa inicio" aria-label="La caja cerrada con la comanda encima">
+      <div class="inicio__ticket" aria-hidden="true"><pre></pre></div>
+      <button class="inicio__tocar" type="button" aria-label="Abrir la caja"></button>
+    </section>
+
+    <section class="capa aire" aria-label="Los ingredientes en el aire">
+      <button class="aire__tocar" type="button" aria-label="Armar la hamburguesa"></button>
+    </section>
+
+    <section class="capa portada" aria-labelledby="t-portada">
+      <h1 id="t-portada" class="sr-only">Dean &amp; Dennys × BIG. Con todo.</h1>
+      <div class="portada__cinta"><div class="cinta cinta--lockup" aria-hidden="true"><span>DEAN <i class="amp">&amp;</i> DENNYS <b class="por">×</b> <svg class="glifo-b" viewBox="0 0 98 109" aria-hidden="true"><use href="#logo-b"/></svg></span><span>DEAN <i class="amp">&amp;</i> DENNYS <b class="por">×</b> <svg class="glifo-b" viewBox="0 0 98 109" aria-hidden="true"><use href="#logo-b"/></svg></span><span>DEAN <i class="amp">&amp;</i> DENNYS <b class="por">×</b> <svg class="glifo-b" viewBox="0 0 98 109" aria-hidden="true"><use href="#logo-b"/></svg></span></div></div>
+      <p class="portada__mano mano" aria-hidden="true"><span class="trazo">¡Marche una BIG!</span></p>
+    </section>
+
+    <section class="capa marca" aria-labelledby="t-marca">
+      <div class="marca__cifra">
+        <h2 id="t-marca" class="titular titular--xl"><span class="l"><span>+<b class="cifra" data-cifra="50" data-formato="enteros">50</b></span></span></h2>
+        <p class="titular titular--s"><span class="l"><span>sucursales</span></span></p>
+      </div>
+      <ul class="bloque marca__lineas"></ul>
+    </section>
+
+    <section class="capa capitulo" aria-labelledby="t-capitulo">
+      <h2 id="t-capitulo" class="sr-only">Próximo capítulo: Dean &amp; Dennys × BIG</h2>
+      <div class="capitulo__cinta"><div class="cinta " aria-hidden="true"><span>PRÓXIMO CAPÍTULO</span><span>PRÓXIMO CAPÍTULO</span><span>PRÓXIMO CAPÍTULO</span></div></div>
+      <p class="capitulo__por" aria-hidden="true">×</p>
+      <svg class="capitulo__b" viewBox="0 0 98 109" aria-hidden="true"><use href="#logo-b"/></svg>
+      <p class="bloque capitulo__linea"></p>
+    </section>
+
+    <section class="capa big" aria-labelledby="t-big">
+      <h2 id="t-big" class="titular titular--l big__titulo"><span class="l"><span>Making BIG</span></span><span class="l"><span>things happen.</span></span></h2>
+      <p class="bloque big__texto"></p>
+      <dl class="big__cifras"></dl>
+      <div class="big__marcas" aria-label="Marcas que trabajaron con BIG"><div class="big__cinta"></div></div>
+    </section>
+
+    <section class="capa menu" aria-labelledby="t-menu">
+      <div class="tablero">
+        <div class="tablero__marco">
+          <header class="tablero__cabeza">
+            <h2 id="t-menu" class="tablero__titulo">Talentos</h2>
+            <p class="tablero__resumen"><b data-n-talentos>48</b> en el menú · <b data-n-seguidores>178 M</b> de seguidores</p>
+          </header>
+          <div class="tablero__secciones" role="tablist" aria-label="Rubros"></div>
+          <ul class="tablero__lista" aria-live="polite"></ul>
+          <footer class="tablero__pie">
+            <span class="tablero__espana"></span>
+            <span class="paginas"><button class="paginas__flecha" type="button" data-pagina="-1" aria-label="Página anterior"><svg aria-hidden="true"><use href="#chevron"/></svg></button><span class="paginas__puntos" aria-hidden="true"></span><button class="paginas__flecha" type="button" data-pagina="1" aria-label="Página siguiente"><svg aria-hidden="true"><use href="#chevron"/></svg></button></span>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <section class="capa receta" aria-labelledby="t-receta">
+      <div class="receta__col">
+        <h2 id="t-receta" class="titular titular--m"><span class="l"><span>Una hamburguesa</span></span><span class="l"><span>se arma en orden.</span></span></h2>
+        <p class="mano receta__mano" aria-hidden="true"><span class="trazo">Una campaña también.</span></p>
+      </div>
+      <ol class="receta__pasos" aria-label="Los ingredientes, en orden"></ol>
+      <p class="receta__activo" aria-hidden="true"></p>
+    </section>
+
+    <section class="capa campana" aria-labelledby="t-campana">
+      <div class="campana__col">
+        <h2 id="t-campana" class="titular titular--m"><span class="l"><span>Campaña 360°</span></span></h2>
+        <div class="campana__activa" aria-live="polite"><p class="titular titular--s campana__nombre"></p><p class="bloque campana__texto"></p></div>
+        <ol class="campana__puntos" aria-label="Las seis piezas"></ol>
+      </div>
+      <div class="campana__orbita"></div>
+    </section>
+
+    <section class="capa propuestas" aria-labelledby="t-propuestas">
+      <div class="propuestas__col">
+        <h2 id="t-propuestas" class="titular titular--m"><span class="l"><span>Salido de</span></span><span class="l"><span>nuestra cocina.</span></span></h2>
+        <p class="bloque propuestas__activa" aria-live="polite"></p>
+      </div>
+      <div class="estampillas" aria-hidden="true"></div>
+    </section>
+
+    <section class="capa comanda" aria-labelledby="t-comanda">
+      <div class="comanda__col">
+        <h2 id="t-comanda" class="titular titular--m"><span class="l"><span>La comanda.</span></span></h2>
+        <div class="comanda__combos" role="radiogroup" aria-label="Combos"></div>
+        <ul class="comanda__servicios"></ul>
+        <div class="comanda__talentos"></div>
+        <div class="comanda__acciones">
+          <button class="boton boton--claro" type="button" data-copiar><svg aria-hidden="true"><use href="#copiar"/></svg><span>Copiar</span></button>
+          <a class="boton" data-enviar href="mailto:contacto@bigagency.com.ar">Enviar a BIG<svg aria-hidden="true"><use href="#flecha"/></svg></a>
+        </div>
+      </div>
+      <div class="ticket-plano" aria-hidden="true"><pre></pre></div>
+    </section>
+
+    <section class="capa cierre" aria-labelledby="t-cierre">
+      <h2 id="t-cierre" class="sr-only">¡Marche una BIG!</h2>
+      <div class="cierre__cinta"><div class="cinta " aria-hidden="true"><span>¡MARCHE UNA BIG!</span><span>¡MARCHE UNA BIG!</span><span>¡MARCHE UNA BIG!</span></div></div>
+      <div class="cierre__col">
+        <p class="bloque cierre__texto"></p>
+        <ul class="cierre__contacto"></ul>
+        <a class="boton" data-hablamos href="mailto:contacto@bigagency.com.ar">¿Hablamos?<svg aria-hidden="true"><use href="#flecha"/></svg></a>
+      </div>
+    </section>
+
+  </div>
+
+  <p class="siguiente" aria-hidden="true"><span class="siguiente__texto">Deslizá</span><svg><use href="#chevron"/></svg></p>
+  <p class="sr-only" id="ticket-texto" aria-live="polite"></p>
+
+  <dialog class="ficha" aria-labelledby="f-nombre">
+    <div class="ficha__papel">
+      <div class="ficha__media"><img class="ficha__foto" alt="" width="600" height="750"><video class="ficha__reel" muted playsinline loop preload="none"></video></div>
+      <div class="ficha__datos">
+        <h3 id="f-nombre" class="ficha__nombre"></h3>
+        <p class="ficha__rubro"></p>
+        <p class="ficha__bio"></p>
+        <ul class="ficha__redes"></ul>
+        <div class="ficha__pie">
+          <span class="ficha__total"></span>
+          <button class="boton" type="button" data-sumar-ficha><svg aria-hidden="true"><use href="#mas"/></svg><span>Sumar a la comanda</span></button>
+        </div>
+      </div>
+      <button class="ficha__cerrar" type="button" aria-label="Cerrar"><svg aria-hidden="true"><use href="#cruz"/></svg></button>
+    </div>
+  </dialog>
+
+  <main class="recorrido">
+    <section class="tramo" id="inicio" data-tramo="inicio" style="--largo:100"></section>
+    <section class="tramo" id="aire" data-tramo="aire" style="--largo:100"></section>
+    <section class="tramo" id="portada" data-tramo="portada" style="--largo:120"></section>
+    <section class="tramo" id="marca" data-tramo="marca" style="--largo:100"></section>
+    <section class="tramo" id="capitulo" data-tramo="capitulo" style="--largo:110"></section>
+    <section class="tramo" id="big" data-tramo="big" style="--largo:110"></section>
+    <section class="tramo" id="menu" data-tramo="menu" style="--largo:110"></section>
+    <section class="tramo" id="receta" data-tramo="receta" style="--largo:420"></section>
+    <section class="tramo" id="campana" data-tramo="campana" style="--largo:420"></section>
+    <section class="tramo" id="trabajos" data-tramo="trabajos" style="--largo:110"></section>
+    <section class="tramo" id="comanda" data-tramo="comanda" style="--largo:220"></section>
+  </main>
+</body>
+</html>
