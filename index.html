@@ -317,40 +317,6 @@ h1.split .w > span { display: inline-block; transform: translateY(115%); }
 .cat-viewport { position: relative; }
 .category { display: block; }
 
-/* ---------- CATEGORIAS (divider) ---------- */
-/* a second full-screen "cover" slide — same orange block and left-aligned
-   layout as .portada — sitting between Hombres/Mujeres and the 8 secondary
-   (PDF) categories, so it reads as its own chapter opener rather than just
-   another item in the list. Full-bleed to the side edges like .portada,
-   just rounded top and bottom too since (unlike .portada) it sits mid-page,
-   not flush against the top of the viewport. */
-.categorias-divider {
-  position: relative; overflow: hidden;
-  min-height: 82vh; border-radius: 64px;
-  display: flex; align-items: center; padding: 100px 0;
-  background: var(--naranja);
-  margin: 0 0 60px;
-}
-.categorias-divider .section-inner { max-width: 900px; }
-.categorias-divider h1 {
-  color: var(--blanco);
-  font-weight: 900; line-height: .85; letter-spacing: -0.07em; text-transform: uppercase;
-  font-size: clamp(56px, 8vw, 128px);
-  white-space: nowrap; hyphens: none;
-  opacity: 0; transform: translateY(24px);
-}
-.categorias-divider p {
-  margin-top: 26px; max-width: 520px; font-size: 20px; font-weight: 500;
-  line-height: 1.5; color: rgba(255,255,255,.78);
-  opacity: 0; transform: translateY(18px);
-}
-.categorias-divider.inview h1 { animation: riseIn .8s var(--ease-io) .1s forwards; }
-.categorias-divider.inview p { animation: riseIn .7s var(--ease-io) .34s forwards; }
-@media (max-width: 860px) {
-  .categorias-divider { min-height: 60vh; border-radius: 32px; margin: 0 0 36px; padding: 60px 0; }
-  .categorias-divider h1 { font-size: clamp(38px, 13vw, 64px); }
-}
-
 .cat-cover { position: relative; min-height: 92vh; overflow: hidden; display: flex; align-items: center; padding: 120px 0 80px; }
 .cat-cover .section-inner { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; }
 .cat-cover h1 {
@@ -1561,13 +1527,6 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
           <div class="progress-bar"><div class="progress-fill"></div></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="categorias-divider" id="categorias-divider">
-    <div class="section-inner">
-      <h1>Categorías</h1>
-      <p>Explorá a nuestros creadores por temática y estilo de contenido.</p>
     </div>
   </section>
 
@@ -3844,7 +3803,7 @@ function splitWords(h) {
   });
   h.classList.add('split');
 }
-const splitHeadlines = Array.from(document.querySelectorAll('.cat-cover h1, .categorias-divider h1'));
+const splitHeadlines = Array.from(document.querySelectorAll('.cat-cover h1'));
 splitHeadlines.forEach(splitWords);
 
 // a single long word (ENTRETENIMIENTO) can't wrap, so on phones it ran past
@@ -3874,7 +3833,7 @@ const coverObserver = new IntersectionObserver((entries) => {
     coverObserver.unobserve(e.target);
   });
 }, { threshold: .25 });
-document.querySelectorAll('.portada, .cat-cover, .categorias-divider').forEach(el => coverObserver.observe(el));
+document.querySelectorAll('.portada, .cat-cover').forEach(el => coverObserver.observe(el));
 
 // ---------- hero intro: big centered logo FLIPs onto the nav, headline rises ----------
 // FLIP technique: measure the logo's natural (big, centered) rect and the
