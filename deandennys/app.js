@@ -24,6 +24,9 @@ const DOM = {};
 const Q = new URLSearchParams(location.search);
 const PALETA = Q.get('paleta') === 'negro' ? 'negro' : 'verde';
 document.body.dataset.paleta = PALETA;
+// la copia escondida que arma el PDF (ver pdf.js): sin sonido, sin barra, el 3D con preserveDrawingBuffer
+const MODO_PDF = Q.has('pdf') && window.parent !== window;
+if (MODO_PDF) document.documentElement.classList.add('modo-pdf');
 
 const enteros = n => Math.round(n).toLocaleString('es-AR');
 function corto(n) {
@@ -1079,6 +1082,7 @@ const prom = (h, n) => { const v = h.slice(-n); return v.reduce((a, b) => a + b,
 let gesto = nuevoGesto(-1e9, 0);
 function virtualScroll({ deltaX, deltaY, event: ev }) {
   if (ev.cancelable && (ev.type === 'wheel' || ev.type === 'touchmove')) ev.preventDefault();
+  if (document.body.classList.contains('is-pdf')) return false;
   if (indiceAbierto() || ficha.open || document.body.classList.contains('is-cargando')) return false;
   if (Math.abs(deltaX) > Math.abs(deltaY)) return false;
   const ahora = performance.now(), dir = Math.sign(deltaY), dedo = ev.type.startsWith('touch'), m = Math.abs(deltaY);
@@ -1139,6 +1143,7 @@ $('.lockup').addEventListener('click', e => { e.preventDefault(); history.pushSt
 
 addEventListener('keydown', e => {
   if (e.target.closest('input, textarea')) return;
+  if (document.body.classList.contains('is-pdf')) return;
   if (ficha.open) return;
   if (indiceAbierto()) {
     if (e.key === 'Escape') { e.preventDefault(); abrirIndice(false); }
@@ -1209,6 +1214,7 @@ for (const b of $$('[data-activar-sonido]')) {
     setTimeout(pintarSonido, 500);
   });
 }
+import('./pdf.js?v=1').then(m => m.botonPDF($('.pdf'), { alEmpezar: () => S.sonar('toque') }));
 $('.aire__tocar').addEventListener('click', () => paso(1, true));
 $('.inicio__tocar').addEventListener('click', () => paso(1, true));
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => setTimeout(pintarSonido, 120), { passive: true });
@@ -1285,7 +1291,7 @@ async function arrancar() {
     tarea(imagenes(['assets/img/dd-blanco.webp', ...ROSTER.slice(0, 18).map(t => `assets/fotos/${t.f}`)]), .1),
     tarea(Promise.all([document.fonts.ready]).then(() => (Q.has('sin3d') ? Promise.reject(new Error('sin3d')) : import('./escena.js?v=3')).then(async m => {
       escena = await m.crearEscena($('.tres'), {
-        movil: esMovil(), reducido: REDUCIDO, paleta: PALETA,
+        movil: esMovil(), reducido: REDUCIDO, paleta: PALETA, captura: MODO_PDF,
         alAterrizar: (id, f) => {
           S.sonar('golpe', id, f);
           if (id === 'carne2' || id === 'carne1') S.sonar('smash', .6 + f * .4);
@@ -1352,6 +1358,7 @@ async function arrancar() {
     lenis ? lenis.scrollTo(paradaActual * unidad, { immediate: true, force: true }) : scrollTo(0, paradaActual * unidad);
   }
   addEventListener('hashchange', () => irA(location.hash.slice(1)));
+  if (MODO_PDF) import('./pdf.js?v=1').then(m => m.recorrer(window.__deck));
   addEventListener('popstate', () => irA(location.hash.slice(1)));
 }
 
@@ -1360,6 +1367,7 @@ window.__deck = {
   get escena() { return escena; }, get lenis() { return lenis; }, get sonidos() { return S.registro; },
   get comanda() { return { serv: [...comanda.serv], gente: [...comanda.gente], combo: comboActual()?.t || null }; },
   get menu() { return { ...MENU, total: filtrados().length, paginas: paginas() }; },
+  ticketYa() { ticketVisto = true; escena?.ticket.imprimirYa(lineasTicket()); },
   ir, paso, irA, saltar, saltarIntro, INTRO, persona, abrirFicha, paginar, PALETA,
   irParada(n, inmediato = true) {
     const u = P[n];

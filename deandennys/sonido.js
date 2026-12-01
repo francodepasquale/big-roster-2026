@@ -262,7 +262,9 @@ function despertar(e) {
   if (ctx.state !== 'running' && habilitado) ctx.resume().then(() => { alCambiar?.(); if (planchaPedida) plancha(true); }).catch(() => {});
 }
 
+const MUDO = new URLSearchParams(location.search).has('pdf');
 export function sonar(nombre, ...args) {
+  if (MUDO) return false;
   const receta = RECETAS[nombre];
   registro.unshift(nombre);
   registro.length = Math.min(registro.length, 16);

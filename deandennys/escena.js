@@ -78,7 +78,7 @@ export async function crearEscena(canvas, opciones = {}) {
   const reducido = !!opciones.reducido;
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!opciones.captura });
   } catch (e) {
     return null;
   }
@@ -305,7 +305,7 @@ export async function crearEscena(canvas, opciones = {}) {
     acc += dt; n++;
     if (acc > 1) {
       fps = n / acc;
-      if (fps < 48 && pr > 1) { malos++; if (malos >= 2) { pr = Math.max(1, pr - .25); medir(); malos = 0; } } else malos = 0;
+      if (!opciones.captura && fps < 48 && pr > 1) { malos++; if (malos >= 2) { pr = Math.max(1, pr - .25); medir(); malos = 0; } } else malos = 0;
       acc = 0; n = 0;
     }
   }
