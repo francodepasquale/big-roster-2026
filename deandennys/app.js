@@ -1289,7 +1289,7 @@ async function arrancar() {
       document.fonts.load('40px "Mr Dafoe"'), document.fonts.load('400 30px "DM Mono"'), document.fonts.load('500 30px "DM Mono"'),
     ]), .08),
     tarea(imagenes(['assets/img/dd-blanco.webp', ...ROSTER.slice(0, 18).map(t => `assets/fotos/${t.f}`)]), .1),
-    tarea(Promise.all([document.fonts.ready]).then(() => (Q.has('sin3d') ? Promise.reject(new Error('sin3d')) : import('./escena.js?v=3')).then(async m => {
+    tarea(Promise.all([document.fonts.ready]).then(() => (Q.has('sin3d') ? Promise.reject(new Error('sin3d')) : import('./escena.js?v=4')).then(async m => {
       escena = await m.crearEscena($('.tres'), {
         movil: esMovil(), reducido: REDUCIDO, paleta: PALETA, captura: MODO_PDF,
         alAterrizar: (id, f) => {
