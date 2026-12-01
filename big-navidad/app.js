@@ -49,7 +49,8 @@ const RED = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
 const encuadre = c => c.encuadre ? `--encuadre:${c.encuadre};` : '';
 const caraHTML = c => `<span class="cara" style="${encuadre(c)}" data-tip="${esc(c.nombre)}|${esc(c.usuario)}" aria-label="${esc(c.nombre)}"><span><img src="${esc(c.foto)}" alt=""></span></span>`;
 const polaHTML = (c, { pie = '&nbsp;', estilo = '' } = {}) => `<span class="pola" style="${encuadre(c)}${estilo}"><img src="${esc(c.foto)}" alt="" decoding="async"><span class="pola__pie">${pie}</span></span>`;
-const nombreCorto = c => c.nombre.split(' ')[0];
+// el nombre escrito a mano en la polaroid: `corto` en datos.js si lo hay (p. ej. «Brisa» y no «Yo»), si no, el primer nombre
+const nombreCorto = c => c.corto ?? c.nombre.split(' ')[0];
 
 /* ═══ el tejido: los lienzos de tejido.js como reglas de la hoja (nunca en variables CSS) ═══ */
 const LANAS = { rojo: [E.primario, E.suave], verde: [L.verde, E.suave], crudo: [E.suave, E.primario], bordo: [L.bordo, E.suave] };
