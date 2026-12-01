@@ -77,7 +77,7 @@ function script(src) {
 const avisar = d => parent.postMessage(d, location.origin);
 
 // cuánto dejar que se asiente cada parada (la caja, el ticket y las capas se suavizan; las cifras cuentan)
-const ESPERA = n => (['comanda', 'cierre'].includes(n) ? 3200 : /^r\d/.test(n) ? 2000 : /^c\d/.test(n) ? 1800 : 2300);
+const ESPERA = n => (['comanda', 'cierre'].includes(n) ? 3200 : /^r\d/.test(n) ? 2000 : /^c\d/.test(n) ? 2800 : 2300);
 
 export async function recorrer(deck) {
   try {
@@ -88,21 +88,21 @@ export async function recorrer(deck) {
     pdf.setProperties({ title: 'Dean & Dennys × BIG — Propuesta', author: 'BIG', subject: 'La propuesta de BIG para Dean & Dennys' });
     pdf.setFont('helvetica', 'normal');
 
-    // las páginas: una por parada; el menú, una por página del tablero
-    const paginas = [];
-    for (const n of deck.NOMBRES.filter(n => !FUERA.includes(n))) {
-      if (n === 'menu') for (let k = 0; k < deck.menu.paginas; k++) paginas.push({ n, k });
-      else paginas.push({ n });
-    }
+    // el PDF es un resumen: una página por sección. Lo que en la web va en pasos se junta en una (la receta, en su
+    // último paso con las seis etapas a la vista; la 360, con las seis piezas; el menú, con todos los talentos;
+    // la cocina, con los seis trabajos). Ver .modo-pdf en styles.css
+    const nombres = deck.NOMBRES.filter(n => !FUERA.includes(n));
+    const recetas = nombres.filter(n => /^r\d+$/.test(n)), campanas = nombres.filter(n => /^c\d+$/.test(n));
+    const paginas = nombres.filter(n => (!recetas.includes(n) || n === recetas.at(-1)) && (!campanas.includes(n) || n === campanas[0])).map(n => ({ n }));
     deck.ticketYa();
     const escenario = document.querySelector('.escenario');
     const sprite = document.querySelector('svg.sprite');
     const fondo = getComputedStyle(document.documentElement).backgroundColor;
 
     for (let i = 0; i < paginas.length; i++) {
-      const { n, k } = paginas[i];
+      const { n } = paginas[i];
       avisar({ tipo: 'pdf-avance', i: i + 1, n: paginas.length });
-      if (k > 0) { deck.paginar(1); await esperar(1300); } else { deck.irParada(n); await esperar(ESPERA(n)); }
+      deck.irParada(n); await esperar(ESPERA(n));
       await cuadros(2);
 
       const lienzo = document.createElement('canvas');

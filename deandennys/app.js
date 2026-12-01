@@ -168,12 +168,14 @@ function medirMenu() {
   const ancho = lista.clientWidth, alto = lista.clientHeight;
   if (!ancho || !alto) return;
   const movil = esMovil();
-  const cols = movil ? 1 : ancho > 980 ? 3 : ancho > 560 ? 2 : 1;
+  const cols = MODO_PDF ? 4 : movil ? 1 : ancho > 980 ? 3 : ancho > 560 ? 2 : 1;
   const filaMin = movil ? 56 : 68, gap = 2;
-  const filas = Math.max(3, Math.floor((alto + gap) / (filaMin + gap)));
+  // el PDF es un resumen: el menú entero en una página
+  const filas = MODO_PDF ? Math.ceil(filtrados().length / cols) : Math.max(3, Math.floor((alto + gap) / (filaMin + gap)));
   const fila = Math.floor((alto - gap * (filas - 1)) / filas);
   lista.style.setProperty('--cols', cols);
   lista.style.setProperty('--fila', `${Math.min(fila, movil ? 62 : 78)}px`);
+  lista.classList.toggle('is-compacta', MODO_PDF);
   const antes = MENU.porPagina;
   Object.assign(MENU, { cols, filas, porPagina: cols * filas });
   if (antes !== MENU.porPagina) { MENU.pagina = Math.min(MENU.pagina, paginas() - 1); pintarMenu(0); }
@@ -294,6 +296,8 @@ function armarCampana() {
   $('.campana__puntos').innerHTML = ETAPAS.map((e, i) => `<li><button type="button" data-i="${i}" aria-label="${esc(e.t)}">${icono(ICONO_ETAPA[e.id])}</button></li>`).join('');
   $('.campana__puntos').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.sonar('toque'); irParadaNombre(P_CAMPANA[+b.dataset.i]); } });
   $('.campana__orbita').addEventListener('click', e => { const p = e.target.closest('.orbita__pieza'); if (p) { S.sonar('toque'); irParadaNombre(P_CAMPANA[+p.dataset.i]); } });
+  // en el PDF, las seis piezas con su línea (en la web se ven de a una)
+  if (MODO_PDF) $('.campana__col').append(el('ul', 'pdf-resumen', ETAPAS.map(e => `<li><span class="pdf-resumen__icono">${icono(ICONO_ETAPA[e.id])}</span><span><b>${esc(e.t)}</b>${esc(e.d)}</span></li>`).join('')));
   DOM.piezas = $$('.orbita__pieza');
   DOM.piezasSet = DOM.piezas.map(p => ({ x: gsap.quickSetter(p, 'x', 'px'), y: gsap.quickSetter(p, 'y', 'px'), s: gsap.quickSetter(p, 'scale'), r: gsap.quickSetter(p, 'rotation', 'deg') }));
 }
@@ -356,6 +360,7 @@ function armarTrabajos() {
   const caja = $('.estampillas');
   caja.innerHTML = PROPUESTAS.map((p, i) => `<div class="estampilla" data-i="${i}"><span class="estampilla__papel"><img class="estampilla__foto" src="assets/trabajos/${p.img}" alt="" loading="lazy" draggable="false"><span class="estampilla__pie"><span>${esc(p.t)}</span><span>${esc(p.marca)}</span></span></span></div>`).join('');
   for (const e of $$('.estampilla')) arrastrable(e);
+  if (MODO_PDF) $('.propuestas__col').append(el('ul', 'pdf-resumen pdf-resumen--cocina', PROPUESTAS.map(p => `<li><span><b>${esc(p.marca)} · ${esc(p.t)}</b>${esc(p.d)}</span></li>`).join('')));
   activarPropuesta(0);
 }
 function ubicarEstampas() {
@@ -727,7 +732,7 @@ const TOMAS = {
   // la receta: la caja al centro, lo apilado adentro y lo que falta arriba, explotado
   ...Object.fromEntries(P_RECETA.map((n, i) => [n, toma({ cam: { p: [0, 1.3, 7.5], m: [0, 1.0 - i * .045, 0] }, caja: { x: 0, z: 0, ry: -.1, abre: 1 }, burger: { vapor: i >= 3 ? .4 : .15 }, luz: [0, 1.4, 2.6] })])),
   // la 360: la hamburguesa sola sobre la mesa (apoyada), con las piezas girando alrededor
-  ...Object.fromEntries(P_CAMPANA.map(n => [n, toma({ cam: { p: [.45, 1.95, 7.6], m: [.5, .48, 0] }, caja: { x: FUERA_DER, z: -.4, abre: 0 }, burger: { x: .55, y: 0, z: 0, enCaja: 0, vapor: .25 }, luz: [.6, 1.2, 2.6] })])),
+  ...Object.fromEntries(P_CAMPANA.map(n => [n, toma({ cam: { p: [.45, 1.95, 7.6], m: [.5, .48, 0] }, caja: { x: FUERA_DER + .9, z: -.4, abre: 0 }, burger: { x: .55, y: 0, z: 0, enCaja: 0, vapor: .25 }, luz: [.6, 1.2, 2.6] })])),
   propuestas: toma({ cam: { p: [0, 1.6, 7.2], m: [0, .9, 0] }, caja: { x: FUERA_DER, abre: 0 }, burger: { vapor: 0 } }),
   // el ticket parado a la derecha, más grande que en la v3 (se lee entero)
   comanda: toma({ cam: { p: [.6, 1.6, 6.9], m: [.66, .8, 0] }, caja: { x: .42, z: 0, ry: -.1, abre: 1 }, burger: { vapor: .4 }, ticket: { x: 1.86, y: 0, z: .42, ancho: .7, v: 1, ry: -.24 }, luz: [.7, 1.2, 2.6] }),
@@ -1214,37 +1219,10 @@ for (const b of $$('[data-activar-sonido]')) {
     setTimeout(pintarSonido, 500);
   });
 }
-import('./pdf.js?v=1').then(m => m.botonPDF($('.pdf'), { alEmpezar: () => S.sonar('toque') }));
+import('./pdf.js?v=2').then(m => m.botonPDF($('.pdf'), { alEmpezar: () => S.sonar('toque') }));
 $('.aire__tocar').addEventListener('click', () => paso(1, true));
 $('.inicio__tocar').addEventListener('click', () => paso(1, true));
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => setTimeout(pintarSonido, 120), { passive: true });
-
-/* ——— la plancha del cargador ——— */
-function carneCarga(p) {
-  const cx = 120, cy = 84, r0 = 20 + p * 34, N = 84;
-  let d = '';
-  for (let i = 0; i <= N; i++) {
-    const a = i / N * Math.PI * 2;
-    const encaje = (Math.sin(a * 9 + 1.3) * .035 + Math.sin(a * 17 + .7) * .03 + Math.sin(a * 29 + 2.1) * .025) * (.2 + p * 1.6);
-    const r = r0 * (1 + encaje);
-    d += `${i ? 'L' : 'M'}${(cx + Math.cos(a) * r * (1 + p * .18)).toFixed(1)} ${(cy + Math.sin(a) * r * (.95 - p * .12)).toFixed(1)}`;
-  }
-  return d + 'Z';
-}
-const GRASA = Array.from({ length: 14 }, (_, i) => ({ a: i * 2.39, r: 1.05 + (i % 4) * .12, t: -1 }));
-function grasaCarga(p, ahora) {
-  const g = $('.cargador__grasa');
-  if (!g.childElementCount) g.innerHTML = GRASA.map(() => '<circle r="0"/>').join('');
-  const r0 = 20 + p * 34;
-  [...g.children].forEach((c, i) => {
-    const q = GRASA[i];
-    if (ahora - q.t > .5 + (i % 3) * .2) { q.t = ahora - Math.random() * .2; q.a = Math.random() * Math.PI * 2; }
-    const f = clamp((ahora - q.t) / .5);
-    c.setAttribute('cx', (120 + Math.cos(q.a) * r0 * q.r * (1.2 + f * .25)).toFixed(1));
-    c.setAttribute('cy', (84 + Math.sin(q.a) * r0 * q.r * .9).toFixed(1));
-    c.setAttribute('r', (p > .05 ? (1 - f) * (1.2 + (i % 3) * .6) : 0).toFixed(2));
-  });
-}
 
 /* ——— arranque ——— */
 let avance = 0;
@@ -1261,7 +1239,6 @@ function presentar() {
     const d = REDUCIDO ? 0 : 1;
     const tl = introTL = gsap.timeline({ onComplete: ok });
     tl.to('.cargador .activar, .cargador__texto, .cargador__n', { autoAlpha: 0, y: 8 * M, duration: .35 * d, stagger: .04 }, .25 * d);
-    tl.to('.cargador__plancha', { autoAlpha: 0, scale: 1.04, duration: .5 * d, ease: 'power2.in' }, .4 * d);
     tl.call(() => { document.body.classList.remove('is-cargando'); S.plancha(false); }, [], .8 * d);
     tl.to('.cargador', { autoAlpha: 0, duration: .6 * d }, .8 * d);
   });
@@ -1282,7 +1259,7 @@ async function arrancar() {
   S.avisarCambios(pintarSonido);
   pintarSonido();
   DOM.siguiente = $('.siguiente');
-  const numero = $('.cargador__n'), cargador = $('.cargador'), carne = $('.cargador__carne');
+  const numero = $('.cargador__n'), cargador = $('.cargador');
   const tareas = [
     tarea(Promise.all([
       document.fonts.load('800 40px "Archivo"'), document.fonts.load('500 16px "Inter"'), document.fonts.load('600 16px "Inter"'),
@@ -1321,8 +1298,6 @@ async function arrancar() {
       visto += (meta - visto) * (REDUCIDO ? 1 : .08);
       if (meta >= 1 && visto > .995) visto = 1;
       numero.textContent = Math.round(visto * 100);
-      carne.setAttribute('d', carneCarga(visto));
-      grasaCarga(visto, performance.now() / 1000);
       // detrás del cargador se va dibujando el arranque (sombras, texturas y el ticket ya subidos a la placa)
       if (escena && CLAVES.length) { aplicar3D(0, 1 / 60, performance.now() / 1000); escena.render(performance.now() / 1000); }
       const pasoCarga = Math.floor(visto * 8);
@@ -1358,7 +1333,7 @@ async function arrancar() {
     lenis ? lenis.scrollTo(paradaActual * unidad, { immediate: true, force: true }) : scrollTo(0, paradaActual * unidad);
   }
   addEventListener('hashchange', () => irA(location.hash.slice(1)));
-  if (MODO_PDF) import('./pdf.js?v=1').then(m => m.recorrer(window.__deck));
+  if (MODO_PDF) import('./pdf.js?v=2').then(m => m.recorrer(window.__deck));
   addEventListener('popstate', () => irA(location.hash.slice(1)));
 }
 
