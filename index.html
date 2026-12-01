@@ -591,81 +591,61 @@ h1.split .w > span { display: inline-block; transform: translateY(115%); }
   .rail-arrow.next { right: 10px; }
 }
 
-/* ---------- MOSAICO (todos los creadores) ---------- */
-/* mientras no se toque «Ver categorías», la página termina en el mosaico:
-   las categorías quedan ocultas y el scroll se usa para recorrerlo */
-/* (sin display:none: el resto del script sigue midiendo las categorías) */
+/* ---------- TODOS LOS CREADORES (grilla) ---------- */
+/* debajo de la portada: todos los creadores uno al lado del otro, en una
+   grilla pareja con las mismas tarjetas de siempre, mujeres y hombres
+   intercalados. La arma el JS con las tarjetas de Mujeres y Hombres, así
+   cada alta nueva aparece sola. Mientras no se toque «Ver categorías», la
+   página termina acá: las categorías quedan ocultas (sin display:none, el
+   resto del script sigue midiéndolas). */
 html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
-/* idea de igna.space/inspo: un bloque de tarjetas en columnas que se repite
-   para todos lados. Se arrastra con inercia, y la rueda, el trackpad y las
-   flechas lo recorren cuando ocupa la pantalla. Las
-   tarjetas salen de las de Mujeres y Hombres (JS), intercaladas, así cada
-   alta nueva aparece sola. Solo se dibujan las que están a la vista. */
-.mosaico {
-  position: relative; height: 100vh; height: 100svh; min-height: 560px;
-  overflow: hidden; background: var(--fondo);
+.mosaico { position: relative; background: var(--fondo); padding: 92px 0 0; }
+/* las tarjetas son las mismas de las categorías (.bcard, clonadas por JS):
+   foto, nombre arriba y chips abajo, adentro de la tarjeta */
+.mz-grilla {
+  width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 32px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 12px;
 }
-.mz-lienzo {
-  position: absolute; inset: 0; overflow: hidden;
-  cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px, #000 calc(100% - 20px), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 36px, #000 calc(100% - 20px), transparent 100%);
+.mz-grilla .bcard { width: 100%; flex: none; perspective: 600px; }
+.mz-grilla .bcard-tilt { border-radius: 16px; }
+.mz-grilla .bcard-top { top: 11px; left: 10px; right: 10px; gap: 2px; }
+.mz-grilla .bcard-name { font-size: 14px; letter-spacing: -0.02em; }
+.mz-grilla .bcard-role { font-size: 9px; }
+.mz-grilla .bcard-bottom { left: 8px; right: 8px; bottom: 8px; gap: 3px; }
+.mz-grilla .bcard-chip { padding: 3px 5px 3px 3px; font-size: 8.5px; gap: 1px; letter-spacing: -0.01em; }
+.mz-grilla .bcard-chip svg { width: 10px; height: 10px; }
+.mz-grilla .bcard.visto {
+  animation: cardReveal .9s var(--ease-io) forwards;
+  animation-delay: calc(min(var(--k, 0), 8) * 45ms);
 }
-.mz-lienzo.agarrado { cursor: grabbing; }
-.mz-pieza {
-  position: absolute; left: 0; top: 0; overflow: hidden; border-radius: 24px;
-  background: #ecc8a8; will-change: transform; contain: layout paint;
-  border-radius: 18px;
+@media (max-width: 860px) {
+  .mosaico { padding: 84px 0 0; }
+  .mz-grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 12px; }
+  .mz-grilla .bcard-tilt { border-radius: 14px; }
+  .mz-grilla .bcard-name { font-size: 12.5px; }
+  .mz-grilla .bcard-role { font-size: 8.5px; }
+  .mz-grilla .bcard-chip { font-size: 8px; }
+  .mz-grilla .bcard-chip svg { width: 9px; height: 9px; }
 }
-.mz-pieza img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%;
-  pointer-events: none; -webkit-user-drag: none;
-  opacity: 0; transition: opacity .5s ease, scale .8s var(--ease-io);
-}
-.mz-pieza.lista img { opacity: 1; }
-@media (hover: hover) { .mz-pieza:hover img { scale: 1.04; } }
-.mz-pieza::before {
-  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background:
-    linear-gradient(to bottom, rgba(13,13,23,0) 62%, rgba(13,13,23,.72) 100%),
-    linear-gradient(to bottom, rgba(13,13,23,.8) 0%, rgba(13,13,23,0) 30%);
-}
-.mz-top { position: absolute; z-index: 2; top: 13px; left: 13px; right: 13px; pointer-events: none; }
-.mz-nombre { color: var(--blanco); font-size: 17px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
-.mz-rol { margin-top: 3px; color: rgba(255,255,255,.78); font-size: 10.5px; line-height: 1.3; }
-.mz-chips { position: absolute; z-index: 2; left: 11px; right: 11px; bottom: 11px; display: flex; flex-wrap: wrap; gap: 4px; }
-/* sin backdrop-filter: con decenas de tarjetas moviéndose cada cuadro el
-   desenfoque cuesta caro; un vidrio claro alcanza sobre la foto oscurecida */
-.mz-chips .bcard-chip {
-  padding: 5px 7px 5px 5px; gap: 3px; font-size: 10.5px;
-  background: rgba(255,255,255,.24); border-color: rgba(255,255,255,.28);
-  -webkit-backdrop-filter: none; backdrop-filter: none;
-}
-.mz-chips .bcard-chip:hover { background: rgba(255,255,255,.42); }
-.mz-chips .bcard-chip svg { width: 13px; height: 13px; }
+/* al final de la grilla, sin flotar encima de los chips */
+.mz-pie { display: flex; justify-content: center; margin-top: 20px; padding-bottom: 20px; }
 .mz-boton {
-  position: absolute; z-index: 3; left: 50%; bottom: max(32px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
+  pointer-events: auto;
   display: inline-flex; align-items: center; gap: 10px;
-  padding: 15px 22px 15px 24px; border-radius: 999px; border: 1px solid #994712;
+  padding: 18px 28px 18px 30px; border-radius: 999px; border: 1px solid #994712;
   background: var(--naranja); color: var(--blanco); cursor: pointer;
-  font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+  font-family: inherit; font-size: 17px; font-weight: 700; letter-spacing: -0.01em;
   box-shadow: 0 14px 34px rgba(243,111,44,.32);
   transition: background .25s ease, border-color .25s ease, transform .35s var(--ease-io), box-shadow .35s var(--ease-io);
 }
-.mz-boton:hover { background: var(--azul); border-color: var(--azul); transform: translateX(-50%) translateY(-3px); box-shadow: 0 18px 40px rgba(51,65,154,.32); }
+.mz-boton:hover { background: var(--azul); border-color: var(--azul); transform: translateY(-3px); box-shadow: 0 18px 40px rgba(51,65,154,.32); }
 .mz-boton:focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; }
 .mz-boton svg { display: block; transition: transform .35s var(--ease-io); }
 .mz-boton:hover svg { transform: translateY(2px); }
 @media (max-width: 860px) {
-  .mz-pieza { border-radius: 14px; }
-  .mz-top { top: 9px; left: 9px; right: 9px; }
-  .mz-nombre { font-size: 13px; }
-  .mz-rol { font-size: 9px; margin-top: 2px; }
-  .mz-chips { left: 7px; right: 7px; bottom: 7px; gap: 3px; }
-  .mz-chips .bcard-chip { padding: 3px 5px 3px 3px; font-size: 8.5px; gap: 2px; }
-  .mz-chips .bcard-chip svg { width: 10px; height: 10px; }
-  .mz-boton { padding: 13px 18px 13px 20px; font-size: 14px; }
+  .mz-pie { margin-top: 16px; padding-bottom: 16px; }
+  .mz-boton { padding: 15px 22px 15px 24px; font-size: 15.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -751,11 +731,13 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
   </div>
 
   <section class="mosaico" id="mosaico" aria-label="Todos los creadores">
-    <div class="mz-lienzo" id="mzLienzo"></div>
-    <button class="mz-boton" id="mzBoton" type="button">
-      Ver categorías
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.5v10.5M2.5 7.5 7 12l4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
+    <div class="mz-grilla" id="mzGrilla"></div>
+    <div class="mz-pie">
+      <button class="mz-boton" id="mzBoton" type="button">
+        Ver categorías
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.5v10.5M2.5 7.5 7 12l4.5-4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
   </section>
 
   <div class="below-hero">
@@ -3705,7 +3687,6 @@ tabEls.forEach(t => {
   });
 });
 document.getElementById('navBrand').addEventListener('click', () => scrollToY(0));
-document.getElementById('scrollCue').addEventListener('click', () => scrollToEl(document.getElementById('mosaico')));
 // las categorías aparecen recién al pedirlas (botón del mosaico, solapas o
 // menú del dock); el resize avisa a los carriles que ya tienen tamaño
 function abrirCategorias() {
@@ -3717,6 +3698,7 @@ function abrirCategorias() {
 document.addEventListener('click', (e) => {
   if (e.target.closest('.dock-tab, .cat-menu-link')) abrirCategorias();
 }, true);
+document.getElementById('scrollCue').addEventListener('click', () => scrollToEl(document.getElementById('mosaico')));
 document.getElementById('mzBoton').addEventListener('click', () => {
   abrirCategorias();
   scrollToEl(document.getElementById('catViewport'));
@@ -4286,206 +4268,43 @@ document.querySelectorAll('.cat-rail').forEach(catRail => {
   new ResizeObserver(measure).observe(viewport);
 });
 
-// ---------- mosaico: todos los creadores ----------
-// Las tarjetas salen de Mujeres y Hombres, cada lista en su orden (llegada /
-// alcance) y mezcladas parejo: se ordenan por su posición relativa dentro de
-// su lista, así quedan intercaladas de punta a punta aunque una sea más
-// larga. Mosaico en columnas (cada tarjeta va a la más corta); ese bloque se
-// repite infinito en x e y, y solo existen en el DOM las tarjetas a la vista.
+// ---------- todos los creadores: grilla ----------
+// Las mismas tarjetas de Mujeres y Hombres (clonadas), cada lista en su
+// orden (llegada / alcance) y mezcladas parejo: se ordenan por su posición
+// relativa dentro de su lista, así quedan intercaladas de punta a punta
+// aunque una sea más larga. Cada alta nueva aparece sola.
 (() => {
-  const seccion = document.getElementById('mosaico');
-  const lienzo = document.getElementById('mzLienzo');
+  const grilla = document.getElementById('mzGrilla');
   const leer = (slug) => Array.from(document.querySelectorAll(`#cat-${slug} .bcard`));
   const listas = [leer('mujeres'), leer('hombres')];
-  const DATOS = listas
+  const items = listas
     .flatMap((lista, k) => lista.map((card, i) => ({ card, pos: (i + .5) / lista.length, k })))
-    .sort((a, b) => a.pos - b.pos || a.k - b.k)
-    .map(({ card }) => ({
-      foto: card.querySelector('.bcard-photo').getAttribute('src'),
-      nombre: card.querySelector('.bcard-name').textContent.trim(),
-      rol: (card.querySelector('.bcard-role') || {}).textContent || '',
-      chips: card.querySelector('.bcard-bottom').innerHTML
-    }));
-  if (!DATOS.length) return;
-
-  // alturas variadas (las fotos son 2:3) para que el mosaico respire
-  const RATIOS = [1.5, 1.22, 1.38, 1.62, 1.3, 1.45, 1.18];
-  let COL, GAP, NCOL, piezas, TW, TH;
-  function armar() {
-    const angosta = window.innerWidth < 861;
-    COL = angosta ? 124 : 184; GAP = angosta ? 8 : 12; NCOL = angosta ? 8 : 11;
-    const altos = new Array(NCOL).fill(0);
-    const cols = Array.from({ length: NCOL }, () => []);
-    piezas = DATOS.map((d, i) => {
-      const alto = Math.round(COL * RATIOS[i % RATIOS.length]);
-      const c = altos.indexOf(Math.min(...altos));
-      const p = { i, w: COL, h: alto, x: 0, y: 0 };
-      cols[c].push(p);
-      altos[c] += alto + GAP;
-      return p;
-    });
-    // el bloque tiene que cerrar parejo al repetirse: lo que le falta a cada
-    // columna se reparte entre todas sus tarjetas, no solo en la última
-    TW = NCOL * (COL + GAP); TH = Math.max(...altos);
-    cols.forEach((col, c) => {
-      const extra = (TH - altos[c]) / col.length;
-      let y = 0;
-      col.forEach(p => { p.h = Math.round(p.h + extra); p.x = c * (COL + GAP); p.y = Math.round(y); y += p.h + GAP; });
-    });
-  }
-  armar();
-
-  const vivas = new Map();
-  function nueva(p) {
-    const d = DATOS[p.i];
-    const el = document.createElement('figure');
-    el.className = 'mz-pieza';
-    el.style.width = p.w + 'px'; el.style.height = p.h + 'px';
-    el.innerHTML = `<div class="mz-top"><h3 class="mz-nombre"></h3><p class="mz-rol"></p></div><div class="mz-chips">${d.chips}</div>`;
-    el.querySelector('.mz-nombre').textContent = d.nombre;
-    el.querySelector('.mz-rol').textContent = d.rol;
-    el.querySelectorAll('a').forEach(a => { a.draggable = false; });
-    const img = new Image();
-    img.decoding = 'async'; img.alt = d.nombre; img.draggable = false;
-    const lista = () => el.classList.add('lista');
-    img.onload = () => (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(lista);
-    img.onerror = lista;
-    img.src = d.foto;
-    el.prepend(img);
-    lienzo.append(el);
+    .sort((a, b) => a.pos - b.pos || a.k - b.k);
+  const frag = document.createDocumentFragment();
+  const piezas = items.map(({ card }) => {
+    const el = card.cloneNode(true);
+    el.removeAttribute('style');
+    const img = el.querySelector('.bcard-photo');
+    img.classList.remove('is-pending');
+    if (!(img.complete && img.naturalWidth)) {
+      img.classList.add('is-pending');
+      const ver = () => img.classList.remove('is-pending');
+      img.addEventListener('load', () => (img.decode ? img.decode() : Promise.resolve()).catch(() => {}).then(ver), { once: true });
+      img.addEventListener('error', ver, { once: true });
+    }
+    frag.append(el);
     return el;
-  }
-
-  // cámara: arranca corrida para que la primera tarjeta no quede pegada al borde
-  const cam = { x: -Math.min(80, window.innerWidth * .05), y: -110 };
-  let W = 0, H = 0;
-  const medir = () => { W = lienzo.clientWidth; H = lienzo.clientHeight; };
-  medir();
-  function pintar() {
-    const M = 200;
-    const tx0 = Math.floor((cam.x - M) / TW), tx1 = Math.floor((cam.x + W + M) / TW);
-    const ty0 = Math.floor((cam.y - M) / TH), ty1 = Math.floor((cam.y + H + M) / TH);
-    const ver = new Set();
-    for (let tx = tx0; tx <= tx1; tx++) for (let ty = ty0; ty <= ty1; ty++) {
-      for (const p of piezas) {
-        const x = tx * TW + p.x - cam.x, y = ty * TH + p.y - cam.y;
-        if (x + p.w < -M || x > W + M || y + p.h < -M || y > H + M) continue;
-        const clave = p.i + ':' + tx + ':' + ty;
-        ver.add(clave);
-        let el = vivas.get(clave);
-        if (!el) { el = nueva(p); vivas.set(clave, el); }
-        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      }
-    }
-    for (const [clave, el] of vivas) if (!ver.has(clave)) { el.remove(); vivas.delete(clave); }
-  }
-
-  // movimiento: quieto hasta que lo arrastran o scrollean; el arrastre
-  // sigue un poco por inercia al soltar
-  let vel = { x: 0, y: 0 };            // px/s, inercia del arrastre
-  let agarre = null, arrastrado = false, raf = null, ultimo = 0, visible = false;
-  function cuadro(now) {
-    const dt = Math.min(.05, ultimo ? (now - ultimo) / 1000 : 1 / 60);
-    ultimo = now;
-    if (!agarre) {
-      const f = Math.exp(-dt / .38);
-      cam.x += vel.x * dt;
-      cam.y += vel.y * dt;
-      vel.x *= f; vel.y *= f;
-    }
-    pintar();
-    const quieto = !agarre && Math.abs(vel.x) < 2 && Math.abs(vel.y) < 2;
-    if (!visible || quieto) { raf = null; ultimo = 0; return; }
-    raf = requestAnimationFrame(cuadro);
-  }
-  const andar = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(cuadro); };
-
-  // el arrastre recién toma el puntero después de unos píxeles: así un toque
-  // sobre un chip sigue siendo un click en el link
-  lienzo.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
-    agarre = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), id: e.pointerId, tomado: false };
-    arrastrado = false; vel = { x: 0, y: 0 };
   });
-  lienzo.addEventListener('pointermove', (e) => {
-    if (!agarre || e.pointerId !== agarre.id) return;
-    if (!agarre.tomado) {
-      if (Math.hypot(e.clientX - agarre.x0, e.clientY - agarre.y0) < 6) return;
-      agarre.tomado = true; arrastrado = true;
-      try { lienzo.setPointerCapture(e.pointerId); } catch (_) {}
-      lienzo.classList.add('agarrado');
-      andar();
-    }
-    const ahora = performance.now();
-    const dx = e.clientX - agarre.x, dy = e.clientY - agarre.y;
-    const dt = Math.max(8, ahora - agarre.t) / 1000;
-    cam.x -= dx; cam.y -= dy;
-    vel = { x: -dx / dt, y: -dy / dt };
-    agarre.x = e.clientX; agarre.y = e.clientY; agarre.t = ahora;
-    andar();
-  });
-  const soltar = (e) => {
-    if (!agarre || e.pointerId !== agarre.id) return;
-    if (performance.now() - agarre.t > 90 || REDUCE_MOTION || e.type === 'pointercancel') vel = { x: 0, y: 0 };
-    const lim = 2600; // px/s
-    vel.x = Math.max(-lim, Math.min(lim, vel.x)); vel.y = Math.max(-lim, Math.min(lim, vel.y));
-    agarre = null; lienzo.classList.remove('agarrado');
-    andar();
-  };
-  lienzo.addEventListener('pointerup', soltar);
-  lienzo.addEventListener('pointercancel', soltar);
-  // si hubo arrastre, el click que viene después no abre ningún link
-  lienzo.addEventListener('click', (e) => {
-    if (arrastrado) { e.preventDefault(); e.stopPropagation(); arrastrado = false; }
-  }, true);
-  lienzo.addEventListener('dragstart', (e) => e.preventDefault());
+  grilla.append(frag);
+  if (!REDUCE_MOTION && window.matchMedia('(hover: hover)').matches) piezas.forEach(initCardTilt);
 
-  // con el mosaico ocupando la pantalla (y las categorías todavía ocultas)
-  // la rueda, el trackpad y las flechas lo recorren en vez de mover la página.
-  // Mientras la página todavía está llegando, el scroll sigue siendo de ella.
-  const enPantalla = () => document.documentElement.classList.contains('mz-cerrado')
-    && Math.abs(seccion.getBoundingClientRect().top) < 2;
-  const mover = (dx, dy) => { cam.x += dx; cam.y += dy; vel = { x: 0, y: 0 }; pintar(); andar(); };
-  lienzo.addEventListener('wheel', (e) => {
-    if (e.ctrlKey) return;
-    const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
-    const deCostado = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-    if (!deCostado && !enPantalla()) return;
-    e.preventDefault();
-    if (e.shiftKey && !e.deltaX) mover(e.deltaY * k, 0);
-    else mover(e.deltaX * k, deCostado ? 0 : e.deltaY * k);
-  }, { passive: false });
-  document.addEventListener('keydown', (e) => {
-    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || !enPantalla()) return;
-    const el = document.activeElement;
-    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
-    const paso = 140, h = window.innerHeight * .8;
-    const mapa = { ArrowLeft: [-paso, 0], ArrowRight: [paso, 0], ArrowUp: [0, -paso], ArrowDown: [0, paso], PageDown: [0, h], PageUp: [0, -h] };
-    if (e.key === ' ' && !(el && el.closest('button, a'))) mapa[' '] = [0, e.shiftKey ? -h : h];
-    const d = mapa[e.key];
-    if (!d) return;
-    e.preventDefault();
-    mover(d[0], d[1]);
-  }, true);
-
-  new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
-    if (visible) andar();
-  }, { rootMargin: '120px 0px' }).observe(seccion);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; ultimo = 0; } else andar();
-  });
-
-  let espera;
-  window.addEventListener('resize', () => {
-    clearTimeout(espera);
-    espera = setTimeout(() => {
-      const antes = NCOL + ':' + COL;
-      medir(); armar();
-      if (antes !== NCOL + ':' + COL) { for (const el of vivas.values()) el.remove(); vivas.clear(); }
-      pintar();
-    }, 150);
-  });
-  pintar();
+  // cada fila sube apenas entra en pantalla; --k escalona dentro de la fila
+  if (REDUCE_MOTION || !('IntersectionObserver' in window)) { piezas.forEach(p => p.classList.add('visto')); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.filter(e => e.isIntersecting).forEach((e, k) => {
+      e.target.style.setProperty('--k', k); e.target.classList.add('visto'); io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  piezas.forEach(p => io.observe(p));
 })();
 </script>
