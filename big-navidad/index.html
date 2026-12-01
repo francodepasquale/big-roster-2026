@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#b51f2c">
+  <title>BIG · Calendario de adviento</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="El calendario de adviento de BIG: 24 puertas, 24 historias de nuestros creadores. Diciembre 2026.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body class="is-cargando sin-barra en-portada" data-parada="portada">
+  <h1 class="sr-only">El calendario de adviento de BIG: 24 puertas, 24 historias de nuestros creadores.</h1>
+
+  <!-- las estrellas a crayón: un solo dibujo, reutilizado en los fondos -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="ruido"/>
+        <feDisplacementMap in="SourceGraphic" in2="ruido" scale="5" result="corrido"/>
+        <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="grano"/>
+        <feColorMatrix in="grano" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.55" result="poros"/>
+        <feComposite in="corrido" in2="poros" operator="in"/>
+      </filter>
+    </defs>
+    <symbol id="estrella-crayon" viewBox="0 0 100 100">
+      <g filter="url(#crayon)">
+        <path d="M50 5 61 37 95 38 68 58 78 92 50 72 22 92 32 58 5 38 39 37z" fill="currentColor"/>
+        <path d="M50 12 58 38M44 33 50 14 57 36M30 44 70 44M26 42 47 47M54 47 74 42M40 60 34 84M60 60 66 84M38 54 50 66 62 54M46 30 54 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- los fondos: planos, en HTML y CSS. Papel crema, tejido de pulóver y estrellas a crayón. Sin nieve -->
+  <div class="fondos" aria-hidden="true">
+    <div class="fondo fondo--papel" data-fondo="idea">
+      <svg class="crayon crayon--1"><use href="#estrella-crayon"/></svg><svg class="crayon crayon--2"><use href="#estrella-crayon"/></svg><svg class="crayon crayon--3"><use href="#estrella-crayon"/></svg>
+      <div class="puno tejido tejido--guarda-roja"></div>
+    </div>
+    <div class="fondo fondo--bordo" data-fondo="historias">
+      <i class="luz"></i>
+      <svg class="crayon crayon--4"><use href="#estrella-crayon"/></svg>
+    </div>
+    <div class="fondo fondo--papel" data-fondo="calendario">
+      <svg class="crayon crayon--5"><use href="#estrella-crayon"/></svg><svg class="crayon crayon--6"><use href="#estrella-crayon"/></svg>
+    </div>
+    <div class="fondo fondo--tejido tejido tejido--campo-verde" data-fondo="combos"></div>
+    <div class="fondo fondo--papel" data-fondo="beneficios">
+      <svg class="crayon crayon--7"><use href="#estrella-crayon"/></svg><svg class="crayon crayon--8"><use href="#estrella-crayon"/></svg>
+      <div class="puno tejido tejido--guarda-verde"></div>
+    </div>
+    <div class="fondo fondo--bordo" data-fondo="hablamos">
+      <svg class="crayon crayon--9"><use href="#estrella-crayon"/></svg><svg class="crayon crayon--10"><use href="#estrella-crayon"/></svg><svg class="crayon crayon--11"><use href="#estrella-crayon"/></svg>
+    </div>
+  </div>
+
+  <!-- la portada: las dos hojas tejidas de la primera puerta. Se abren cuando la estrella se enciende -->
+  <div class="portal" aria-hidden="true">
+    <div class="portal__hoja portal__hoja--izq tejido tejido--guarda-roja"><i class="portal__perilla"></i></div>
+    <div class="portal__hoja portal__hoja--der tejido tejido--guarda-roja"><i class="portal__perilla"></i></div>
+  </div>
+
+  <!-- el objeto 3D: la estrella de papel. Un único lienzo transparente y fijo que viaja entre las anclas -->
+  <canvas class="objeto" aria-hidden="true"></canvas>
+  <div class="estallido" aria-hidden="true" data-estallido></div>
+
+  <!-- la carga: una estrella bordada en punto cruz que se completa con la carga real. Sin texto -->
+  <div class="carga" aria-hidden="true"><svg viewBox="0 0 100 100" data-carga></svg></div>
+  <p class="sr-only" role="status" aria-live="polite" data-carga-texto>Cargando</p>
+
+  <header class="barra">
+    <a class="logo vidrio" href="#idea" aria-label="BIG · volver al principio" data-tip="Inicio"><img src="assets/img/big-isologo.svg" alt="" width="98" height="109"></a>
+    <nav class="isla vidrio" aria-label="Capítulos" data-isla></nav>
+    <button class="sonido vidrio" type="button" aria-pressed="true" aria-label="Sonido" data-tip="Sonido">
+      <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+  </header>
+
+  <main class="escenario">
+    <!-- 0 · la portada: la estrella sobre la puerta tejida. Sin texto: se agarra y se gira; un toque la enciende -->
+    <section class="capa" data-capa="portada" aria-label="Portada">
+      <div class="ancla" data-ancla></div>
+      <div class="ancla ancla--b" data-ancla-b></div>
+      <button class="sr-only" type="button" data-destapar>Encender la estrella y abrir el calendario</button>
+    </section>
+
+    <!-- 1 · la idea -->
+    <section class="capa" data-capa="idea" aria-labelledby="t-idea">
+      <div class="escena"><div class="ancla" data-ancla></div></div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-idea" class="recuadro__titulo recuadro__titulo--grande" data-idea-titulo></h2></div>
+        <div class="recuadro__panel"><ul class="filas" data-idea-filas></ul></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span data-idea-estado></span></span>
+          <button class="boton-pill" type="button" data-ir="historias">Detrás de cada puerta<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · detrás de cada puerta: la puerta de hoy, abierta y con luz adentro -->
+    <section class="capa" data-capa="historias" aria-labelledby="t-historias">
+      <div class="escena">
+        <div class="puerta-grande" data-puerta-grande>
+          <div class="ancla" data-ancla></div>
+        </div>
+      </div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-historias" class="recuadro__titulo recuadro__titulo--grande" data-historias-titulo></h2></div>
+        <div class="recuadro__panel" data-scroll-libre><ul class="filas" data-historias-filas></ul></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span data-historias-estado></span></span>
+          <button class="boton-pill" type="button" data-ir="calendario">Las 24 puertas<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · las 24 puertas: una casa navideña tejida (techo con guarda, chimenea de ladrillos, sin nieve); cada ventana se abre y muestra su creador -->
+    <section class="capa" data-capa="calendario" aria-labelledby="t-calendario">
+      <div class="escena">
+        <div class="armario" role="tablist" aria-label="Las 24 puertas" data-armario>
+          <i class="casa__chimenea tejido tejido--ladrillos" aria-hidden="true"></i><i class="casa__reborde tejido tejido--liso-rojo" aria-hidden="true"></i><i class="casa__techo tejido tejido--techo" aria-hidden="true"></i>
+          <div class="ancla" data-ancla></div>
+        </div>
+      </div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-calendario" class="recuadro__titulo recuadro__titulo--grande">Las 24 puertas</h2><span class="recuadro__dato" data-calendario-dato></span></div>
+        <div class="recuadro__panel" role="tabpanel" aria-live="polite" data-scroll-libre data-perfil></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span data-calendario-estado></span></span>
+          <button class="boton-pill" type="button" data-ir="combos">En equipo<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · los combos: tres polaroids pegadas sobre el tejido; el recuadro elige el combo -->
+    <section class="capa" data-capa="combos" aria-labelledby="t-combos">
+      <div class="escena">
+        <div class="trio" data-trio><div class="ancla" data-ancla></div></div>
+      </div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-combos" class="recuadro__titulo recuadro__titulo--grande" data-combos-titulo></h2></div>
+        <div class="recuadro__panel"><p class="bajada" data-combos-bajada></p><div class="filas" role="tablist" aria-label="Combos" data-combos></div></div>
+        <div class="recuadro__panel" aria-live="polite"><ul class="filas filas--redes" data-combo-redes></ul></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span data-combos-estado></span></span>
+          <button class="boton-pill" type="button" data-ir="beneficios">Los beneficios<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · los beneficios: el regalo tejido con la etiqueta de BIG -->
+    <section class="capa" data-capa="beneficios" aria-labelledby="t-beneficios">
+      <div class="escena">
+        <div class="regalo">
+          <div class="ancla" data-ancla></div>
+          <div class="regalo__caja tejido tejido--liso-rojo"><i class="regalo__cinta regalo__cinta--v"></i><i class="regalo__cinta regalo__cinta--h"></i></div>
+          <div class="regalo__tapa tejido tejido--liso-rojo"><i class="regalo__cinta regalo__cinta--v"></i></div>
+          <svg class="regalo__mono" viewBox="0 0 200 110" aria-hidden="true"><path d="M100 92C78 60 30 30 18 52c-10 18 14 36 82 40M100 92c22-32 70-62 82-40 10 18-14 36-82 40" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round"/><path d="M92 92 70 108M108 92l22 16" stroke="currentColor" stroke-width="16" stroke-linecap="round"/><circle cx="100" cy="90" r="14" fill="currentColor"/></svg>
+          <div class="regalo__etiqueta" role="img" aria-label="BIG"></div>
+        </div>
+      </div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-beneficios" class="recuadro__titulo recuadro__titulo--grande" data-beneficios-titulo></h2></div>
+        <div class="recuadro__panel"><ul class="filas" data-beneficios-filas></ul></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span data-beneficios-estado></span></span>
+          <button class="boton-pill" type="button" data-ir="hablamos">¿Hablamos?<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · el cierre: el árbol de polaroids con la estrella arriba, y un solo botón -->
+    <section class="capa" data-capa="hablamos" aria-labelledby="t-hablamos">
+      <div class="escena">
+        <div class="arbol" data-arbol><div class="ancla" data-ancla></div></div>
+      </div>
+      <div class="recuadro lado lado--cierre">
+        <div class="recuadro__cabeza"><h2 id="t-hablamos" class="recuadro__titulo recuadro__titulo--enorme" data-cierre-titulo></h2></div>
+        <div class="recuadro__panel"><p class="pregunta" data-cierre-pregunta></p><ul class="filas" data-cierre-filas></ul></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span data-mail-texto></span></span>
+          <a class="boton-pill" data-mail>¿Hablamos?<svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mando vidrio" aria-label="Navegación">
+    <button class="redondo" type="button" data-mando="atras" aria-label="Anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
+    <button class="redondo mando__sig" type="button" data-mando="adelante" aria-label="Siguiente" data-tip="Siguiente"><svg class="mando__icono" aria-hidden="true"><use href="#i-puerta"/></svg><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
+  </nav>
+  <div class="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>
