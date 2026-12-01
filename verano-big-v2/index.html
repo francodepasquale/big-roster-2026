@@ -13,10 +13,10 @@
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/damion.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261201a">
+  <link rel="stylesheet" href="styles.css?v=20261201b">
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
   <script src="assets/vendor/gsap.min.js" defer></script>
-  <script type="module" src="app.js?v=20261201a"></script>
+  <script type="module" src="app.js?v=20261201b"></script>
 </head>
 <body class="is-cargando sin-barra oficina" data-parada="portada">
   <h1 class="sr-only">Temporada BIG · Verano 2027.</h1>
@@ -39,9 +39,13 @@
   <header class="barra">
     <a class="logo vidrio" href="#portada" aria-label="BIG · volver a la portada" data-tip="Portada"><img src="assets/img/big-isologo.svg" alt="" width="98" height="109"></a>
     <nav class="isla vidrio" aria-label="Capítulos" data-isla></nav>
-    <button class="sonido vidrio" type="button" aria-pressed="true" aria-label="Sonido" data-tip="Sonido">
-      <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    </button>
+    <div class="barra__der">
+      <!-- el PDF se arma en el momento desde la página (pdf.js): siempre igual a lo publicado -->
+      <button class="descargar vidrio" type="button" aria-label="Descargar en PDF" data-tip="Descargar en PDF"><svg class="i" aria-hidden="true"><use href="#i-descargar"/></svg><svg class="descargar__anillo" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21"/></svg></button>
+      <button class="sonido vidrio" type="button" aria-pressed="true" aria-label="Sonido" data-tip="Sonido">
+        <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </header>
 
   <main class="escenario">
