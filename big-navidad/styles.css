@@ -165,6 +165,26 @@ body:not(.is-cargando) .carga { opacity: 0; }
 .puerta { position: relative; border-radius: calc(var(--p) * .09); perspective: calc(var(--p) * 5); cursor: pointer; }
 .puerta__hueco { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; display: grid; place-items: center; background: #f3c77a; box-shadow: inset 0 calc(var(--p) * .1) calc(var(--p) * .18) rgba(90, 30, 0, .5); }
 .puerta__hueco .pola { width: 72%; rotate: var(--r, -4deg); }
+/* un equipo: dos o tres polaroids en abanico adentro de la misma puerta (la del medio, más arriba y adelante) */
+.grupo { position: relative; display: block; width: 94%; aspect-ratio: 1.3; }
+.grupo .pola { position: absolute; top: 52%; translate: -50% -50%; rotate: var(--r); }
+.puerta__hueco .grupo .pola { width: 42%; }
+.grupo--2 .pola:nth-child(1) { left: 31%; } .grupo--2 .pola:nth-child(2) { left: 69%; }
+.grupo--3 .pola:nth-child(1) { left: 22%; } .grupo--3 .pola:nth-child(2) { left: 50%; z-index: 1; top: 46%; } .grupo--3 .pola:nth-child(3) { left: 78%; }
+.puerta-grande .puerta__hueco .grupo { width: 78%; translate: 12% 0; } /* corrido a la derecha: la hoja abierta tapa el lado izquierdo */
+.puerta-grande .puerta__hueco .grupo .pola { width: 40%; translate: -50% -50%; rotate: var(--r); }
+.puerta-grande .grupo .pola { --fs: calc(var(--d) * .04); }
+/* el descuento: una etiqueta roja chica colgada en la esquina, con el ícono (o el porcentaje si se cargó) */
+.puerta__etiqueta { position: absolute; right: 6%; top: 8%; z-index: 2; display: grid; place-items: center; width: 30%; height: auto; aspect-ratio: 1; border-radius: 50%; background: var(--m-primario); color: #fff; font-style: normal; font-family: var(--titulo); font-weight: 800; font-size: calc(var(--p) * .1); line-height: 1; rotate: 12deg; box-shadow: 0 3px 6px rgba(40, 6, 10, .45); }
+.puerta__etiqueta .i { width: 58%; height: 58%; stroke-width: 2.2; }
+.puerta-grande .puerta__etiqueta { width: 15%; font-size: calc(var(--d) * .04); }
+.rubro__descuento { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: var(--m-primario); color: #fff; font-size: 12.5px; white-space: nowrap; }
+.rubro__descuento .i { color: #fff; width: 15px; height: 15px; }
+/* el perfil de un equipo: el nombre en una línea y, abajo, las caras chicas con la comunidad sumada */
+.perfil__cabeza--equipo { grid-template-columns: auto minmax(0, 1fr); }
+.perfil__equipo { display: flex; align-items: center; gap: 10px; margin-top: 5px; font-size: 13.5px; font-weight: 500; color: var(--tinta-suave); }
+.perfil__equipo .caras--apiladas .cara { --t: 28px; margin-left: -8px; }
+.perfil__equipo .caras--apiladas .cara:first-child { margin-left: 0; }
 .puerta__hoja { position: absolute; inset: 0; border-radius: inherit; transform-origin: left center; transform-style: preserve-3d; transition: transform .85s var(--resorte); }
 .puerta__hoja > img, .puerta__dorso { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; backface-visibility: hidden; }
 .puerta__hoja > img { box-shadow: 0 2px 5px rgba(30, 2, 6, .35); object-fit: cover; }

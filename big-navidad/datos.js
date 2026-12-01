@@ -44,8 +44,8 @@ export const HISTORIAS = {
   ],
 };
 
-// Las 24 puertas: un creador del roster por día, en orden. `encuadre` es dónde cae la cara en la polaroid (object-position).
-// Para cambiar quién va detrás de una puerta, se cambia el orden de esta lista (puerta 1 = el primero).
+// Los creadores que aparecen en el deck (las puertas y el árbol del cierre). `encuadre` es dónde cae la cara en la polaroid
+// (object-position) y `corto`, el nombre escrito a mano en la polaroid si no alcanza con el primero.
 export const CREADORES = [
   { id: 'pia-scarnato', nombre: 'Pía Scarnato', usuario: '@piascarnato', rubro: 'Humor · Lifestyle', foto: 'assets/fotos/pia-scarnato.webp', redes: { instagram: 1100, tiktok: 2100, youtube: 993 } },
   { id: 'pelao-khe', nombre: 'Pelao Khe', usuario: '@pelao.khe', rubro: 'Humor · Sketch', foto: 'assets/fotos/pelao-khe.webp', redes: { instagram: 3000, tiktok: 5600, youtube: 100 } },
@@ -71,19 +71,52 @@ export const CREADORES = [
   { id: 'tomex', nombre: 'Tomex', usuario: '@eltomex', rubro: 'Tecnología', foto: 'assets/fotos/tomex.webp', redes: { instagram: 195, tiktok: 976, youtube: 1800 } },
   { id: 'eve-vidal', nombre: 'Eve Vidal', usuario: '@evecocinaybienestar', rubro: 'Cocina · Lifestyle', foto: 'assets/fotos/eve-vidal.webp', redes: { instagram: 388, tiktok: 360, youtube: 40 }, encuadre: '50% 26%' },
   { id: 'nachano', nombre: 'Nachano', usuario: '@nachano', rubro: 'Entretenimiento · Regalos', foto: 'assets/fotos/nachano.webp', redes: { instagram: 4000, tiktok: 9600, youtube: 5000 } },
+  { id: 'el-capo-willy', nombre: 'El Capo Willy', corto: 'Willy', usuario: '@elcapowilly', rubro: 'Humor · Sketch', foto: 'assets/fotos/el-capo-willy.webp', redes: { instagram: 1100, tiktok: 1100 } },
+  { id: 'giuli-lourdes', nombre: 'Giuli Lourdes', usuario: '@giulilourdes', rubro: 'Humor · Lifestyle', foto: 'assets/fotos/giuli-lourdes.webp', redes: { instagram: 317, tiktok: 868 }, encuadre: '50% 30%' },
+  { id: 'mely-francano', nombre: 'Mely Francano', usuario: '@melyfrancanoo', rubro: 'Humor · Sketch', foto: 'assets/fotos/mely-francano.webp', redes: { instagram: 154, tiktok: 434 } },
+  { id: 'giuli-bellicoso', nombre: 'Giuli Bellicoso', corto: 'Giuli B.', usuario: '@giuli.bellicoso', rubro: 'Humor · Sketch', foto: 'assets/fotos/giuli-bellicoso.webp', redes: { instagram: 252, tiktok: 748 } },
+  { id: 'soy-dalto', nombre: 'Soy Dalto', corto: 'Dalto', usuario: '@soydalto', rubro: 'Tecnología', foto: 'assets/fotos/soy-dalto.webp', redes: { instagram: 165, tiktok: 1400 } },
+  { id: 'lucas-monopoli', nombre: 'Lucas Monopoli', usuario: '@lucasmonopoli', rubro: 'Fitness', foto: 'assets/fotos/lucas-monopoli.webp', redes: { instagram: 76, tiktok: 173 } },
+  { id: 'hilario-jose', nombre: 'Hilario José', usuario: '@hilarioj0se', rubro: 'Humor', foto: 'assets/fotos/hilario-jose.webp', redes: { instagram: 192, tiktok: 600 } },
+  { id: 'joselo-marquez', nombre: 'Joselo Marquez', usuario: '@joselomarquez', rubro: 'Humor · Sketch', foto: 'assets/fotos/joselo-marquez.webp', redes: { instagram: 302, tiktok: 951 } },
+  { id: 'agustina-cambra', nombre: 'Agustina Cambra', corto: 'Agus', usuario: '@agusfc_', rubro: 'Lifestyle', foto: 'assets/fotos/agustina-cambra.webp', redes: { instagram: 35.3, tiktok: 2000, youtube: 8 } },
+  { id: 'ber-scarnato', nombre: 'Ber Scarnato', usuario: '@berscarnato', rubro: 'Humor · Sketch', foto: 'assets/fotos/ber-scarnato.webp', redes: { instagram: 432, tiktok: 742 } },
+  { id: 'meli-zeta', nombre: 'Meli Zeta', usuario: '@melizetaok', rubro: 'Libros · Cine · Series', foto: 'assets/fotos/meli-zeta.webp', redes: { instagram: 533, tiktok: 97.3, youtube: 8 } },
+  { id: 'tiago-bergallo', nombre: 'Tiago Bergallo', usuario: '@tiagobergallo', rubro: 'Humor · Trends', foto: 'assets/fotos/tiago-bergallo.webp', redes: { instagram: 140, tiktok: 615, youtube: 789 }, encuadre: '50% 26%' },
+  { id: 'santi-gallo', nombre: 'Santi Gallo', usuario: '@santigalloo', rubro: 'Humor · Lifestyle', foto: 'assets/fotos/santi-gallo.webp', redes: { instagram: 257, tiktok: 662.9 } },
 ];
 
-// Los combos: creadores en equipo. El primero es el del boceto del equipo comercial; los otros dos son sugeridos
-// (ver LEEME). `nombre` es como se lee el combo; la comunidad sumada se calcula sola con las redes.
-export const COMBOS = {
-  titulo: 'Creadores en equipo.',
-  bajada: 'Más de un perfil para sumar alcance, conversación e impacto.',
-  lista: [
-    { id: 'pia-cris-rena', nombre: 'Pía + Cris + Rena', creadores: ['pia-scarnato', 'cris-pierri', 'renata-blasevich'] },
-    { id: 'youtubers', nombre: 'Pablo + Benja + Mariano', creadores: ['pablo-bruschi', 'benja-calero', 'mariano-bondar'] },
-    { id: 'lifestyle', nombre: 'Martu + Fran + Brisa', creadores: ['martu-morales', 'fran-tita', 'yo-soy-brisa'] },
-  ],
-};
+// Las 24 puertas, en orden (la 1 es el 1 de diciembre). Cada una es:
+//   { creador: 'id' }                        un creador solo
+//   { creador: 'id', descuento: true }       un creador solo con descuento (con un número, p. ej. 20, se muestra «−20 %»)
+//   { equipo: 'Nombre', creadores: [...] }   un equipo de 2 o 3 creadores, con la comunidad sumada
+// Los equipos (salvo «Pía + Cris + Rena», del boceto) y los descuentos son una propuesta: confirmarlos con Comercial.
+export const PUERTAS = [
+  { equipo: 'Pía + Cris + Rena', creadores: ['pia-scarnato', 'cris-pierri', 'renata-blasevich'] },
+  { creador: 'pelao-khe' },
+  { creador: 'dulce-pink', descuento: true },
+  { equipo: 'Pablo + Benja + Mariano', creadores: ['pablo-bruschi', 'benja-calero', 'mariano-bondar'] },
+  { creador: 'domi-faena' },
+  { creador: 'hablemos-de-cine' },
+  { equipo: 'Martu + Fran + Brisa', creadores: ['martu-morales', 'fran-tita', 'yo-soy-brisa'] },
+  { creador: 'elnachetoo', descuento: true },
+  { creador: 'nanu-yael' },
+  { equipo: 'Los Arias + Tomás + Willy', creadores: ['los-arias-brothers', 'tomas-alvarez', 'el-capo-willy'] },
+  { creador: 'lubru-invierte' },
+  { creador: 'joselo-marquez', descuento: true },
+  { equipo: 'iNacho + Matías', creadores: ['inacho', 'matias-bottero'] },
+  { creador: 'agustina-cambra' },
+  { creador: 'hilario-jose', descuento: true },
+  { equipo: 'Giuli + Mely + Giuli B.', creadores: ['giuli-lourdes', 'mely-francano', 'giuli-bellicoso'] },
+  { creador: 'ber-scarnato' },
+  { creador: 'meli-zeta' },
+  { equipo: 'Tomex + Dalto', creadores: ['tomex', 'soy-dalto'] },
+  { creador: 'tiago-bergallo', descuento: true },
+  { creador: 'santi-gallo' },
+  { equipo: 'Juli + Lucas', creadores: ['juli-savioli', 'lucas-monopoli'] },
+  { creador: 'eve-vidal' },
+  { creador: 'nachano' },
+];
 
 export const BENEFICIOS = {
   titulo: 'Diciembre viene con regalo.',

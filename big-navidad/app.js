@@ -1,8 +1,8 @@
 // BIG — Calendario de adviento. La carga (una estrella en punto cruz), la portada (la estrella sobre la puerta tejida:
 // se agarra, se gira y un toque la enciende y abre las hojas), la navegación (un gesto = un paso), el viaje de la
-// estrella 3D entre las anclas de cada parada, las 24 puertas, los combos, el regalo y el árbol de polaroids.
+// estrella 3D entre las anclas de cada parada, las 24 puertas (creadores, descuentos y equipos), el regalo y el árbol.
 // El contenido está en datos.js; la estrella en objeto.js; el tejido en tejido.js; el sonido en sonido.js.
-import { MARCA, CONTACTO, IDEA, HISTORIAS, CREADORES, COMBOS, BENEFICIOS, CIERRE } from './datos.js';
+import { MARCA, CONTACTO, IDEA, HISTORIAS, CREADORES, PUERTAS, BENEFICIOS, CIERRE } from './datos.js';
 import { sprite } from './iconos.js';
 import * as S from './sonido.js';
 import { guarda, campo, caraPuerta, superficie, parcheB, ladrillos, aURL, tamano } from './tejido.js';
@@ -28,12 +28,11 @@ const DIA_HOY = forzado >= 1 && forzado <= 24 ? forzado : EN_DICIEMBRE ? Math.mi
 const ES_HOY = forzado >= 1 || (EN_DICIEMBRE && AHORA.getDate() <= 24);
 
 /* ═══ el recorrido ═══ */
-const PARADAS = ['portada', 'idea', 'historias', 'calendario', 'combos', 'beneficios', 'hablamos'];
+const PARADAS = ['portada', 'idea', 'historias', 'calendario', 'beneficios', 'hablamos'];
 const CAPITULOS = [
   { id: 'idea', icono: 'estrella', nombre: 'La idea' },
   { id: 'historias', icono: 'puerta', nombre: 'Detrás de cada puerta' },
   { id: 'calendario', icono: 'calendario', nombre: 'Las 24 puertas' },
-  { id: 'combos', icono: 'creadores', nombre: 'En equipo' },
   { id: 'beneficios', icono: 'regalo', nombre: 'Los beneficios' },
   { id: 'hablamos', icono: 'coordinar', nombre: '¿Hablamos?' },
 ];
@@ -44,7 +43,21 @@ const nf = (v, d = 0) => v.toLocaleString('es-AR', { minimumFractionDigits: d, m
 const miles = k => k >= 1000 ? `${nf(k / 1000, k >= 10000 ? 1 : 2).replace(/,?0+$/, '')} M` : `${nf(k)} K`;
 const sumaRedes = c => Object.values(c.redes).reduce((a, b) => a + b, 0);
 const porId = Object.fromEntries(CREADORES.map(c => [c.id, c]));
-const COMUNIDAD = CREADORES.reduce((a, c) => a + sumaRedes(c), 0);
+// las puertas: cada una es un creador (con o sin descuento) o un equipo; `gente` son sus creadores
+const PUERTA = PUERTAS.map(p => ({ ...p, gente: (p.creadores || [p.creador]).map(id => porId[id]), esEquipo: !!p.equipo }));
+const EN_PUERTAS = [...new Map(PUERTA.flatMap(p => p.gente).map(c => [c.id, c])).values()];
+const COMUNIDAD = EN_PUERTAS.reduce((a, c) => a + sumaRedes(c), 0);
+const EQUIPOS = PUERTA.filter(p => p.esEquipo).length, DESCUENTOS = PUERTA.filter(p => p.descuento).length;
+const nombrePuerta = p => p.esEquipo ? p.equipo : p.gente[0].nombre;
+const sumarRedes = gente => { const t = {}; for (const c of gente) for (const [r, v] of Object.entries(c.redes)) t[r] = (t[r] || 0) + v; return t; };
+// lo que hay adentro de una puerta: una polaroid, o dos o tres en abanico si es un equipo; el descuento, como una etiqueta
+const GIROS_EQUIPO = [[-9, 7], [-11, 2, 10]];
+function adentroHTML(p, i, { pie = false } = {}) {
+  const etiqueta = p.descuento ? `<i class="puerta__etiqueta" data-tip="${typeof p.descuento === 'number' ? `−${p.descuento} %` : 'Con descuento'}">${typeof p.descuento === 'number' ? `−${p.descuento}%` : ic('etiqueta')}</i>` : '';
+  if (!p.esEquipo) return polaHTML(p.gente[0], { pie: pie ? esc(nombreCorto(p.gente[0])) : '&nbsp;', estilo: `--r:${[-5, 4, -2, 6, -6, 3][i % 6]}deg;` }) + etiqueta;
+  const g = GIROS_EQUIPO[p.gente.length - 2];
+  return `<span class="grupo grupo--${p.gente.length}">${p.gente.map((c, k) => polaHTML(c, { pie: pie ? esc(nombreCorto(c)) : '&nbsp;', estilo: `--r:${g[k]}deg;` })).join('')}</span>` + etiqueta;
+}
 const RED = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
 const encuadre = c => c.encuadre ? `--encuadre:${c.encuadre};` : '';
 const caraHTML = c => `<span class="cara" style="${encuadre(c)}" data-tip="${esc(c.nombre)}|${esc(c.usuario)}" aria-label="${esc(c.nombre)}"><span><img src="${esc(c.foto)}" alt=""></span></span>`;
@@ -107,31 +120,20 @@ function armar() {
   $('[data-historias-titulo]').textContent = HISTORIAS.titulo;
   $('[data-historias-filas]').innerHTML = filasHTML(HISTORIAS.filas);
   $('[data-historias-estado]').textContent = ES_HOY ? `Hoy se abre la puerta ${DIA_HOY}` : 'Del 1 al 24 de diciembre';
-  const hoy = CREADORES[DIA_HOY - 1], [fondoHoy] = LANAS[LANA_DE[DIA_HOY - 1]];
+  const hoy = PUERTA[DIA_HOY - 1], [fondoHoy] = LANAS[LANA_DE[DIA_HOY - 1]];
   $('[data-puerta-grande]').insertAdjacentHTML('afterbegin', `
     <span class="puerta__marco"></span>
-    <span class="puerta__hueco">${PAREDES}<i class="puerta__lampara"></i>${polaHTML(hoy, { pie: esc(nombreCorto(hoy)) })}<i class="puerta__sombra"></i></span>
+    <span class="puerta__hueco">${PAREDES}<i class="puerta__lampara"></i>${adentroHTML(hoy, 0, { pie: true })}<i class="puerta__sombra"></i></span>
     <span class="puerta__hoja" style="--lana:${fondoHoy}"><img src="${caraGrande}" alt="">${HERRAJES}<span class="puerta__dorso"></span><span class="puerta__canto"></span></span>`);
 
   // las 24 puertas
-  $('[data-armario]').insertAdjacentHTML('beforeend', CREADORES.map((c, i) => {
+  $('[data-armario]').insertAdjacentHTML('beforeend', PUERTA.map((p, i) => {
     const n = i + 1, [fondo] = LANAS[LANA_DE[i]];
-    return `<button class="puerta${n === DIA_HOY && ES_HOY ? ' is-hoy' : ''}" type="button" role="tab" aria-selected="false" data-puerta="${n}" aria-label="Puerta ${n}: ${esc(c.nombre)}" style="--lana:${fondo}">
-      <span class="puerta__hueco">${PAREDES}${polaHTML(c, { estilo: `--r:${[-5, 4, -2, 6, -6, 3][i % 6]}deg;` })}<i class="puerta__sombra"></i></span>
+    return `<button class="puerta${n === DIA_HOY && ES_HOY ? ' is-hoy' : ''}" type="button" role="tab" aria-selected="false" data-puerta="${n}" aria-label="Puerta ${n}: ${esc(nombrePuerta(p))}${p.descuento ? ', con descuento' : ''}" style="--lana:${fondo}">
+      <span class="puerta__hueco">${PAREDES}${adentroHTML(p, i)}<i class="puerta__sombra"></i></span>
       <span class="puerta__hoja"><img src="${carasPuertas[n]}" alt="">${HERRAJES}<span class="puerta__dorso"></span><span class="puerta__canto"></span></span></button>`;
   }).join(''));
-  $('[data-calendario-dato]').innerHTML = `<span data-tip="Comunidad de los 24">${ic('creadores')}${miles(COMUNIDAD)}</span>`;
-
-  // los combos
-  $('[data-combos-titulo]').textContent = COMBOS.titulo;
-  $('[data-combos-bajada]').textContent = COMBOS.bajada;
-  $('[data-combos]').innerHTML = COMBOS.lista.map((k, i) => {
-    const cs = k.creadores.map(id => porId[id]);
-    return `<button class="fila fila--combo" type="button" role="tab" aria-selected="false" data-combo="${i}">
-      <span class="caras caras--apiladas">${cs.map(caraHTML).join('')}</span>
-      <span class="fila__titulo">${esc(k.nombre)}</span>
-      <span class="fila__dato">${miles(cs.reduce((a, c) => a + sumaRedes(c), 0))}</span></button>`;
-  }).join('');
+  $('[data-calendario-dato]').innerHTML = `<span data-tip="Comunidad de las 24 puertas">${ic('creadores')}${miles(COMUNIDAD)}</span>`;
 
   // los beneficios
   $('[data-beneficios-titulo]').textContent = BENEFICIOS.titulo;
@@ -145,12 +147,12 @@ function armar() {
   $('[data-cierre-titulo]').textContent = CIERRE.titulo;
   $('[data-cierre-pregunta]').textContent = CIERRE.pregunta;
   $('[data-cierre-filas]').innerHTML = `
-    <li class="fila"><span class="icono-caja">${ic('creadores')}</span><span class="fila__titulo">${CREADORES.length} creadores</span><span class="caras caras--apiladas">${CREADORES.slice(0, 5).map(caraHTML).join('')}<span class="mas">+${CREADORES.length - 5}</span></span></li>
+    <li class="fila"><span class="icono-caja">${ic('creadores')}</span><span class="fila__titulo">${EN_PUERTAS.length} creadores</span><span class="caras caras--apiladas">${EN_PUERTAS.slice(0, 5).map(caraHTML).join('')}<span class="mas">+${EN_PUERTAS.length - 5}</span></span></li>
     <li class="fila"><span class="icono-caja">${ic('diana')}</span><span class="fila__titulo">${miles(COMUNIDAD)} de comunidad</span><span class="fila__dato">${Object.keys(RED).map(r => `<span data-tip="${RED[r]}">${ic(r)}</span>`).join('')}</span></li>
-    <li class="fila"><span class="icono-caja">${ic('dupla')}</span><span class="fila__titulo">Combos en equipo</span><span class="fila__dato">${COMBOS.lista.length}</span></li>
+    <li class="fila"><span class="icono-caja">${ic('dupla')}</span><span class="fila__titulo">Equipos</span><span class="fila__dato">${EQUIPOS} puertas</span></li>
     <li class="fila"><span class="icono-caja">${ic('regalo')}</span><span class="fila__titulo">Beneficios de temporada</span><span class="fila__dato">${BENEFICIOS.filas.map(b => `<span data-tip="${esc(b.titulo)}|${esc(b.bajada)}">${ic(b.icono)}</span>`).join('')}</span></li>`;
   $('[data-mail-texto]').textContent = CONTACTO.mail;
-  const cuerpo = `Hola, BIG. Vimos el calendario de adviento: ${CREADORES.length} creadores, combos en equipo y beneficios de diciembre. ¿Hablamos?`;
+  const cuerpo = `Hola, BIG. Vimos el calendario de adviento: ${EN_PUERTAS.length} creadores en 24 puertas, con equipos y descuentos de diciembre. ¿Hablamos?`;
   $('[data-mail]').href = `mailto:${CONTACTO.mail}?subject=${encodeURIComponent(CONTACTO.asunto)}&body=${encodeURIComponent(cuerpo)}`;
 }
 const filasHTML = filas => filas.map(f => `
@@ -179,42 +181,26 @@ let puertaActual = DIA_HOY, algunaAbierta = false;
 function abrirPuerta(n, { sonar = true } = {}) {
   puertaActual = ((n - 1 + 24) % 24) + 1;
   algunaAbierta = true;
-  const c = CREADORES[puertaActual - 1];
+  const pu = PUERTA[puertaActual - 1], gente = pu.gente;
   $$('[data-puerta]').forEach(b => {
     const es = +b.dataset.puerta === puertaActual;
     b.setAttribute('aria-selected', String(es));
     if (es) b.classList.add('is-abierta');
   });
-  const redes = Object.entries(c.redes);
+  const redes = Object.entries(pu.esEquipo ? sumarRedes(gente) : gente[0].redes);
+  const total = redes.reduce((a, [, v]) => a + v, 0);
   const p = $('[data-perfil]');
+  const quien = pu.esEquipo
+    ? `<span><span class="perfil__nombre">${esc(pu.equipo)}</span><span class="perfil__equipo"><span class="caras caras--apiladas">${gente.map(caraHTML).join('')}</span>${miles(total)} sumados</span></span>`
+    : `<span><span class="perfil__nombre">${esc(gente[0].nombre)}</span><span class="perfil__usuario">${esc(gente[0].usuario)}</span></span>${caraHTML(gente[0])}`;
+  const rubros = [...new Set(gente.flatMap(c => c.rubro.split(' · ')))].slice(0, 3).join(' · ');
   p.innerHTML = `
-    <div class="perfil__cabeza"><span class="perfil__dia">${puertaActual}</span>
-      <span><span class="perfil__nombre">${esc(c.nombre)}</span><span class="perfil__usuario">${esc(c.usuario)}</span></span>${caraHTML(c)}</div>
+    <div class="perfil__cabeza${pu.esEquipo ? ' perfil__cabeza--equipo' : ''}"><span class="perfil__dia">${puertaActual}</span>${quien}</div>
     <div class="redes" style="--n:${redes.length}">${redes.map(([r, k]) => `<span class="red" data-tip="${RED[r]}">${ic(r)}<b>${miles(k)}</b><span class="sr-only">en ${RED[r]}</span></span>`).join('')}</div>
-    <div class="rubro">${ic('chispas')}${esc(c.rubro)}</div>`;
+    <div class="rubro">${ic(pu.esEquipo ? 'dupla' : 'chispas')}${pu.esEquipo ? 'En equipo · ' : ''}${esc(rubros)}${pu.descuento ? `<span class="rubro__descuento">${ic('etiqueta')}${typeof pu.descuento === 'number' ? `−${pu.descuento} %` : 'Con descuento'}</span>` : ''}</div>`;
   $('[data-calendario-estado]').textContent = `${puertaActual} de diciembre${puertaActual === DIA_HOY && ES_HOY ? ' · hoy' : ''}`;
   if (!REDUCIDO) gsap.fromTo(p.children, { y: 8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, stagger: .05, ease: 'power2.out' });
   if (sonar) { S.sonar('puerta', puertaActual); objeto?.guino(); }
-}
-
-/* ── los combos: el recuadro elige; las polaroids se cambian sobre el tejido ── */
-let comboActual = 0;
-const LUGARES = [{ x: 0, y: .16, r: -8, cinta: -5 }, { x: 1.02, y: 0, r: 2, cinta: 3 }, { x: 2.04, y: .12, r: 9, cinta: -2 }];
-function elegirCombo(i, { sonar = true } = {}) {
-  comboActual = (i + COMBOS.lista.length) % COMBOS.lista.length;
-  const k = COMBOS.lista[comboActual], cs = k.creadores.map(id => porId[id]);
-  $$('[data-combo]').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.combo === comboActual)));
-  const trio = $('[data-trio]');
-  $$('.pola', trio).forEach(el => el.remove());
-  trio.insertAdjacentHTML('beforeend', cs.map((c, j) => polaHTML(c, { pie: esc(nombreCorto(c)), estilo: `--x:calc(var(--w) * ${LUGARES[j].x});--y:calc(var(--w) * ${LUGARES[j].y});--r:${LUGARES[j].r}deg;--cinta:${LUGARES[j].cinta}deg;` })).join(''));
-  if (!REDUCIDO) gsap.fromTo($$('.pola', trio), { y: -40, autoAlpha: 0, rotation: (j) => (j - 1) * 10 }, { y: 0, autoAlpha: 1, rotation: 0, duration: .7, stagger: .09, ease: 'back.out(1.6)' });
-  // la comunidad sumada, red por red
-  const suma = {};
-  for (const c of cs) for (const [r, v] of Object.entries(c.redes)) suma[r] = (suma[r] || 0) + v;
-  const total = Object.values(suma).reduce((a, b) => a + b, 0);
-  $('[data-combo-redes]').innerHTML = `<li class="redes" style="--n:${Object.keys(suma).length}">${Object.entries(suma).map(([r, v]) => `<span class="red" data-tip="${RED[r]}">${ic(r)}<b>${miles(v)}</b><span class="sr-only">en ${RED[r]}</span></span>`).join('')}</li>`;
-  $('[data-combos-estado]').textContent = `${miles(total)} de comunidad sumada`;
-  if (sonar) S.sonar('polaroid');
 }
 
 /* ═══ el objeto 3D: la estrella ═══ */
@@ -378,7 +364,6 @@ function irA(n, { corte = false } = {}) {
     gsap.fromTo(hoja, { rotationY: 0 }, { rotationY: -70, duration: 1.3, delay: demora + .25, ease: 'power3.inOut', onStart: () => S.sonar('puerta', DIA_HOY) });
   }
   if (nombre === 'calendario' && !algunaAbierta) setTimeout(() => { if (PARADAS[nav.i] === 'calendario') abrirPuerta(DIA_HOY); }, (demora + .5) * 1000);
-  if (nombre === 'combos') elegirCombo(comboActual, { sonar: false });
   if (nombre === 'hablamos' && !REDUCIDO) gsap.fromTo('.arbol .pola', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, stagger: { each: .07, from: 'end' }, delay: demora, ease: 'back.out(1.5)' });
   S.ambiente(nombre === 'hablamos' ? 1.1 : 1);
   pintarIsla();
@@ -423,8 +408,6 @@ document.addEventListener('click', e => {
   if (ir) { S.sonar('paso', 1); irA(ir.dataset.ir); return; }
   const puerta = e.target.closest('[data-puerta]');
   if (puerta) { abrirPuerta(+puerta.dataset.puerta); return; }
-  const combo = e.target.closest('[data-combo]');
-  if (combo) { elegirCombo(+combo.dataset.combo); return; }
   if (e.target.closest('[data-destapar]')) destapar();
   if (e.target.closest('.logo')) { e.preventDefault(); S.sonar('tic'); irA(1); }
 });
@@ -501,7 +484,6 @@ addEventListener('keydown', e => {
   else if (e.key === 'Home' && nav.adentro) { e.preventDefault(); irA(1); }
   else if (e.key === 'End' && nav.adentro) { e.preventDefault(); irA(PARADAS.length - 1); }
   else if (PARADAS[nav.i] === 'calendario' && ['ArrowRight', 'ArrowLeft'].includes(e.key)) abrirPuerta(puertaActual + (e.key === 'ArrowRight' ? 1 : -1));
-  else if (PARADAS[nav.i] === 'combos' && ['ArrowRight', 'ArrowLeft'].includes(e.key)) elegirCombo(comboActual + (e.key === 'ArrowRight' ? 1 : -1));
 });
 
 /* el tooltip: data-tip="título|bajada" */
@@ -563,4 +545,4 @@ async function arrancar() {
 arrancar();
 
 // para revisar desde la consola o las pruebas
-window.__deck = { irA, paso, destapar, abrirPuerta, elegirCombo, nav, get objeto() { return objeto; }, PARADAS, DIA_HOY };
+window.__deck = { irA, paso, destapar, abrirPuerta, nav, get objeto() { return objeto; }, PARADAS, DIA_HOY };
