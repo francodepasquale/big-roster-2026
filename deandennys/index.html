@@ -13,11 +13,11 @@
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/mr-dafoe.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
 </head>
 <body class="is-cargando sin-barra">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -122,20 +122,11 @@
       <p class="portada__mano mano" aria-hidden="true"><span class="trazo">¡Marche una BIG!</span></p>
     </section>
 
-    <section class="capa marca" aria-labelledby="t-marca">
-      <div class="marca__cifra">
-        <h2 id="t-marca" class="titular titular--xl"><span class="l"><span>+<b class="cifra" data-cifra="50" data-formato="enteros">50</b></span></span></h2>
-        <p class="titular titular--s"><span class="l"><span>sucursales</span></span></p>
-      </div>
-      <ul class="bloque marca__lineas"></ul>
-    </section>
-
     <section class="capa capitulo" aria-labelledby="t-capitulo">
       <h2 id="t-capitulo" class="sr-only">Próximo capítulo: Dean &amp; Dennys × BIG</h2>
       <div class="capitulo__cinta"><div class="cinta " aria-hidden="true"><span>PRÓXIMO CAPÍTULO</span><span>PRÓXIMO CAPÍTULO</span><span>PRÓXIMO CAPÍTULO</span></div></div>
       <p class="capitulo__por" aria-hidden="true">×</p>
       <svg class="capitulo__b" viewBox="0 0 98 109" aria-hidden="true"><use href="#logo-b"/></svg>
-      <p class="bloque capitulo__linea"></p>
     </section>
 
     <section class="capa big" aria-labelledby="t-big">
@@ -150,7 +141,7 @@
         <div class="tablero__marco">
           <header class="tablero__cabeza">
             <h2 id="t-menu" class="tablero__titulo">Talentos</h2>
-            <p class="tablero__resumen"><b data-n-talentos>48</b> en el menú · <b data-n-seguidores>178 M</b> de seguidores</p>
+            <p class="tablero__resumen"><b data-n-talentos>47</b> en el menú · <b data-n-seguidores>178 M</b> de seguidores</p>
           </header>
           <div class="tablero__secciones" role="tablist" aria-label="Rubros"></div>
           <ul class="tablero__lista" aria-live="polite"></ul>
@@ -160,32 +151,6 @@
           </footer>
         </div>
       </div>
-    </section>
-
-    <section class="capa receta" aria-labelledby="t-receta">
-      <div class="receta__col">
-        <h2 id="t-receta" class="titular titular--m"><span class="l"><span>Una hamburguesa</span></span><span class="l"><span>tiene un orden.</span></span></h2>
-        <p class="mano receta__mano" aria-hidden="true"><span class="trazo">Las campañas también.</span></p>
-      </div>
-      <ol class="receta__pasos" aria-label="Los ingredientes, en orden"></ol>
-      <p class="receta__activo" aria-hidden="true"></p>
-    </section>
-
-    <section class="capa campana" aria-labelledby="t-campana">
-      <div class="campana__col">
-        <h2 id="t-campana" class="titular titular--m"><span class="l"><span>Campaña 360°</span></span></h2>
-        <div class="campana__activa" aria-live="polite"><p class="titular titular--s campana__nombre"></p><p class="bloque campana__texto"></p></div>
-        <ol class="campana__puntos" aria-label="Las seis piezas"></ol>
-      </div>
-      <div class="campana__orbita"></div>
-    </section>
-
-    <section class="capa propuestas" aria-labelledby="t-propuestas">
-      <div class="propuestas__col">
-        <h2 id="t-propuestas" class="titular titular--m"><span class="l"><span>Salido de</span></span><span class="l"><span>nuestra cocina.</span></span></h2>
-        <p class="bloque propuestas__activa" aria-live="polite"></p>
-      </div>
-      <div class="estampillas" aria-hidden="true"></div>
     </section>
 
     <section class="capa comanda" aria-labelledby="t-comanda">
@@ -238,13 +203,9 @@
     <section class="tramo" id="inicio" data-tramo="inicio" style="--largo:100"></section>
     <section class="tramo" id="aire" data-tramo="aire" style="--largo:100"></section>
     <section class="tramo" id="portada" data-tramo="portada" style="--largo:120"></section>
-    <section class="tramo" id="marca" data-tramo="marca" style="--largo:100"></section>
     <section class="tramo" id="capitulo" data-tramo="capitulo" style="--largo:110"></section>
     <section class="tramo" id="big" data-tramo="big" style="--largo:110"></section>
     <section class="tramo" id="menu" data-tramo="menu" style="--largo:110"></section>
-    <section class="tramo" id="receta" data-tramo="receta" style="--largo:420"></section>
-    <section class="tramo" id="campana" data-tramo="campana" style="--largo:420"></section>
-    <section class="tramo" id="trabajos" data-tramo="trabajos" style="--largo:110"></section>
     <section class="tramo" id="comanda" data-tramo="comanda" style="--largo:220"></section>
   </main>
 </body>

@@ -1,9 +1,10 @@
 // app.js — Dean & Dennys × BIG «Con todo» (v5). Pantalla fija, un gesto = un paso. Un set de estudio verde manzana
 // con la caja real de Dean & Dennys y la Smash en 3D (hecha desde cero). Arranca como termina: la caja cerrada con la
 // comanda encima. Al primer gesto el ticket se va, la caja se abre y la hamburguesa sale, se arma, gira en su caja al
-// lado de la B de BIG, se rearma explotada en el juego de la receta, gira con la campaña 360 y crece con la comanda.
-import { MARCA, CAPITULO, BIG, NUMEROS, MARCAS, RUBROS, ESPANA, REELS, SERVICIOS, PASOS, ETAPAS, PROPUESTAS, COMBOS, PEDIDO_SUGERIDO, BASE_COMANDA, CONTACTO, CIERRE } from './datos.js';
-import { ROSTER } from './roster.js';
+// lado de la B de BIG y crece con la comanda. v6: el recorrido es Portada → Talentos → La comanda → ¿Hablamos? (la
+// marca, la receta, la 360 y la cocina salieron a pedido del equipo)
+import { BIG, NUMEROS, MARCAS, RUBROS, ESPANA, REELS, SERVICIOS, COMBOS, PEDIDO_SUGERIDO, BASE_COMANDA, CONTACTO, CIERRE } from './datos.js?v=6';
+import { ROSTER } from './roster.js?v=6';
 import * as S from './sonido.js';
 
 const gsap = window.gsap;
@@ -41,44 +42,31 @@ const usuarioDe = url => { try { return '@' + new URL(url).pathname.split('/').f
 const TOTAL_SEGUIDORES = ROSTER.reduce((s, t) => s + t.tot, 0);
 
 /* ——— capítulos y paradas ——— */
-const P_RECETA = PASOS.map((_, i) => `r${i + 1}`);
-const P_CAMPANA = ETAPAS.map((_, i) => `c${i + 1}`);
+// la portada abarca el arranque, el «×» y BIG
 const CAPITULOS = [
   { id: 'inicio', nombre: 'Portada', parada: 'inicio', ing: 'ing-tapa' },
-  { id: 'marca', nombre: 'La marca', parada: 'marca', ing: 'ic-local' },
-  { id: 'capitulo', nombre: 'Próximo capítulo', parada: 'capitulo', ing: 'ic-estrella5' },
-  { id: 'big', nombre: 'BIG', parada: 'big', ing: 'logo-b', vb: '0 0 98 109' },
-  { id: 'menu', nombre: 'El menú', parada: 'menu', ing: 'ic-personas' },
-  { id: 'receta', nombre: 'La receta', parada: 'r1', ing: 'ing-cheddar' },
-  { id: 'campana', nombre: 'Campaña 360', parada: 'c1', ing: 'ic-alcance' },
-  { id: 'trabajos', nombre: 'Nuestra cocina', parada: 'propuestas', ing: 'ic-claqueta' },
+  { id: 'menu', nombre: 'Talentos', parada: 'menu', ing: 'ic-personas' },
   { id: 'comanda', nombre: 'La comanda', parada: 'comanda', ing: 'ing-ticket' },
+  { id: 'cierre', nombre: '¿Hablamos?', parada: 'cierre', ing: 'ic-mail' },
 ];
-const DESTINOS = { '': 'inicio', inicio: 'inicio', aire: 'aire', portada: 'portada', marca: 'marca', capitulo: 'capitulo', big: 'big', menu: 'menu', receta: 'r1', campana: 'c1', trabajos: 'propuestas', comanda: 'comanda', cierre: 'cierre' };
-const CAPITULO_DE = {
-  inicio: 0, aire: 0, portada: 0, marca: 1, capitulo: 2, big: 3, menu: 4, propuestas: 7, comanda: 8, cierre: 8,
-  ...Object.fromEntries(P_RECETA.map(n => [n, 5])), ...Object.fromEntries(P_CAMPANA.map(n => [n, 6])),
-};
+const DESTINOS = { '': 'inicio', inicio: 'inicio', aire: 'aire', portada: 'portada', capitulo: 'capitulo', big: 'big', menu: 'menu', comanda: 'comanda', cierre: 'cierre' };
+const CAPITULO_DE = { inicio: 0, aire: 0, portada: 0, capitulo: 0, big: 0, menu: 1, comanda: 2, cierre: 3 };
+const K_COMANDA = 2;
 
 /* ——— la hamburguesa: qué capas hay en cada parada ——— */
 const TODAS = ['pan', 'salsa', 'carne2', 'cheddar2', 'carne1', 'cheddar1', 'lechuga', 'cebolla', 'tapa'];
 const modos = (pila, espera = []) => Object.fromEntries(TODAS.map(id => [id, pila.includes(id) ? 'pila' : espera.includes(id) ? 'espera' : 'fuera']));
 const LLENA = modos(TODAS);
-const hastaPaso = i => PASOS.slice(0, i + 1).flatMap(p => p.capas);
 const CAPAS_DE = {
   // el arranque: la hamburguesa armada adentro de la caja cerrada (al volver, cae de nuevo a la caja antes de cerrarla)
   inicio: modos(TODAS),
   aire: Object.fromEntries(TODAS.map(id => [id, 'aire'])),
-  portada: LLENA, marca: LLENA, capitulo: LLENA, big: LLENA,
+  portada: LLENA, capitulo: LLENA, big: LLENA,
   menu: modos([]),
-  // la receta explotada: lo que ya se sumó, apilado en la caja; lo que falta espera arriba, en orden
-  ...Object.fromEntries(P_RECETA.map((n, i) => [n, modos(hastaPaso(i), TODAS)])),
-  ...Object.fromEntries(P_CAMPANA.map(n => [n, LLENA])),
-  propuestas: LLENA, cierre: LLENA,
+  cierre: LLENA,
 };
-// la pila de la isla: llena, salvo en la receta (el avance del juego) y en la comanda (más el ticket)
+// la pila de la isla: llena (en la comanda y el cierre, más el ticket)
 const PILA_ISLA = ['pan', 'salsa', 'carne', 'cheddar', 'lechuga', 'cebolla', 'tapa'];
-const ISLA_RECETA = ['pan', 'salsa', 'carne', 'cheddar', 'cebolla', 'tapa'];
 
 /* ——— la comanda ——— */
 const comanda = { serv: new Set(COMBOS.find(c => c.id === PEDIDO_SUGERIDO).serv), gente: [] };
@@ -112,8 +100,6 @@ function armarIsla() {
 }
 
 function armarTextos() {
-  $('.marca__lineas').innerHTML = MARCA.lineas.map(l => `<li>${l}</li>`).join('');
-  $('.capitulo__linea').textContent = CAPITULO;
   $('.big__texto').textContent = BIG;
   $('.big__cifras').innerHTML = NUMEROS.map(n => `<div><dd data-cifra="${n.n}" data-formato="${n.formato}">${FORMATOS[n.formato](n.n)}</dd><dt>${n.titulo}</dt></div>`).join('');
   const logos = MARCAS.map(m => `<img src="assets/marcas/${m[1]}" alt="${esc(m[0])}" loading="lazy" decoding="async">`).join('');
@@ -269,160 +255,6 @@ function persona(n) {
   pintarComanda();
 }
 
-/* ——— la receta: el juego. A la derecha, los seis ingredientes en orden: el activo grande (su etapa y una línea),
-   los demás chicos. Elegir uno (o deslizar) lo suma a la caja; lo que falta espera arriba, explotado ——— */
-function armarReceta() {
-  $('.receta__pasos').innerHTML = PASOS.map((p, i) => `<li><button type="button" class="paso" data-paso="${i}" aria-current="false"><span class="paso__icono">${icono(p.icono)}</span><span class="paso__texto"><span class="paso__ing">${p.ing}</span><span class="paso__etapa">${p.t}</span><span class="paso__linea">${p.d}</span></span></button></li>`).join('');
-  $('.receta__pasos').addEventListener('click', e => {
-    const b = e.target.closest('.paso');
-    if (!b) return;
-    S.sonar('toque');
-    irParadaNombre(P_RECETA[+b.dataset.paso]);
-  });
-}
-
-/* ——— la campaña 360 ——— */
-const MINIS = {
-  creadores: () => `<div class="mini mini--creadores"><div class="mini__caras">${['Pelao Khe', 'Juli Savioli', 'Benja Calero', 'Dulce Pink'].map(n => `<img src="assets/fotos/${porNombre[n].f}" alt="" loading="lazy" style="object-position:50% ${porNombre[n].o || '24%'}">`).join('')}</div><span class="mini__nota">${icono('ic-personas')}${ROSTER.length} talentos</span></div>`,
-  redes: () => `<div class="mini mini--redes"><div class="mini__cab"><span class="mini__avatar"><img src="assets/img/dd-blanco.webp" alt=""></span><span><b>deandennys</b><small>Colaboración pagada</small></span></div><img class="mini__foto" src="assets/img/manos.jpg" alt="" loading="lazy" style="object-position:62% 50%"><div class="mini__acciones">${icono('ic-corazon')}${icono('ic-comentario')}${icono('ic-compartir')}</div></div>`,
-  paid: () => `<div class="mini mini--paid"><div class="mini__cab"><span class="mini__avatar"><img src="assets/img/dd-blanco.webp" alt=""></span><span><b>Dean &amp; Dennys</b><small>Publicidad</small></span></div><img class="mini__foto" src="assets/img/bandeja.jpg" alt="" loading="lazy"><span class="mini__cta">Pedir ahora</span></div>`,
-  dooh: () => `<div class="mini mini--dooh"><div class="mini__pantalla"><img class="mini__logo" src="assets/img/dd-blanco.webp" alt=""><img class="mini__burger" src="assets/burger/entera.webp" alt=""></div><span class="mini__poste"></span></div>`,
-  delivery: () => `<div class="mini mini--delivery"><b class="mini__titulo">Tu pedido</b><div class="mini__item"><img src="assets/burger/entera.webp" alt=""><b>Smash Burger</b><span>1</span></div><span class="mini__boton">Confirmar pedido</span></div>`,
-  medicion: () => `<div class="mini mini--medicion"><div class="mini__barras">${[['Alcance', 92], ['Interacción', 71], ['Tráfico a delivery', 58], ['Costo por resultado', 40]].map(([x, w]) => `<span class="mini__barra">${x}<i style="width:${w}%"></i></span>`).join('')}</div><svg viewBox="0 0 200 40" aria-hidden="true" preserveAspectRatio="none"><path d="M2 36C30 33 40 26 62 27S100 13 122 16 160 6 198 3" fill="none" stroke="#77c145" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>`,
-};
-const ICONO_ETAPA = { creadores: 'ic-personas', redes: 'ic-corazon', paid: 'ic-objetivo', dooh: 'ic-pantalla', delivery: 'ic-moto', medicion: 'ic-reporte' };
-function armarCampana() {
-  $('.campana__orbita').innerHTML = ETAPAS.map((e, i) => `<article class="orbita__pieza" data-i="${i}" aria-label="${esc(e.t)}">${MINIS[e.id]()}<b class="orbita__nombre">${e.t}</b></article>`).join('');
-  $('.campana__puntos').innerHTML = ETAPAS.map((e, i) => `<li><button type="button" data-i="${i}" aria-label="${esc(e.t)}">${icono(ICONO_ETAPA[e.id])}</button></li>`).join('');
-  $('.campana__puntos').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.sonar('toque'); irParadaNombre(P_CAMPANA[+b.dataset.i]); } });
-  $('.campana__orbita').addEventListener('click', e => { const p = e.target.closest('.orbita__pieza'); if (p) { S.sonar('toque'); irParadaNombre(P_CAMPANA[+p.dataset.i]); } });
-  // en el PDF, las seis piezas con su línea (en la web se ven de a una)
-  if (MODO_PDF) $('.campana__col').append(el('ul', 'pdf-resumen', ETAPAS.map(e => `<li><span class="pdf-resumen__icono">${icono(ICONO_ETAPA[e.id])}</span><span><b>${esc(e.t)}</b>${esc(e.d)}</span></li>`).join('')));
-  DOM.piezas = $$('.orbita__pieza');
-  DOM.piezasSet = DOM.piezas.map(p => ({ x: gsap.quickSetter(p, 'x', 'px'), y: gsap.quickSetter(p, 'y', 'px'), s: gsap.quickSetter(p, 'scale'), r: gsap.quickSetter(p, 'rotation', 'deg') }));
-}
-let orbita = 0;   // el ángulo de la órbita (en piezas), se acerca a la activa
-const orbitaVista = { op: [], z: [], m: [] };
-function pintarOrbita(u, dt, visible) {
-  if (!DOM.piezas) return;
-  const n = NOMBRES[cercana(u)];
-  const i = P_CAMPANA.indexOf(n);
-  const meta = i >= 0 ? i : (orbita | 0);
-  // gira por el camino corto
-  let d = meta - orbita;
-  d = ((d % 6) + 9) % 6 - 3;
-  orbita += d * (REDUCIDO ? 1 : 1 - Math.exp(-dt * 5));
-  if (!visible) return;
-  const movil = esMovil();
-  // el rectángulo de la hamburguesa en pantalla (la real, proyectada; sin 3D, la foto)
-  let rb;
-  if (escena) rb = escena.rectBurger();
-  else { const r = $('.plano__burger').getBoundingClientRect(); rb = { x: r.left, y: r.top, w: r.width, h: r.height * .8 }; }
-  const cx = rb.x + rb.w / 2, cy = rb.y + rb.h / 2;
-  const w0 = DOM.piezas[0].offsetWidth, h0 = DOM.piezas[0].offsetHeight;
-  // un anillo visto desde arriba: adelante (la activa, más grande) queda debajo de la hamburguesa, atrás queda
-  // arriba y a los costados afuera de su ancho. Los radios salen de las medidas reales: en reposo nada la pisa
-  const sDe = (z) => .58 + (z + 1) * .25;
-  const gap = movil ? 10 : 18;
-  const ry = rb.h / 2 + h0 * sDe(1) / 2 + gap;
-  let rx = Math.max(rb.w / 2 + w0 * sDe(0) / 2 + gap * 1.5, (rb.w / 2 + w0 * sDe(.5) / 2 + gap) / Math.sin(Math.PI / 3));
-  // que las de los costados no se salgan de la pantalla (en el teléfono)
-  rx = Math.min(rx, Math.min(cx, innerWidth - cx) - w0 * sDe(0) / 2 - 8);
-  DOM.piezas.forEach((p, k) => {
-    const a = ((k - orbita) / 6) * Math.PI * 2;
-    const z = Math.cos(a);                 // 1 = al frente
-    const s = sDe(z);
-    const px = cx + Math.sin(a) * rx, py = cy + z * ry;
-    const set = DOM.piezasSet[k];
-    set.x(px - w0 / 2); set.y(py - h0 / 2); set.s(s); set.r(Math.sin(a) * -6);
-    const zi = Math.round(50 + z * 40);
-    if (orbitaVista.z[k] !== zi) { orbitaVista.z[k] = zi; p.style.zIndex = zi; }
-    // mientras gira, la que pasa por detrás de la hamburguesa se apaga (la tapa ella); en reposo ninguna la pisa
-    const pisa = z < 0 && Math.abs(px - cx) < rb.w / 2 + w0 * s / 2 - 4 && py + h0 * s / 2 > rb.y + 4;
-    const op = pisa ? 0 : 1;
-    if (orbitaVista.op[k] !== op) { orbitaVista.op[k] = op; p.style.opacity = op; p.style.visibility = op ? '' : 'hidden'; }
-  });
-}
-function pintarCampanaActiva(i) {
-  const e = ETAPAS[i];
-  if (!e || DOM.campanaActiva === i) return;
-  DOM.campanaActiva = i;
-  const nombre = $('.campana__nombre'), texto = $('.campana__texto');
-  const poner = () => { nombre.textContent = e.t; texto.textContent = e.d; };
-  if (REDUCIDO || !listo) poner();
-  else gsap.timeline().to([nombre, texto], { autoAlpha: 0, y: -8, duration: .16, ease: 'power2.in' }).call(poner).to([nombre, texto], { autoAlpha: 1, y: 0, duration: .32, ease: 'power3.out', stagger: .05 });
-  $$('.campana__puntos button').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
-}
-
-/* ——— nuestra cocina ——— */
-const ESTAMPAS = [[0, 0, .2, -4], [1, 0, -.3, 3], [2, 0, .4, -2], [0, 1, -.4, 3], [1, 1, .3, -3], [2, 1, -.2, 4]];
-function armarTrabajos() {
-  const caja = $('.estampillas');
-  caja.innerHTML = PROPUESTAS.map((p, i) => `<div class="estampilla" data-i="${i}"><span class="estampilla__papel"><img class="estampilla__foto" src="assets/trabajos/${p.img}" alt="" loading="lazy" draggable="false"><span class="estampilla__pie"><span>${esc(p.t)}</span><span>${esc(p.marca)}</span></span></span></div>`).join('');
-  for (const e of $$('.estampilla')) arrastrable(e);
-  if (MODO_PDF) $('.propuestas__col').append(el('ul', 'pdf-resumen pdf-resumen--cocina', PROPUESTAS.map(p => `<li><span><b>${esc(p.marca)} · ${esc(p.t)}</b>${esc(p.d)}</span></li>`).join('')));
-  activarPropuesta(0);
-}
-function ubicarEstampas() {
-  const caja = $('.estampillas');
-  const w = caja.clientWidth, h = caja.clientHeight;
-  const movil = esMovil();
-  const cols = movil ? 2 : 3, filas = movil ? 3 : 2;
-  const gap = movil ? 10 : 22;
-  const ancho = Math.max(80, Math.min((w - gap * (cols - 1)) / cols, ((h - gap * (filas - 1)) / filas - 40) / .625, 300));
-  const alto = ancho * .625 + 40;
-  const sobraX = (w - ancho * cols - gap * (cols - 1)) / 2, sobraY = (h - alto * filas - gap * (filas - 1)) / 2;
-  $$('.estampilla').forEach((e, i) => {
-    const [c0, f0, corre, giro] = ESTAMPAS[i];
-    const col = movil ? i % 2 : c0, fila = movil ? Math.floor(i / 2) : f0;
-    e.style.setProperty('--ancho', `${ancho}px`);
-    e.style.left = `${sobraX + col * (ancho + gap) + corre * gap}px`;
-    e.style.top = `${sobraY + fila * (alto + gap) + (col % 2 ? gap * .5 : 0)}px`;
-    e.dataset.giro = giro;
-    gsap.set(e, { rotation: giro, x: 0, y: 0 });
-  });
-}
-function activarPropuesta(i) {
-  if (DOM.propuesta === i) return;
-  DOM.propuesta = i;
-  const p = PROPUESTAS[i];
-  $('.propuestas__activa').innerHTML = `<b>${esc(p.marca)}</b>${esc(p.d)}`;
-}
-function arrastrable(e) {
-  let x0 = 0, y0 = 0, tomada = false, vx = 0, ultX = 0, ultT = 0, quieta = true;
-  const i = +e.dataset.i;
-  const setX = gsap.quickSetter(e, 'x', 'px'), setY = gsap.quickSetter(e, 'y', 'px'), setR = gsap.quickSetter(e, 'rotation', 'deg');
-  e.addEventListener('pointerenter', () => activarPropuesta(i));
-  e.addEventListener('pointerdown', ev => {
-    tomada = true; quieta = true;
-    x0 = ev.clientX; y0 = ev.clientY; ultX = ev.clientX; ultT = performance.now(); vx = 0;
-    gsap.killTweensOf(e);
-    e.setPointerCapture(ev.pointerId);
-    e.classList.add('is-tomada');
-    activarPropuesta(i);
-    S.sonar('tarjeta', i);
-  });
-  e.addEventListener('pointermove', ev => {
-    if (!tomada) return;
-    const dx = ev.clientX - x0, dy = ev.clientY - y0;
-    if (Math.hypot(dx, dy) > 4) quieta = false;
-    const ahora = performance.now();
-    vx = lerp(vx, (ev.clientX - ultX) / Math.max(1, ahora - ultT), .4);
-    ultX = ev.clientX; ultT = ahora;
-    setX(dx); setY(dy); setR(+e.dataset.giro + clamp(vx * 9, -14, 14));
-  });
-  const soltar = () => {
-    if (!tomada) return;
-    tomada = false;
-    e.classList.remove('is-tomada');
-    if (!REDUCIDO) gsap.to(e, { x: 0, y: 0, rotation: +e.dataset.giro, duration: 1.05, ease: 'elastic.out(1, .55)' });
-    else gsap.set(e, { x: 0, y: 0, rotation: +e.dataset.giro });
-    if (!quieta) S.sonar('tarjeta', i + 2);
-  };
-  e.addEventListener('pointerup', soltar);
-  e.addEventListener('pointercancel', soltar);
-}
-
 /* ——— la comanda y el ticket ——— */
 function armarComanda() {
   const combos = $('.comanda__combos');
@@ -559,13 +391,11 @@ function medirTramos() {
   TOTAL = s;
 }
 const en = (n, f) => TRAMOS[n].s + f * TRAMOS[n].l;
-const repartir = (nombres, tramo) => Object.fromEntries(nombres.map((n, i) => [n, en(tramo, (i + .5) / nombres.length)]));
 let P = {}, PARADAS = [], NOMBRES = [];
 function armarParadas() {
   P = {
-    inicio: 0, aire: en('aire', 0), portada: en('portada', .5), marca: en('marca', .5), capitulo: en('capitulo', .5), big: en('big', .5), menu: en('menu', .5),
-    ...repartir(P_RECETA, 'receta'), ...repartir(P_CAMPANA, 'campana'),
-    propuestas: en('trabajos', .5), comanda: en('comanda', .3), cierre: en('comanda', .75),
+    inicio: 0, aire: en('aire', 0), portada: en('portada', .5), capitulo: en('capitulo', .5), big: en('big', .5), menu: en('menu', .5),
+    comanda: en('comanda', .3), cierre: en('comanda', .75),
   };
   NOMBRES = Object.keys(P).sort((a, b) => P[a] - P[b]);
   PARADAS = NOMBRES.map(n => P[n]);
@@ -609,21 +439,12 @@ function armarGuion() {
   manoSale('.portada__mano', up + .14, up + .3);
   capaOculta('portada', up + .46);
 
-  const um = P.marca;
-  capaMuestra('marca', um - .5);
-  lineasEntran('.marca__cifra', um - .44, um - .16);
-  hijos('.marca__lineas li', um - .3);
-  lineasSalen('.marca__cifra', um + .14, um + .34);
-  baja('.marca__lineas', um + .16, um + .36);
-  capaOculta('marca', um + .46);
-
   const uc = P.capitulo;
   capaMuestra('capitulo', uc - .5);
   cintaEntra('.capitulo', uc - .44, uc - .18);
   sube('.capitulo__por', uc - .3, uc - .1, 0);
-  sube('.capitulo__linea', uc - .3, uc - .08, 16);
   cintaSale('.capitulo', uc + .14, uc + .34);
-  baja('.capitulo__por, .capitulo__linea', uc + .16, uc + .34);
+  baja('.capitulo__por', uc + .16, uc + .34);
   capaOculta('capitulo', uc + .46);
 
   const ub = P.big;
@@ -641,34 +462,6 @@ function armarGuion() {
   G.fromTo('.tablero', { autoAlpha: 0, y: 70 * M, rotationX: M ? 8 : 0, transformPerspective: 1400 }, { autoAlpha: 1, y: 0, rotationX: 0, duration: .32, ease: 'power3.out', immediateRender: true }, un - .44);
   baja('.tablero', un + .16, un + .4, -50);
   capaOculta('menu', un + .46);
-
-  const r1 = P[P_RECETA[0]], r6 = P[P_RECETA.at(-1)];
-  capaMuestra('receta', r1 - .5);
-  lineasEntran('.receta__col .titular', r1 - .44, r1 - .18);
-  manoEscribe('.receta__mano', r1 - .3, r1 - .08);
-  hijos('.receta__pasos li', r1 - .34, .2, 16);
-  lineasSalen('.receta__col .titular', r6 + .14, r6 + .34);
-  baja('.receta__mano, .receta__pasos', r6 + .16, r6 + .36);
-  capaOculta('receta', r6 + .46);
-
-  const c1 = P[P_CAMPANA[0]], c6 = P[P_CAMPANA.at(-1)];
-  capaMuestra('campana', c1 - .5);
-  lineasEntran('.campana__col .titular', c1 - .44, c1 - .18);
-  sube('.campana__activa, .campana__puntos', c1 - .34, c1 - .12, 14);
-  G.fromTo('.campana__orbita', { autoAlpha: 0, scale: M ? .9 : 1 }, { autoAlpha: 1, scale: 1, duration: .26, ease: 'back.out(1.3)', immediateRender: true }, c1 - .36);
-  lineasSalen('.campana__col .titular', c6 + .14, c6 + .34);
-  baja('.campana__activa, .campana__puntos, .campana__orbita', c6 + .16, c6 + .36);
-  capaOculta('campana', c6 + .46);
-
-  const pr = P.propuestas;
-  capaMuestra('propuestas', pr - .5);
-  lineasEntran('.propuestas__col .titular', pr - .44, pr - .16);
-  sube('.propuestas__activa', pr - .3, pr - .1, 14);
-  G.fromTo('.estampilla', { autoAlpha: 0, yPercent: 60 * M, scale: M ? 1.12 : 1 }, { autoAlpha: 1, yPercent: 0, scale: 1, duration: .26, ease: 'back.out(1.5)', stagger: .03, immediateRender: true }, pr - .4);
-  G.fromTo('.estampilla', { autoAlpha: 1 }, { autoAlpha: 0, duration: .16, immediateRender: false }, pr + .18);
-  lineasSalen('.propuestas__col .titular', pr + .14, pr + .34);
-  baja('.propuestas__activa', pr + .16, pr + .34);
-  capaOculta('propuestas', pr + .46);
 
   const uq = P.comanda;
   capaMuestra('comanda', uq - .5);
@@ -723,17 +516,11 @@ const TOMAS = {
   inicio: toma({ cam: { p: [.72, 2.55, 6.0], m: [.9, .58, 0] }, caja: { ...CAJA_FINAL, abre: 0 }, burger: { vapor: 0 }, ticket: { ...sobreTapa(CAJA_FINAL, .14), ancho: .56, v: 1, acostado: 1, plano: .27 }, luz: [.9, 1.2, 2.4] }),
   aire: toma({ cam: { p: [-.1, 1.05, 8.6], m: [0, 1.06, .5] }, caja: { z: .5, ry: .42 }, burger: { vapor: 0 }, luz: [0, 1.5, 3] }),
   portada: toma({ cam: { p: [-.2, 1.02, 7.0], m: [0, .66, .5] }, caja: { z: .5, ry: .42 }, burger: { vapor: .5 }, luz: [-.1, 1.15, 2.6] }),
-  marca: toma({ cam: { p: [.7, 3.5, 5.9], m: [.62, .32, 0] }, caja: { x: 1.05, z: .1, ry: -.32, abre: 0 }, burger: { vapor: 0 }, luz: [1.1, 1.2, 2.6] }),
   // la caja abierta con la hamburguesa gira como en una vidriera; al lado, la B
   capitulo: toma({ cam: { p: [0, 1.52, 7.5], m: [0, .84, 0] }, caja: { x: -1.08, z: -.15, ry: .25, abre: 1 }, burger: { vapor: .3 }, letra: { x: 1.12, y: 0, z: -.1, s: .84, v: 1 } }),
   big: toma({ cam: { p: [.4, 1.55, 6.8], m: [.5, .86, 0] }, caja: { x: FUERA_IZQ, abre: 0 }, burger: { vapor: 0 }, letra: { x: 1.2, y: 0, z: 0, s: 1.3, v: 1 }, luz: [1.2, 1.3, 2.6] }),
   // el menú cuelga en la pared de azulejo negro de los locales
   menu: toma({ cam: { p: [0, 1.6, 7.2], m: [0, .9, 0] }, caja: { x: FUERA_IZQ, abre: 0 }, letra: { x: FUERA_DER, v: 0, s: 1 }, set: 'negro' }),
-  // la receta: la caja al centro, lo apilado adentro y lo que falta arriba, explotado
-  ...Object.fromEntries(P_RECETA.map((n, i) => [n, toma({ cam: { p: [0, 1.3, 7.5], m: [0, 1.0 - i * .045, 0] }, caja: { x: 0, z: 0, ry: -.1, abre: 1 }, burger: { vapor: i >= 3 ? .4 : .15 }, luz: [0, 1.4, 2.6] })])),
-  // la 360: la hamburguesa sola sobre la mesa (apoyada), con las piezas girando alrededor
-  ...Object.fromEntries(P_CAMPANA.map(n => [n, toma({ cam: { p: [.45, 1.95, 7.6], m: [.5, .48, 0] }, caja: { x: FUERA_DER + .9, z: -.4, abre: 0 }, burger: { x: .55, y: 0, z: 0, enCaja: 0, vapor: .25 }, luz: [.6, 1.2, 2.6] })])),
-  propuestas: toma({ cam: { p: [0, 1.6, 7.2], m: [0, .9, 0] }, caja: { x: FUERA_DER, abre: 0 }, burger: { vapor: 0 } }),
   // el ticket parado a la derecha, más grande que en la v3 (se lee entero)
   comanda: toma({ cam: { p: [.6, 1.6, 6.9], m: [.66, .8, 0] }, caja: { x: .42, z: 0, ry: -.1, abre: 1 }, burger: { vapor: .4 }, ticket: { x: 1.86, y: 0, z: .42, ancho: .7, v: 1, ry: -.24 }, luz: [.7, 1.2, 2.6] }),
   // el cierre: la caja cerrada y el ticket acostado sobre la tapa, delante del logo, con la punta que cae por el borde
@@ -746,12 +533,9 @@ const TOMAS_MOVIL = {
   inicio: { cam: { p: [0, 2.35, 7.55], m: [-.02, .37, .05] }, caja: { x: 0, z: .05, ry: -.12 }, ticket: { ...sobreTapa({ x: 0, z: .05, ry: -.12 }, .05), ancho: .64, plano: .3 } },
   aire: { cam: { p: [-.1, 1.3, 11.6], m: [0, 1.06, .5] } },
   portada: { cam: { p: [-.2, 1.5, 11.2], m: [0, .5, .5] } },
-  marca: { cam: { p: [.1, 5.2, 11.4], m: [.05, .62, 0] }, caja: { x: .05, z: .1, ry: -.32 } },
   capitulo: { cam: { p: [.04, 1.9, 13.6], m: [.04, .58, 0] }, caja: { x: -.26, s: .72 }, letra: { x: .64, s: .5 } },
   big: { cam: { p: [0, 1.3, 7.8], m: [0, .2, 0] }, letra: { x: 0, s: 1.1 } },
   menu: { cam: { p: [0, 1.2, 7.8], m: [0, .7, 0] } },
-  ...Object.fromEntries(P_RECETA.map((n, i) => [n, { cam: { p: [0, 1.6, 12.2], m: [0, 1.02 - i * .05, 0] } }])),
-  ...Object.fromEntries(P_CAMPANA.map(n => [n, { cam: { p: [0, 2.3, 14.6], m: [0, .3, 0] }, burger: { x: 0 } }])),
   comanda: { cam: { p: [0, 1.9, 12.6], m: [0, -.05, 0] }, caja: { x: -.5 }, ticket: { x: .8, ancho: .58, z: .3 } },
   cierre: { cam: { p: [0, 3.0, 10.4], m: [0, .4, 0] }, caja: { x: 0 }, ticket: { ...sobreTapa({ x: 0, z: .05, ry: -.12 }, .06), ancho: .54 } },
 };
@@ -874,9 +658,8 @@ function aplicar3D(u, dt, t) {
     const mt = Object.fromEntries(Object.keys(PA.ticket).map(c => [c, typeof PA.ticket[c] === 'number' ? lerp(PA.ticket[c], PB.ticket[c] ?? PA.ticket[c], kb) : PA.ticket[c]]));
     e.ticket = { ...mt, x: q[0], y: q[1], z: q[2], acostado: lerp(PA.ticket.acostado, PB.ticket.acostado, kA), plano: lerp(PA.ticket.plano, PB.ticket.plano, kA), corte: kt > .02 ? 1 : 0, despega: 0 };
   } else vueloTicket = An === 'cierre' ? 1 : 0;
-  // la caja que llega a la comanda (desde la derecha) no pasa a través del ticket: el ticket aparece cuando la caja ya
-  // pasó; y de ida, se va antes de que la caja vuelva a salir
-  if (An === 'propuestas' && Bn === 'comanda') {
+  // el ticket aparece cuando la caja ya llegó a la comanda (desde el menú); de vuelta, se va antes de que la caja salga
+  if (An === 'menu' && Bn === 'comanda') {
     const kv = suave5(clamp((tt - .8) / .2));
     e.ticket = { ...e.ticket, v: B.ticket.v * kv, y: e.ticket.y + (1 - kv) * .6 };
   }
@@ -909,8 +692,8 @@ function aplicarPlano(u) {
   planoVisto = n;
   const caja = $('.plano__burger');
   const movil = esMovil();
-  const POS = { inicio: [1.3, .6, .2], aire: [.5, .5, .34], portada: [.5, .62, .34], marca: [.7, .6, .3], capitulo: [.32, .55, .26], big: [1.3, .6, .2], menu: [1.3, .6, .2], comanda: [.52, .6, .26], cierre: [.6, .62, .3], propuestas: [1.3, .6, .2] };
-  const [x, y, w] = POS[n] || (n.startsWith('r') ? [.5, .62, .26] : [.58, .6, .28]);
+  const POS = { inicio: [1.3, .6, .2], aire: [.5, .5, .34], portada: [.5, .62, .34], capitulo: [.32, .55, .26], big: [1.3, .6, .2], menu: [1.3, .6, .2], comanda: [.52, .6, .26], cierre: [.6, .62, .3] };
+  const [x, y, w] = POS[n] || [.58, .6, .28];
   const ancho = (movil ? Math.min(.8, w * 2.2) : w) * innerWidth;
   caja.style.width = `${ancho}px`;
   caja.style.transform = `translate(${(movil ? .5 : x) * innerWidth - ancho / 2}px, ${(movil ? .3 : y) * innerHeight - ancho * .3}px)`;
@@ -933,10 +716,10 @@ function actualizarIsla(u) {
     $('.isla__capitulo').textContent = c.nombre;
     $$('.indice a').forEach((a, j) => a.classList.toggle('is-actual', j === k));
   }
-  // la pila: llena; en la receta, el avance del juego; en la comanda, más el ticket
-  const ri = P_RECETA.indexOf(n);
-  const pone = ri >= 0 ? ISLA_RECETA.slice(0, ri + 1).concat(ri >= 4 ? ['lechuga'] : []) : PILA_ISLA.concat(k === 8 ? ['ticket'] : []);
-  const nuevo = ri >= 0 ? ISLA_RECETA[ri] : k === 8 ? 'ticket' : null;
+  // la pila: llena; en la comanda y en ¿Hablamos?, más el ticket
+  const conTicket = k >= K_COMANDA;
+  const pone = PILA_ISLA.concat(conTicket ? ['ticket'] : []);
+  const nuevo = conTicket ? 'ticket' : null;
   const clave = pone.join() + '|' + nuevo;
   if (clave === islaPintada) return;
   islaPintada = clave;
@@ -945,34 +728,11 @@ function actualizarIsla(u) {
     nodo.classList.toggle('is-actual', nuevo === ing);
   }
 }
-function actualizarListas(u) {
-  const n = NOMBRES[cercana(u)];
-  const ri = P_RECETA.indexOf(n);
-  if (ri >= 0 && DOM.recetaPaso !== ri) {
-    DOM.recetaPaso = ri;
-    DOM.pasos.forEach((b, j) => {
-      b.classList.toggle('is-activo', j === ri);
-      b.classList.toggle('is-hecho', j < ri);
-      b.classList.toggle('is-futuro', j > ri);
-      b.setAttribute('aria-current', String(j === ri));
-    });
-    // en el teléfono la lista es una fila de íconos y el activo se lee arriba de ella
-    const p = PASOS[ri];
-    $('.receta__activo').innerHTML = `<span class="paso__ing">${p.ing}</span><span class="paso__etapa">${p.t}</span><span class="paso__linea">${p.d}</span>`;
-  }
-  const ci = P_CAMPANA.indexOf(n);
-  if (ci >= 0) pintarCampanaActiva(ci);
-}
-
 let llegada = 0, paradaVista = -1;
-const CARTELES = {
-  inicio: 'Deslizá', aire: 'Deslizá y se arma', portada: 'Seguí bajando',
-  ...Object.fromEntries(P_CAMPANA.slice(0, -1).map(n => [n, 'Girá a la siguiente'])),
-};
+const CARTELES = { inicio: 'Deslizá', aire: 'Deslizá y se arma', portada: 'Seguí bajando' };
 function alLlegar(nombre) {
   // el arranque: la comanda que está pedida (si todavía no pasó por la comanda, la sugerida), ya impresa y cortada
   if (nombre === 'inicio' && escena && !ticketVisto) escena.ticket.imprimirYa(lineasTicket());
-  if (nombre === 'marca') contar($('.marca__cifra'), 1);
   if (nombre === 'big') contar($('.big__cifras'), 1.3);
   if (nombre === 'menu') medirMenu();
   if (nombre === 'comanda') {
@@ -991,8 +751,7 @@ function actualizarSiguiente(u, ahora) {
     llegada = ahora;
     if (i >= 0 && listo) { alLlegar(NOMBRES[i], paradaAnterior); paradaAnterior = NOMBRES[i]; }
   }
-  // la píldora no va en la receta: los ingredientes de la derecha ya guían
-  const libre = i >= 0 && !['menu', 'comanda', 'cierre'].includes(NOMBRES[i]) && !P_RECETA.includes(NOMBRES[i]);
+  const libre = i >= 0 && !['menu', 'comanda', 'cierre'].includes(NOMBRES[i]);
   const mostrar = listo && quieto && libre && i < PARADAS.length - 1 && ahora - llegada > (i <= 1 ? 1.6 : 2.8) && !indiceAbierto() && !ficha.open && (!esMovil() || NOMBRES[i] === 'aire' || NOMBRES[i] === 'inicio');
   if (mostrar) {
     const texto = CARTELES[NOMBRES[i]] || 'Seguí bajando';
@@ -1014,7 +773,6 @@ function cuadro(time) {
   uGuion = reloj() - soltadoEn < 1.6 ? uGuion + (objetivo - uGuion) * (1 - Math.exp(-dt * 4.5)) : objetivo;
   GUION?.time(clamp(uGuion, 0, GUION.duration()));
   actualizarIsla(u);
-  actualizarListas(u);
   if (escena) {
     aplicar3D(u, dt, time);
     escena.render(time);
@@ -1025,13 +783,7 @@ function cuadro(time) {
       if (cajaAntes > .5 && ab <= .5) S.sonar('caja', 0);
     }
     cajaAntes = ab;
-    const n = NOMBRES[cercana(u)];
-    pintarOrbita(u, dt, P_CAMPANA.includes(n) && Math.abs(u - P[n]) < .6);
-  } else {
-    aplicarPlano(u);
-    const n = NOMBRES[cercana(u)];
-    pintarOrbita(u, dt, P_CAMPANA.includes(n) && Math.abs(u - P[n]) < .6);
-  }
+  } else aplicarPlano(u);
   actualizarSiguiente(u, time);
 }
 
@@ -1055,9 +807,7 @@ function ir(u, rapido = false) {
   if (!lenis) { scrollTo(0, u * unidad); return; }
   if (REDUCIDO) { viajeHasta = 0; lenis.scrollTo(u * unidad, { immediate: true, force: true }); return; }
   viajeDir = Math.sign(u - desde);
-  // dentro de la receta y de la 360 los pasos son cortos (es la misma pantalla)
-  const misma = (P_RECETA.includes(destino) && P_RECETA.includes(origen)) || (P_CAMPANA.includes(destino) && P_CAMPANA.includes(origen));
-  let dur = rapido ? clamp(.6 + Math.abs(u - desde) * .12, .8, 2.2) : misma ? .9 : duracion(desde, u);
+  let dur = rapido ? clamp(.6 + Math.abs(u - desde) * .12, .8, 2.2) : duracion(desde, u);
   if (destino === 'portada' && origen === 'aire') dur = 2.5;
   // el arranque: se ve al ticket despegarse e irse, después la caja que se abre (arranca suave, no de golpe)
   const arranca = destino === 'aire' && origen === 'inicio';
@@ -1175,7 +925,7 @@ function sobreBurger(x, y) {
 let toque = null;
 addEventListener('pointerdown', e => {
   if (!listo || e.button > 0) return;
-  if (e.target.closest('a, button, .tablero, .estampilla, .orbita__pieza, dialog, .barra, .indice')) return;
+  if (e.target.closest('a, button, .tablero, dialog, .barra, .indice')) return;
   if (!sobreBurger(e.clientX, e.clientY)) return;
   toque = { x: e.clientX, y: e.clientY, ultX: e.clientX, mov: 0 };
 }, { passive: true });
@@ -1219,7 +969,7 @@ for (const b of $$('[data-activar-sonido]')) {
     setTimeout(pintarSonido, 500);
   });
 }
-import('./pdf.js?v=2').then(m => m.botonPDF($('.pdf'), { alEmpezar: () => S.sonar('toque') }));
+import('./pdf.js?v=3').then(m => m.botonPDF($('.pdf'), { alEmpezar: () => S.sonar('toque') }));
 $('.aire__tocar').addEventListener('click', () => paso(1, true));
 $('.inicio__tocar').addEventListener('click', () => paso(1, true));
 for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, () => setTimeout(pintarSonido, 120), { passive: true });
@@ -1248,14 +998,13 @@ function rearmar() {
   const destino = reloj() < viajeHasta ? paradaActual : u;
   const nombre = NOMBRES[cercana(destino)];
   medirTramos(); armarParadas(); armarGuion(); armarClaves();
-  escena?.medir(); medirMenu(); ubicarEstampas();
+  escena?.medir(); medirMenu();
   paradaActual = P[nombre];
   if (lenis) { lenis.resize(); lenis.scrollTo(paradaActual * unidad, { immediate: true, force: true }); } else scrollTo(0, paradaActual * unidad);
 }
 
 async function arrancar() {
-  armarIsla(); armarTextos(); armarMenu(); armarReceta(); armarCampana(); armarTrabajos(); armarComanda();
-  DOM.pasos = $$('.paso');
+  armarIsla(); armarTextos(); armarMenu(); armarComanda();
   S.avisarCambios(pintarSonido);
   pintarSonido();
   DOM.siguiente = $('.siguiente');
@@ -1308,7 +1057,7 @@ async function arrancar() {
   });
 
   medirTramos(); armarParadas(); armarGuion(); armarClaves();
-  medirMenu(); pintarMenu(0); ubicarEstampas(); pintarComanda();
+  medirMenu(); pintarMenu(0); pintarComanda();
   if (escena) { aplicar3D(0, 1 / 60, 0); escena.render(0); }
   if (window.Lenis) {
     history.scrollRestoration = 'manual';
@@ -1333,7 +1082,7 @@ async function arrancar() {
     lenis ? lenis.scrollTo(paradaActual * unidad, { immediate: true, force: true }) : scrollTo(0, paradaActual * unidad);
   }
   addEventListener('hashchange', () => irA(location.hash.slice(1)));
-  if (MODO_PDF) import('./pdf.js?v=2').then(m => m.recorrer(window.__deck));
+  if (MODO_PDF) import('./pdf.js?v=3').then(m => m.recorrer(window.__deck));
   addEventListener('popstate', () => irA(location.hash.slice(1)));
 }
 
