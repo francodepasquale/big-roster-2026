@@ -13,11 +13,11 @@
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/mr-dafoe.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script type="module" src="app.js?v=6"></script>
+  <script type="module" src="app.js?v=7"></script>
 </head>
 <body class="is-cargando sin-barra">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -153,7 +153,24 @@
       </div>
     </section>
 
-    <section class="capa comanda" aria-labelledby="t-comanda">
+    <section class="capa campana" aria-labelledby="t-campana">
+      <div class="campana__col">
+        <h2 id="t-campana" class="titular titular--m"><span class="l"><span>La campaña.</span></span></h2>
+        <div class="campana__activa" aria-live="polite"><p class="titular titular--s campana__nombre"></p><p class="bloque campana__texto"></p></div>
+        <ol class="campana__puntos" aria-label="Las tres piezas"></ol>
+      </div>
+      <div class="campana__orbita"></div>
+    </section>
+
+    <section class="capa propuestas" aria-labelledby="t-propuestas">
+      <div class="propuestas__col">
+        <h2 id="t-propuestas" class="titular titular--m"><span class="l"><span>Salido de</span></span><span class="l"><span>nuestra cocina.</span></span></h2>
+        <p class="bloque propuestas__activa" aria-live="polite"></p>
+      </div>
+      <div class="estampillas" aria-hidden="true"></div>
+    </section>
+
+    <section class="capa comanda"aria-labelledby="t-comanda">
       <div class="comanda__col">
         <h2 id="t-comanda" class="titular titular--m"><span class="l"><span>La comanda.</span></span></h2>
         <div class="comanda__combos" role="radiogroup" aria-label="Combos"></div>
@@ -206,7 +223,9 @@
     <section class="tramo" id="capitulo" data-tramo="capitulo" style="--largo:110"></section>
     <section class="tramo" id="big" data-tramo="big" style="--largo:110"></section>
     <section class="tramo" id="menu" data-tramo="menu" style="--largo:110"></section>
-    <section class="tramo" id="comanda" data-tramo="comanda" style="--largo:220"></section>
+    <section class="tramo" id="campana" data-tramo="campana" style="--largo:240"></section>
+    <section class="tramo" id="trabajos" data-tramo="trabajos" style="--largo:110"></section>
+    <section class="tramo" id="comanda"data-tramo="comanda" style="--largo:220"></section>
   </main>
 </body>
 </html>

@@ -1,9 +1,9 @@
 // app.js — Dean & Dennys × BIG «Con todo» (v5). Pantalla fija, un gesto = un paso. Un set de estudio verde manzana
 // con la caja real de Dean & Dennys y la Smash en 3D (hecha desde cero). Arranca como termina: la caja cerrada con la
 // comanda encima. Al primer gesto el ticket se va, la caja se abre y la hamburguesa sale, se arma, gira en su caja al
-// lado de la B de BIG y crece con la comanda. v6: el recorrido es Portada → Talentos → La comanda → ¿Hablamos? (la
-// marca, la receta, la 360 y la cocina salieron a pedido del equipo)
-import { BIG, NUMEROS, MARCAS, RUBROS, ESPANA, REELS, SERVICIOS, COMBOS, PEDIDO_SUGERIDO, BASE_COMANDA, CONTACTO, CIERRE } from './datos.js?v=6';
+// lado de la B de BIG, gira con la campaña y crece con la comanda. v6: Portada → Talentos → La campaña → La comanda →
+// ¿Hablamos? (la marca, la receta y la cocina salieron a pedido del equipo; la campaña quedó con tres piezas, sin «360»)
+import { BIG, NUMEROS, MARCAS, RUBROS, ESPANA, REELS, SERVICIOS, ETAPAS, PROPUESTAS, COMBOS, PEDIDO_SUGERIDO, BASE_COMANDA, CONTACTO, CIERRE } from './datos.js?v=7';
 import { ROSTER } from './roster.js?v=6';
 import * as S from './sonido.js';
 
@@ -42,16 +42,19 @@ const usuarioDe = url => { try { return '@' + new URL(url).pathname.split('/').f
 const TOTAL_SEGUIDORES = ROSTER.reduce((s, t) => s + t.tot, 0);
 
 /* ——— capítulos y paradas ——— */
+const P_CAMPANA = ETAPAS.map((_, i) => `c${i + 1}`);
 // la portada abarca el arranque, el «×» y BIG
 const CAPITULOS = [
   { id: 'inicio', nombre: 'Portada', parada: 'inicio', ing: 'ing-tapa' },
   { id: 'menu', nombre: 'Talentos', parada: 'menu', ing: 'ic-personas' },
+  { id: 'campana', nombre: 'La campaña', parada: 'c1', ing: 'ic-alcance' },
+  { id: 'trabajos', nombre: 'Nuestra cocina', parada: 'propuestas', ing: 'ic-claqueta' },
   { id: 'comanda', nombre: 'La comanda', parada: 'comanda', ing: 'ing-ticket' },
   { id: 'cierre', nombre: '¿Hablamos?', parada: 'cierre', ing: 'ic-mail' },
 ];
-const DESTINOS = { '': 'inicio', inicio: 'inicio', aire: 'aire', portada: 'portada', capitulo: 'capitulo', big: 'big', menu: 'menu', comanda: 'comanda', cierre: 'cierre' };
-const CAPITULO_DE = { inicio: 0, aire: 0, portada: 0, capitulo: 0, big: 0, menu: 1, comanda: 2, cierre: 3 };
-const K_COMANDA = 2;
+const DESTINOS = { '': 'inicio', inicio: 'inicio', aire: 'aire', portada: 'portada', capitulo: 'capitulo', big: 'big', menu: 'menu', campana: 'c1', trabajos: 'propuestas', comanda: 'comanda', cierre: 'cierre' };
+const CAPITULO_DE = { inicio: 0, aire: 0, portada: 0, capitulo: 0, big: 0, menu: 1, ...Object.fromEntries(P_CAMPANA.map(n => [n, 2])), propuestas: 3, comanda: 4, cierre: 5 };
+const K_COMANDA = 4;
 
 /* ——— la hamburguesa: qué capas hay en cada parada ——— */
 const TODAS = ['pan', 'salsa', 'carne2', 'cheddar2', 'carne1', 'cheddar1', 'lechuga', 'cebolla', 'tapa'];
@@ -63,7 +66,8 @@ const CAPAS_DE = {
   aire: Object.fromEntries(TODAS.map(id => [id, 'aire'])),
   portada: LLENA, capitulo: LLENA, big: LLENA,
   menu: modos([]),
-  cierre: LLENA,
+  ...Object.fromEntries(P_CAMPANA.map(n => [n, LLENA])),
+  propuestas: LLENA, cierre: LLENA,
 };
 // la pila de la isla: llena (en la comanda y el cierre, más el ticket)
 const PILA_ISLA = ['pan', 'salsa', 'carne', 'cheddar', 'lechuga', 'cebolla', 'tapa'];
@@ -255,6 +259,151 @@ function persona(n) {
   pintarComanda();
 }
 
+/* ——— la campaña: creadores, redes de la marca y medición, girando alrededor de la hamburguesa ——— */
+const MINIS = {
+  creadores: () => `<div class="mini mini--creadores"><div class="mini__caras">${['Pelao Khe', 'Juli Savioli', 'Benja Calero', 'Dulce Pink'].map(n => `<img src="assets/fotos/${porNombre[n].f}" alt="" loading="lazy" style="object-position:50% ${porNombre[n].o || '24%'}">`).join('')}</div><span class="mini__nota">${icono('ic-personas')}${ROSTER.length} talentos</span></div>`,
+  redes: () => `<div class="mini mini--redes"><div class="mini__cab"><span class="mini__avatar"><img src="assets/img/dd-blanco.webp" alt=""></span><span><b>deandennys</b><small>Colaboración pagada</small></span></div><img class="mini__foto" src="assets/img/manos.jpg" alt="" loading="lazy" style="object-position:62% 50%"><div class="mini__acciones">${icono('ic-corazon')}${icono('ic-comentario')}${icono('ic-compartir')}</div></div>`,
+  paid: () => `<div class="mini mini--paid"><div class="mini__cab"><span class="mini__avatar"><img src="assets/img/dd-blanco.webp" alt=""></span><span><b>Dean &amp; Dennys</b><small>Publicidad</small></span></div><img class="mini__foto" src="assets/img/bandeja.jpg" alt="" loading="lazy"><span class="mini__cta">Pedir ahora</span></div>`,
+  dooh: () => `<div class="mini mini--dooh"><div class="mini__pantalla"><img class="mini__logo" src="assets/img/dd-blanco.webp" alt=""><img class="mini__burger" src="assets/burger/entera.webp" alt=""></div><span class="mini__poste"></span></div>`,
+  delivery: () => `<div class="mini mini--delivery"><b class="mini__titulo">Tu pedido</b><div class="mini__item"><img src="assets/burger/entera.webp" alt=""><b>Smash Burger</b><span>1</span></div><span class="mini__boton">Confirmar pedido</span></div>`,
+  medicion: () => `<div class="mini mini--medicion"><div class="mini__barras">${[['Alcance', 92], ['Interacción', 71], ['Guardados', 58], ['Comentarios', 40]].map(([x, w]) => `<span class="mini__barra">${x}<i style="width:${w}%"></i></span>`).join('')}</div><svg viewBox="0 0 200 40" aria-hidden="true" preserveAspectRatio="none"><path d="M2 36C30 33 40 26 62 27S100 13 122 16 160 6 198 3" fill="none" stroke="#77c145" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>`,
+};
+const ICONO_ETAPA = { creadores: 'ic-personas', redes: 'ic-corazon', paid: 'ic-objetivo', dooh: 'ic-pantalla', delivery: 'ic-moto', medicion: 'ic-reporte' };
+function armarCampana() {
+  $('.campana__orbita').innerHTML = ETAPAS.map((e, i) => `<article class="orbita__pieza" data-i="${i}" aria-label="${esc(e.t)}">${MINIS[e.id]()}<b class="orbita__nombre">${e.t}</b></article>`).join('');
+  $('.campana__puntos').innerHTML = ETAPAS.map((e, i) => `<li><button type="button" data-i="${i}" aria-label="${esc(e.t)}">${icono(ICONO_ETAPA[e.id])}</button></li>`).join('');
+  $('.campana__puntos').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.sonar('toque'); irParadaNombre(P_CAMPANA[+b.dataset.i]); } });
+  $('.campana__orbita').addEventListener('click', e => { const p = e.target.closest('.orbita__pieza'); if (p) { S.sonar('toque'); irParadaNombre(P_CAMPANA[+p.dataset.i]); } });
+  // en el PDF, las seis piezas con su línea (en la web se ven de a una)
+  if (MODO_PDF) $('.campana__col').append(el('ul', 'pdf-resumen', ETAPAS.map(e => `<li><span class="pdf-resumen__icono">${icono(ICONO_ETAPA[e.id])}</span><span><b>${esc(e.t)}</b>${esc(e.d)}</span></li>`).join('')));
+  DOM.piezas = $$('.orbita__pieza');
+  DOM.piezasSet = DOM.piezas.map(p => ({ x: gsap.quickSetter(p, 'x', 'px'), y: gsap.quickSetter(p, 'y', 'px'), s: gsap.quickSetter(p, 'scale'), r: gsap.quickSetter(p, 'rotation', 'deg') }));
+}
+let orbita = 0;   // el ángulo de la órbita (en piezas), se acerca a la activa
+const orbitaVista = { op: [], z: [], m: [] };
+function pintarOrbita(u, dt, visible) {
+  if (!DOM.piezas) return;
+  const n = NOMBRES[cercana(u)];
+  const i = P_CAMPANA.indexOf(n);
+  const meta = i >= 0 ? i : (orbita | 0);
+  // gira por el camino corto
+  let d = meta - orbita;
+  const N = DOM.piezas.length;
+  d = ((d % N) + N * 1.5) % N - N / 2;
+  orbita += d * (REDUCIDO ? 1 : 1 - Math.exp(-dt * 5));
+  if (!visible) return;
+  const movil = esMovil();
+  // el rectángulo de la hamburguesa en pantalla (la real, proyectada; sin 3D, la foto)
+  let rb;
+  if (escena) rb = escena.rectBurger();
+  else { const r = $('.plano__burger').getBoundingClientRect(); rb = { x: r.left, y: r.top, w: r.width, h: r.height * .8 }; }
+  const cx = rb.x + rb.w / 2, cy = rb.y + rb.h / 2;
+  const w0 = DOM.piezas[0].offsetWidth, h0 = DOM.piezas[0].offsetHeight;
+  // un anillo visto desde arriba: adelante (la activa, más grande) queda debajo de la hamburguesa, atrás queda
+  // arriba y a los costados afuera de su ancho. Los radios salen de las medidas reales: en reposo nada la pisa
+  const sDe = (z) => .58 + (z + 1) * .25;
+  const gap = movil ? 10 : 18;
+  const ry = rb.h / 2 + h0 * sDe(1) / 2 + gap;
+  let rx = Math.max(rb.w / 2 + w0 * sDe(0) / 2 + gap * 1.5, (rb.w / 2 + w0 * sDe(Math.cos(Math.PI * 2 / N)) / 2 + gap) / Math.sin(Math.PI * 2 / N));
+  // que las de los costados no se salgan de la pantalla (en el teléfono)
+  rx = Math.min(rx, Math.min(cx, innerWidth - cx) - w0 * sDe(0) / 2 - 8);
+  DOM.piezas.forEach((p, k) => {
+    const a = ((k - orbita) / N) * Math.PI * 2;
+    const z = Math.cos(a);                 // 1 = al frente
+    const s = sDe(z);
+    const px = cx + Math.sin(a) * rx, py = cy + z * ry;
+    const set = DOM.piezasSet[k];
+    set.x(px - w0 / 2); set.y(py - h0 / 2); set.s(s); set.r(Math.sin(a) * -6);
+    const zi = Math.round(50 + z * 40);
+    if (orbitaVista.z[k] !== zi) { orbitaVista.z[k] = zi; p.style.zIndex = zi; }
+    // mientras gira, la que pasa por detrás de la hamburguesa se apaga (la tapa ella); en reposo ninguna la pisa
+    const pisa = z < 0 && Math.abs(px - cx) < rb.w / 2 + w0 * s / 2 - 4 && py + h0 * s / 2 > rb.y + 4;
+    const op = pisa ? 0 : 1;
+    if (orbitaVista.op[k] !== op) { orbitaVista.op[k] = op; p.style.opacity = op; p.style.visibility = op ? '' : 'hidden'; }
+  });
+}
+function pintarCampanaActiva(i) {
+  const e = ETAPAS[i];
+  if (!e || DOM.campanaActiva === i) return;
+  DOM.campanaActiva = i;
+  const nombre = $('.campana__nombre'), texto = $('.campana__texto');
+  const poner = () => { nombre.textContent = e.t; texto.textContent = e.d; };
+  if (REDUCIDO || !listo) poner();
+  else gsap.timeline().to([nombre, texto], { autoAlpha: 0, y: -8, duration: .16, ease: 'power2.in' }).call(poner).to([nombre, texto], { autoAlpha: 1, y: 0, duration: .32, ease: 'power3.out', stagger: .05 });
+  $$('.campana__puntos button').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+}
+
+/* ——— nuestra cocina: campañas con creadores ya publicadas (v6) ——— */
+// cada estampilla: corrimiento (en huecos) y giro
+const ESTAMPAS = [[.2, -4], [-.3, 3], [.4, -2], [-.4, 3]];
+function armarTrabajos() {
+  const caja = $('.estampillas');
+  caja.innerHTML = PROPUESTAS.map((p, i) => `<div class="estampilla" data-i="${i}"><span class="estampilla__papel"><img class="estampilla__foto" src="assets/trabajos/${p.img}" alt="" loading="lazy" draggable="false"><span class="estampilla__pie"><span>${esc(p.t)}</span><span>${esc(p.marca)}</span></span></span></div>`).join('');
+  for (const e of $$('.estampilla')) arrastrable(e);
+  if (MODO_PDF) $('.propuestas__col').append(el('ul', 'pdf-resumen pdf-resumen--cocina', PROPUESTAS.map(p => `<li><span><b>${esc(p.t)} × ${esc(p.marca)}</b>${esc(p.d)}</span></li>`).join('')));
+  activarPropuesta(0);
+}
+function ubicarEstampas() {
+  const caja = $('.estampillas');
+  const w = caja.clientWidth, h = caja.clientHeight;
+  const n = PROPUESTAS.length, movil = esMovil();
+  const cols = Math.min(n, movil ? 2 : 3), filas = Math.ceil(n / cols);
+  const gap = movil ? 12 : 34;
+  // la foto va en 4:5 (las piezas son verticales) y el pie suma 40 px
+  const ancho = Math.max(80, Math.min((w - gap * (cols - 1)) / cols, ((h - gap * (filas - 1)) / filas - 40) / 1.25, 340));
+  const alto = ancho * 1.25 + 40;
+  const sobraX = (w - ancho * cols - gap * (cols - 1)) / 2, sobraY = (h - alto * filas - gap * (filas - 1)) / 2;
+  $$('.estampilla').forEach((e, i) => {
+    const [corre, giro] = ESTAMPAS[i % ESTAMPAS.length];
+    const col = i % cols, fila = Math.floor(i / cols);
+    e.style.setProperty('--ancho', `${ancho}px`);
+    e.style.left = `${sobraX + col * (ancho + gap) + corre * gap}px`;
+    e.style.top = `${sobraY + fila * (alto + gap) + (col % 2 ? gap * .6 : 0)}px`;
+    e.dataset.giro = giro;
+    gsap.set(e, { rotation: giro, x: 0, y: 0 });
+  });
+}
+function activarPropuesta(i) {
+  if (DOM.propuesta === i) return;
+  DOM.propuesta = i;
+  const p = PROPUESTAS[i];
+  $('.propuestas__activa').innerHTML = `<b>${esc(p.t)} × ${esc(p.marca)}</b>${esc(p.d)}`;
+}
+function arrastrable(e) {
+  let x0 = 0, y0 = 0, tomada = false, vx = 0, ultX = 0, ultT = 0, quieta = true;
+  const i = +e.dataset.i;
+  const setX = gsap.quickSetter(e, 'x', 'px'), setY = gsap.quickSetter(e, 'y', 'px'), setR = gsap.quickSetter(e, 'rotation', 'deg');
+  e.addEventListener('pointerenter', () => activarPropuesta(i));
+  e.addEventListener('pointerdown', ev => {
+    tomada = true; quieta = true;
+    x0 = ev.clientX; y0 = ev.clientY; ultX = ev.clientX; ultT = performance.now(); vx = 0;
+    gsap.killTweensOf(e);
+    e.setPointerCapture(ev.pointerId);
+    e.classList.add('is-tomada');
+    activarPropuesta(i);
+    S.sonar('tarjeta', i);
+  });
+  e.addEventListener('pointermove', ev => {
+    if (!tomada) return;
+    const dx = ev.clientX - x0, dy = ev.clientY - y0;
+    if (Math.hypot(dx, dy) > 4) quieta = false;
+    const ahora = performance.now();
+    vx = lerp(vx, (ev.clientX - ultX) / Math.max(1, ahora - ultT), .4);
+    ultX = ev.clientX; ultT = ahora;
+    setX(dx); setY(dy); setR(+e.dataset.giro + clamp(vx * 9, -14, 14));
+  });
+  const soltar = () => {
+    if (!tomada) return;
+    tomada = false;
+    e.classList.remove('is-tomada');
+    if (!REDUCIDO) gsap.to(e, { x: 0, y: 0, rotation: +e.dataset.giro, duration: 1.05, ease: 'elastic.out(1, .55)' });
+    else gsap.set(e, { x: 0, y: 0, rotation: +e.dataset.giro });
+    if (!quieta) S.sonar('tarjeta', i + 2);
+  };
+  e.addEventListener('pointerup', soltar);
+  e.addEventListener('pointercancel', soltar);
+}
+
 /* ——— la comanda y el ticket ——— */
 function armarComanda() {
   const combos = $('.comanda__combos');
@@ -391,10 +540,12 @@ function medirTramos() {
   TOTAL = s;
 }
 const en = (n, f) => TRAMOS[n].s + f * TRAMOS[n].l;
+const repartir = (nombres, tramo) => Object.fromEntries(nombres.map((n, i) => [n, en(tramo, (i + .5) / nombres.length)]));
 let P = {}, PARADAS = [], NOMBRES = [];
 function armarParadas() {
   P = {
     inicio: 0, aire: en('aire', 0), portada: en('portada', .5), capitulo: en('capitulo', .5), big: en('big', .5), menu: en('menu', .5),
+    ...repartir(P_CAMPANA, 'campana'), propuestas: en('trabajos', .5),
     comanda: en('comanda', .3), cierre: en('comanda', .75),
   };
   NOMBRES = Object.keys(P).sort((a, b) => P[a] - P[b]);
@@ -463,6 +614,25 @@ function armarGuion() {
   baja('.tablero', un + .16, un + .4, -50);
   capaOculta('menu', un + .46);
 
+  const c1 = P[P_CAMPANA[0]], cN = P[P_CAMPANA.at(-1)];
+  capaMuestra('campana', c1 - .5);
+  lineasEntran('.campana__col .titular', c1 - .44, c1 - .18);
+  sube('.campana__activa, .campana__puntos', c1 - .34, c1 - .12, 14);
+  G.fromTo('.campana__orbita', { autoAlpha: 0, scale: M ? .9 : 1 }, { autoAlpha: 1, scale: 1, duration: .26, ease: 'back.out(1.3)', immediateRender: true }, c1 - .36);
+  lineasSalen('.campana__col .titular', cN + .14, cN + .34);
+  baja('.campana__activa, .campana__puntos, .campana__orbita', cN + .16, cN + .36);
+  capaOculta('campana', cN + .46);
+
+  const pr = P.propuestas;
+  capaMuestra('propuestas', pr - .5);
+  lineasEntran('.propuestas__col .titular', pr - .44, pr - .16);
+  sube('.propuestas__activa', pr - .3, pr - .1, 14);
+  G.fromTo('.estampilla', { autoAlpha: 0, yPercent: 60 * M, scale: M ? 1.12 : 1 }, { autoAlpha: 1, yPercent: 0, scale: 1, duration: .26, ease: 'back.out(1.5)', stagger: .03, immediateRender: true }, pr - .4);
+  G.fromTo('.estampilla', { autoAlpha: 1 }, { autoAlpha: 0, duration: .16, immediateRender: false }, pr + .18);
+  lineasSalen('.propuestas__col .titular', pr + .14, pr + .34);
+  baja('.propuestas__activa', pr + .16, pr + .34);
+  capaOculta('propuestas', pr + .46);
+
   const uq = P.comanda;
   capaMuestra('comanda', uq - .5);
   lineasEntran('.comanda__col .titular', uq - .44, uq - .18);
@@ -521,6 +691,9 @@ const TOMAS = {
   big: toma({ cam: { p: [.4, 1.55, 6.8], m: [.5, .86, 0] }, caja: { x: FUERA_IZQ, abre: 0 }, burger: { vapor: 0 }, letra: { x: 1.2, y: 0, z: 0, s: 1.3, v: 1 }, luz: [1.2, 1.3, 2.6] }),
   // el menú cuelga en la pared de azulejo negro de los locales
   menu: toma({ cam: { p: [0, 1.6, 7.2], m: [0, .9, 0] }, caja: { x: FUERA_IZQ, abre: 0 }, letra: { x: FUERA_DER, v: 0, s: 1 }, set: 'negro' }),
+  // la campaña: la hamburguesa sola sobre la mesa (apoyada), con las piezas girando alrededor
+  ...Object.fromEntries(P_CAMPANA.map(n => [n, toma({ cam: { p: [.45, 1.95, 7.6], m: [.5, .48, 0] }, caja: { x: FUERA_DER + .9, z: -.4, abre: 0 }, burger: { x: .55, y: 0, z: 0, enCaja: 0, vapor: .25 }, luz: [.6, 1.2, 2.6] })])),
+  propuestas: toma({ cam: { p: [0, 1.6, 7.2], m: [0, .9, 0] }, caja: { x: FUERA_DER, abre: 0 }, burger: { vapor: 0 } }),
   // el ticket parado a la derecha, más grande que en la v3 (se lee entero)
   comanda: toma({ cam: { p: [.6, 1.6, 6.9], m: [.66, .8, 0] }, caja: { x: .42, z: 0, ry: -.1, abre: 1 }, burger: { vapor: .4 }, ticket: { x: 1.86, y: 0, z: .42, ancho: .7, v: 1, ry: -.24 }, luz: [.7, 1.2, 2.6] }),
   // el cierre: la caja cerrada y el ticket acostado sobre la tapa, delante del logo, con la punta que cae por el borde
@@ -536,6 +709,7 @@ const TOMAS_MOVIL = {
   capitulo: { cam: { p: [.04, 1.9, 13.6], m: [.04, .58, 0] }, caja: { x: -.26, s: .72 }, letra: { x: .64, s: .5 } },
   big: { cam: { p: [0, 1.3, 7.8], m: [0, .2, 0] }, letra: { x: 0, s: 1.1 } },
   menu: { cam: { p: [0, 1.2, 7.8], m: [0, .7, 0] } },
+  ...Object.fromEntries(P_CAMPANA.map(n => [n, { cam: { p: [0, 2.3, 14.6], m: [0, .3, 0] }, burger: { x: 0 } }])),
   comanda: { cam: { p: [0, 1.9, 12.6], m: [0, -.05, 0] }, caja: { x: -.5 }, ticket: { x: .8, ancho: .58, z: .3 } },
   cierre: { cam: { p: [0, 3.0, 10.4], m: [0, .4, 0] }, caja: { x: 0 }, ticket: { ...sobreTapa({ x: 0, z: .05, ry: -.12 }, .06), ancho: .54 } },
 };
@@ -658,8 +832,9 @@ function aplicar3D(u, dt, t) {
     const mt = Object.fromEntries(Object.keys(PA.ticket).map(c => [c, typeof PA.ticket[c] === 'number' ? lerp(PA.ticket[c], PB.ticket[c] ?? PA.ticket[c], kb) : PA.ticket[c]]));
     e.ticket = { ...mt, x: q[0], y: q[1], z: q[2], acostado: lerp(PA.ticket.acostado, PB.ticket.acostado, kA), plano: lerp(PA.ticket.plano, PB.ticket.plano, kA), corte: kt > .02 ? 1 : 0, despega: 0 };
   } else vueloTicket = An === 'cierre' ? 1 : 0;
-  // el ticket aparece cuando la caja ya llegó a la comanda (desde el menú); de vuelta, se va antes de que la caja salga
-  if (An === 'menu' && Bn === 'comanda') {
+  // la caja que llega a la comanda (desde la derecha, después de la cocina) no pasa a través del ticket: el ticket
+  // aparece cuando la caja ya pasó; y de ida, se va antes de que la caja vuelva a salir
+  if (An === 'propuestas' && Bn === 'comanda') {
     const kv = suave5(clamp((tt - .8) / .2));
     e.ticket = { ...e.ticket, v: B.ticket.v * kv, y: e.ticket.y + (1 - kv) * .6 };
   }
@@ -692,7 +867,7 @@ function aplicarPlano(u) {
   planoVisto = n;
   const caja = $('.plano__burger');
   const movil = esMovil();
-  const POS = { inicio: [1.3, .6, .2], aire: [.5, .5, .34], portada: [.5, .62, .34], capitulo: [.32, .55, .26], big: [1.3, .6, .2], menu: [1.3, .6, .2], comanda: [.52, .6, .26], cierre: [.6, .62, .3] };
+  const POS = { inicio: [1.3, .6, .2], aire: [.5, .5, .34], portada: [.5, .62, .34], capitulo: [.32, .55, .26], big: [1.3, .6, .2], menu: [1.3, .6, .2], comanda: [.52, .6, .26], cierre: [.6, .62, .3], propuestas: [1.3, .6, .2] };
   const [x, y, w] = POS[n] || [.58, .6, .28];
   const ancho = (movil ? Math.min(.8, w * 2.2) : w) * innerWidth;
   caja.style.width = `${ancho}px`;
@@ -729,7 +904,10 @@ function actualizarIsla(u) {
   }
 }
 let llegada = 0, paradaVista = -1;
-const CARTELES = { inicio: 'Deslizá', aire: 'Deslizá y se arma', portada: 'Seguí bajando' };
+const CARTELES = {
+  inicio: 'Deslizá', aire: 'Deslizá y se arma', portada: 'Seguí bajando',
+  ...Object.fromEntries(P_CAMPANA.slice(0, -1).map(n => [n, 'Girá a la siguiente'])),
+};
 function alLlegar(nombre) {
   // el arranque: la comanda que está pedida (si todavía no pasó por la comanda, la sugerida), ya impresa y cortada
   if (nombre === 'inicio' && escena && !ticketVisto) escena.ticket.imprimirYa(lineasTicket());
@@ -773,6 +951,8 @@ function cuadro(time) {
   uGuion = reloj() - soltadoEn < 1.6 ? uGuion + (objetivo - uGuion) * (1 - Math.exp(-dt * 4.5)) : objetivo;
   GUION?.time(clamp(uGuion, 0, GUION.duration()));
   actualizarIsla(u);
+  const ci = P_CAMPANA.indexOf(NOMBRES[cercana(u)]);
+  if (ci >= 0) pintarCampanaActiva(ci);
   if (escena) {
     aplicar3D(u, dt, time);
     escena.render(time);
@@ -784,6 +964,8 @@ function cuadro(time) {
     }
     cajaAntes = ab;
   } else aplicarPlano(u);
+  const nc = NOMBRES[cercana(u)];
+  pintarOrbita(u, dt, P_CAMPANA.includes(nc) && Math.abs(u - P[nc]) < .6);
   actualizarSiguiente(u, time);
 }
 
@@ -807,7 +989,9 @@ function ir(u, rapido = false) {
   if (!lenis) { scrollTo(0, u * unidad); return; }
   if (REDUCIDO) { viajeHasta = 0; lenis.scrollTo(u * unidad, { immediate: true, force: true }); return; }
   viajeDir = Math.sign(u - desde);
-  let dur = rapido ? clamp(.6 + Math.abs(u - desde) * .12, .8, 2.2) : duracion(desde, u);
+  // dentro de la campaña los pasos son cortos (es la misma pantalla)
+  const misma = P_CAMPANA.includes(destino) && P_CAMPANA.includes(origen);
+  let dur = rapido ? clamp(.6 + Math.abs(u - desde) * .12, .8, 2.2) : misma ? .9 : duracion(desde, u);
   if (destino === 'portada' && origen === 'aire') dur = 2.5;
   // el arranque: se ve al ticket despegarse e irse, después la caja que se abre (arranca suave, no de golpe)
   const arranca = destino === 'aire' && origen === 'inicio';
@@ -925,7 +1109,7 @@ function sobreBurger(x, y) {
 let toque = null;
 addEventListener('pointerdown', e => {
   if (!listo || e.button > 0) return;
-  if (e.target.closest('a, button, .tablero, dialog, .barra, .indice')) return;
+  if (e.target.closest('a, button, .tablero, .estampilla, .orbita__pieza, dialog, .barra, .indice')) return;
   if (!sobreBurger(e.clientX, e.clientY)) return;
   toque = { x: e.clientX, y: e.clientY, ultX: e.clientX, mov: 0 };
 }, { passive: true });
@@ -998,13 +1182,13 @@ function rearmar() {
   const destino = reloj() < viajeHasta ? paradaActual : u;
   const nombre = NOMBRES[cercana(destino)];
   medirTramos(); armarParadas(); armarGuion(); armarClaves();
-  escena?.medir(); medirMenu();
+  escena?.medir(); medirMenu(); ubicarEstampas();
   paradaActual = P[nombre];
   if (lenis) { lenis.resize(); lenis.scrollTo(paradaActual * unidad, { immediate: true, force: true }); } else scrollTo(0, paradaActual * unidad);
 }
 
 async function arrancar() {
-  armarIsla(); armarTextos(); armarMenu(); armarComanda();
+  armarIsla(); armarTextos(); armarMenu(); armarCampana(); armarTrabajos(); armarComanda();
   S.avisarCambios(pintarSonido);
   pintarSonido();
   DOM.siguiente = $('.siguiente');
@@ -1057,7 +1241,7 @@ async function arrancar() {
   });
 
   medirTramos(); armarParadas(); armarGuion(); armarClaves();
-  medirMenu(); pintarMenu(0); pintarComanda();
+  medirMenu(); pintarMenu(0); ubicarEstampas(); pintarComanda();
   if (escena) { aplicar3D(0, 1 / 60, 0); escena.render(0); }
   if (window.Lenis) {
     history.scrollRestoration = 'manual';
