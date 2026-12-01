@@ -61,7 +61,7 @@ export const CREADORES = [
   { id: 'inacho', nombre: 'iNacho', usuario: '@inachomer', rubro: 'Humor · Entrevistas', foto: 'assets/fotos/inacho.webp', redes: { instagram: 762, tiktok: 3100, youtube: 516 } },
   { id: 'fran-tita', nombre: 'Fran Tita', usuario: '@tita.fran', rubro: 'Lifestyle', foto: 'assets/fotos/fran-tita.webp', redes: { instagram: 768, tiktok: 2900 } },
   { id: 'benja-calero', nombre: 'Benja Calero', usuario: '@benjacalero01', rubro: 'Humor · Youtuber', foto: 'assets/fotos/benja-calero.webp', redes: { instagram: 1100, tiktok: 6200, youtube: 28000 } },
-  { id: 'domi-faena', nombre: 'Domi Faena', usuario: '@domifaena', rubro: 'Humor · Lifestyle', foto: 'assets/fotos/domi-faena.webp', redes: { instagram: 534, tiktok: 524, youtube: 6.4 } },
+  { id: 'domi-faena', nombre: 'Domi Faena', usuario: '@domifaena', rubro: 'Humor · Lifestyle', foto: 'assets/fotos/domi-faena.webp', redes: { instagram: 534, tiktok: 524, youtube: 6.4 }, encuadre: '50% 30%' },
   { id: 'mariano-bondar', nombre: 'Mariano Bondar', usuario: '@mariano_bondar', rubro: 'Humor · Youtuber', foto: 'assets/fotos/mariano-bondar.webp', redes: { instagram: 801, tiktok: 433.5, youtube: 2300 } },
   { id: 'hablemos-de-cine', nombre: 'Hablemos de Cine', corto: 'Hablemos de Cine', usuario: '@hablemosdecinee_', rubro: 'Cine', foto: 'assets/fotos/hablemos-de-cine.webp', redes: { instagram: 859, tiktok: 547.1, youtube: 96.1 } },
   { id: 'lubru-invierte', nombre: 'Lubru Invierte', usuario: '@luchoocanovas', rubro: 'Finanzas', foto: 'assets/fotos/lubru-invierte.webp', redes: { instagram: 274, tiktok: 472, youtube: 135 } },
