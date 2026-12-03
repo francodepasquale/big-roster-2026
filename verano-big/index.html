@@ -3,111 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#e8dbc4">
-  <title>Verano 2027 · Todos a la costa · BIG</title>
+  <meta name="theme-color" content="#2257a8">
+  <title>Temporada BIG · Verano 2027</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Este verano hagamos algo BIG: dónde y cuándo va a estar cada creador en la costa.">
-  <meta property="og:title" content="Verano 2027 · Todos a la costa · BIG">
-  <meta property="og:description" content="Este verano hagamos algo BIG: todos a la costa.">
+  <meta name="description" content="Este verano hagamos algo BIG: los 27 creadores, dónde y cuándo va a estar cada uno en la costa.">
+  <meta property="og:title" content="Temporada BIG · Verano 2027">
+  <meta property="og:description" content="Los 27 creadores de BIG: dónde y cuándo va a estar cada uno este verano.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/damion.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261125a">
+  <link rel="stylesheet" href="styles.css?v=20261201c">
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
   <script src="assets/vendor/gsap.min.js" defer></script>
-  <script type="module" src="app.js?v=20261125a"></script>
+  <script type="module" src="app.js?v=20261201c"></script>
 </head>
-<body class="is-cargando sin-barra">
-  <h1 class="sr-only">Verano 2027 · Todos a la costa. Este verano hagamos algo BIG.</h1>
+<body class="is-cargando sin-barra oficina" data-parada="portada">
+  <h1 class="sr-only">Temporada BIG · Verano 2027.</h1>
 
-  <!-- de fondo: una foto de la escena si no hay WebGL -->
-  <div class="respaldo" aria-hidden="true"><img class="respaldo__img" src="assets/img/respaldo.webp" alt="" loading="lazy" decoding="async"><img class="respaldo__img respaldo__img--portada" src="assets/img/respaldo-portada.webp" alt="" loading="lazy" decoding="async"></div>
-  <canvas class="tres" aria-hidden="true"></canvas>
-
-  <!-- la carga: la vista general se revela como una foto instantánea -->
-  <div class="revelado" aria-hidden="true">
-    <div class="revelado__fondo"></div>
-    <div class="revelado__marco">
-      <span class="revelado__velo"></span>
-      <svg class="revelado__fechador" viewBox="0 0 120 30" aria-hidden="true"></svg>
-      <span class="revelado__pie"><span class="revelado__mano">Verano 2027</span><img src="assets/img/big-isologo.svg" alt="" width="98" height="109"></span>
-    </div>
+  <!-- de fondo: la escena 3D (o una foto de la escena si no hay WebGL) -->
+  <!-- (fotos de la escena hechas con materiales/pruebas/respaldo.mjs; lazy: con WebGL no se cargan porque no se muestran) -->
+  <div class="respaldo" aria-hidden="true">
+    <picture class="respaldo__img respaldo__img--portada"><source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="assets/img/respaldo-portada-alto.webp"><img src="assets/img/respaldo-portada.webp" alt="" loading="lazy" decoding="async"></picture>
+    <picture class="respaldo__img respaldo__img--toalla"><source media="(max-width: 760px), (max-aspect-ratio: 4/5)" srcset="assets/img/respaldo-toalla-alto.webp"><img src="assets/img/respaldo-toalla.webp" alt="" loading="lazy" decoding="async"></picture>
   </div>
-  <p class="sr-only" role="status" aria-live="polite" data-carga-texto>Cargando</p>
+  <canvas class="tres" aria-hidden="true"></canvas>
+  <div class="persianas" aria-hidden="true"></div>
+
+  <!-- la mesa: el mapa y las cartas, apoyados sobre la toalla (mesa.js) -->
+  <div class="mesa" data-mesa>
+    <figure class="mapa" aria-hidden="true" data-mapa><svg class="mapa__lineas" data-lineas viewBox="0 0 1000 1481" preserveAspectRatio="none"></svg></figure>
+    <div class="velo" data-velo aria-hidden="true"></div>
+  </div>
 
   <header class="barra">
-    <a class="logo vidrio" href="#" aria-label="BIG · volver a la portada" data-tip="Portada"><img src="assets/img/big-isologo.svg" alt="" width="98" height="109"></a>
-    <nav class="isla vidrio" aria-label="Capítulos"></nav>
-    <button class="sonido vidrio" type="button" aria-pressed="true" aria-label="Sonido" data-tip="Sonido">
-      <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    </button>
+    <a class="logo vidrio" href="#portada" aria-label="BIG · volver a la portada" data-tip="Portada"><img src="assets/img/big-isologo.svg" alt="" width="98" height="109"></a>
+    <nav class="isla vidrio" aria-label="Capítulos" data-isla></nav>
+    <div class="barra__der">
+      <!-- el PDF se arma en el momento desde la página (pdf.js): siempre igual a lo publicado -->
+      <button class="descargar vidrio" type="button" aria-label="Descargar en PDF" data-tip="Descargar en PDF"><svg class="i" aria-hidden="true"><use href="#i-descargar"/></svg><svg class="descargar__anillo" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21"/></svg></button>
+      <button class="sonido vidrio" type="button" aria-pressed="true" aria-label="Sonido" data-tip="Sonido">
+        <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </header>
 
   <main class="escenario">
-
-    <!-- el diario: los tres números van impresos en la doble página (en el 3D, o plana si no hay WebGL) -->
-    <section class="capa" data-capa="diario" aria-label="El diario">
-      <figure class="plano plano--diario solo-plano" aria-hidden="true" data-plano="diario"></figure>
-      <p class="sr-only" data-diario-texto>Último momento. Este verano hagamos algo BIG: todos a la costa.</p>
-    </section>
-
-    <!-- el mapa: la temporada -->
-    <section class="capa" data-capa="mapa" aria-labelledby="t-temporada">
-      <figure class="plano plano--mapa solo-plano" aria-hidden="true" data-plano="mapa"></figure>
-      <div class="recuadro temporada" data-scroll-libre>
-        <div class="recuadro__cabeza"><h2 id="t-temporada" class="recuadro__titulo recuadro__titulo--grande">La temporada</h2><span class="recuadro__dato" data-tip="Creadores" data-total></span></div>
-        <div class="recuadro__panel temporada__panel">
-          <div class="grilla" role="table" aria-labelledby="t-temporada" data-grilla></div>
+    <!-- 0 · modo verano: los dos interruptores de Comercial (Oficina prendido, Verano apagado). La carga corre en el fechador -->
+    <section class="capa" data-capa="portada" aria-label="Modo verano">
+      <div class="recuadro interruptores" data-interruptores>
+        <div class="recuadro__cabeza">
+          <img class="interruptores__b" src="assets/img/big-isologo.svg" alt="BIG" width="98" height="109">
+          <span class="recuadro__dato"><svg class="fechador" viewBox="0 0 66 22" aria-hidden="true" data-fechador></svg><span class="sr-only" role="status" aria-live="polite" data-carga-texto>Cargando</span></span>
         </div>
-      </div>
-    </section>
-
-    <!-- las fotos: en el 3D (y como hoja de contactos si no hay WebGL) -->
-    <section class="capa" data-capa="fotos" aria-label="Los creadores">
-      <div class="contactos solo-plano" data-contactos></div>
-      <ul class="sr-only" data-fotos-lista></ul>
-    </section>
-
-    <!-- la ficha -->
-    <section class="capa" data-capa="ficha" aria-label="Ficha del creador">
-      <figure class="ficha-foto solo-plano" aria-hidden="true"><canvas data-ficha-foto></canvas></figure>
-      <div class="ficha-caja">
-        <article class="recuadro ficha" aria-live="polite" data-scroll-libre></article>
-        <div class="ficha-flechas">
-          <button class="redondo vidrio" type="button" data-ficha="-1" aria-label="Creador anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
-          <button class="redondo vidrio" type="button" data-cerrar-ficha aria-label="Volver a las fotos" data-tip="Volver"><svg aria-hidden="true"><use href="#i-cruz"/></svg></button>
-          <button class="redondo vidrio" type="button" data-ficha="1" aria-label="Creador siguiente" data-tip="Siguiente"><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- el celular: la charla -->
-    <section class="capa" data-capa="celular" aria-label="¿Hablamos?">
-      <div class="charla-plana solo-plano" aria-hidden="true" data-charla-plana></div>
-      <p class="sr-only" data-charla-texto></p>
-    </section>
-
-    <!-- el atardecer: la propuesta completa y «Escribir a BIG» -->
-    <section class="capa" data-capa="final" aria-labelledby="t-final">
-      <div class="recuadro final">
-        <div class="recuadro__cabeza"><h2 id="t-final" class="recuadro__titulo recuadro__titulo--grande">Este verano, hagamos algo BIG.</h2></div>
         <div class="recuadro__panel">
-          <ul class="filas" data-final></ul>
+          <div class="fila">
+            <span class="icono-caja" style="--c:#5b6670"><svg class="i" aria-hidden="true"><use href="#i-maletin"/></svg></span>
+            <span class="fila__titulo" id="t-oficina">Oficina</span>
+            <button class="liq" type="button" role="switch" aria-checked="true" aria-labelledby="t-oficina" data-interruptor="oficina"><span class="liq__gota"></span></button>
+          </div>
+          <div class="fila">
+            <span class="icono-caja" style="--c:#e0a40e"><svg class="i" aria-hidden="true"><use href="#i-sol"/></svg></span>
+            <span class="fila__titulo" id="t-verano">Verano</span>
+            <button class="liq liq--verano" type="button" role="switch" aria-checked="false" aria-labelledby="t-verano" data-interruptor="verano" disabled><span class="liq__gota"></span></button>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 1 · ¿A dónde nos vamos?: solo el mapa, grande, con las pilas de cartas; al tocar un lugar se abre quiénes van -->
+    <section class="capa" data-capa="mapa" aria-labelledby="t-mapa">
+      <div class="titulo-carta vidrio"><h2 id="t-mapa">¿A dónde nos vamos?</h2></div>
+      <div class="zona zona--mapa zona--mapa-solo" data-zona="mapa"></div>
+      <div class="recuadro destino" data-destino aria-live="polite">
+        <div class="recuadro__cabeza destino__cabeza" data-destino-cabeza></div>
+        <div class="recuadro__panel destino__panel" data-scroll-libre><ul class="filas" data-destino-lista></ul></div>
+      </div>
+    </section>
+
+    <!-- 2 · Las fichas: las 27 cartas repartidas por destino, los filtros y la ficha de cada uno -->
+    <section class="capa" data-capa="fichas" aria-labelledby="t-fichas">
+      <div class="titulo-carta titulo-carta--filtros vidrio">
+        <h2 id="t-fichas">Las fichas.</h2>
+        <div class="filtros" role="radiogroup" aria-label="Filtrar las fichas" data-filtros></div>
+      </div>
+      <div class="zona zona--grilla" data-zona="grilla"></div>
+      <div class="zona zona--fuera" data-zona="fuera-fichas"></div>
+      <div class="zona zona--grande" data-zona="grande"></div>
+      <div class="ficha-caja" data-ficha-caja>
+        <article class="recuadro ficha" aria-live="polite" data-ficha data-scroll-libre></article>
+        <div class="ficha-flechas">
+          <button class="redondo vidrio" type="button" data-ficha-paso="-1" aria-label="Creador anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
+          <button class="redondo vidrio" type="button" data-cerrar-ficha aria-label="Volver a las fichas" data-tip="Volver"><svg aria-hidden="true"><use href="#i-cruz"/></svg></button>
+          <button class="redondo vidrio" type="button" data-ficha-paso="1" aria-label="Creador siguiente" data-tip="Siguiente"><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · ¿Qué hacen este verano?: las activaciones como cartas y la charla que arma el plan -->
+    <section class="capa" data-capa="plan" aria-labelledby="t-plan">
+      <div class="zona zona--acciones" data-zona="acciones"></div>
+      <div class="zona zona--mazo" data-zona="mazo-plan"></div>
+      <div class="recuadro plan" data-plan>
+        <div class="recuadro__cabeza"><h2 id="t-plan" class="recuadro__titulo recuadro__titulo--grande">¿Qué hacen este verano?</h2></div>
+        <div class="recuadro__panel plan__charla" data-scroll-libre><div class="charla" aria-live="polite" data-charla></div></div>
+      </div>
+    </section>
+
+    <!-- 4 · Temporada BIG: el título al atardecer y el plan para copiar -->
+    <section class="capa" data-capa="cierre" aria-labelledby="t-cierre">
+      <div class="recuadro cierre" data-cierre>
+        <div class="recuadro__cabeza cierre__cabeza"><h2 id="t-cierre" class="recuadro__titulo recuadro__titulo--grande">Nosotros ya tenemos planes.</h2><p class="cierre__mano">¿Ustedes?</p></div>
+        <div class="recuadro__panel cierre__panel" data-scroll-libre><ul class="filas" data-cierre-filas></ul></div>
         <div class="recuadro__pie">
-          <span class="estado"><i></i><a href="mailto:contacto@bigagency.com.ar" data-correo-texto>contacto@bigagency.com.ar</a></span>
-          <a class="boton-pill" data-correo href="mailto:contacto@bigagency.com.ar">Escribir a BIG<svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+          <span class="estado"><i></i><span>contacto@bigagency.com.ar</span></span>
+          <button class="boton-pill" type="button" data-copiar-plan>Copiar el plan<svg aria-hidden="true"><use href="#i-copiar"/></svg></button><span class="sr-only" role="status" aria-live="polite" data-copiado></span>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- el mando: atrás, salir a la vista general y adelante, siempre a mano (en la ficha lo reemplazan sus flechas) -->
+  <!-- el mando: atrás y adelante (con el ícono del capítulo que viene) -->
   <nav class="mando vidrio" aria-label="Navegación">
     <button class="redondo" type="button" data-mando="atras" aria-label="Anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
-    <button class="redondo" type="button" data-mando="salir" aria-label="Volver a la lona" data-tip="Volver a la lona"><svg aria-hidden="true"><use href="#i-cruz"/></svg></button>
-    <button class="redondo mando__sig" type="button" data-mando="adelante" aria-label="Siguiente" data-tip="Siguiente"><svg class="mando__icono" aria-hidden="true"><use href="#i-diario"/></svg><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
+    <button class="redondo mando__sig" type="button" data-mando="adelante" aria-label="Siguiente" data-tip="Siguiente"><svg class="mando__icono" aria-hidden="true"><use href="#i-mapa"/></svg><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
   </nav>
   <div class="tip" role="tooltip" aria-hidden="true"></div>
 </body>

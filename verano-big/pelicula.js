@@ -1,6 +1,6 @@
 import*as e from"three";const R=`
 varying vec2 vUv;
-void main() { vUv = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }`,W=`
+void main() { vUv = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }`,A=`
 uniform sampler2D tEscena; uniform float uUmbral;
 varying vec2 vUv;
 void main() {
@@ -16,12 +16,13 @@ void main() {
   s += (texture2D(tFuente, vUv + uPaso * 1.384615).rgb + texture2D(tFuente, vUv - uPaso * 1.384615).rgb) * .316216;
   s += (texture2D(tFuente, vUv + uPaso * 3.230769).rgb + texture2D(tFuente, vUv - uPaso * 3.230769).rgb) * .070270;
   gl_FragColor = vec4(s, 1.);
-}`,P=`
+}`,W=`
 uniform sampler2D tEscena, tHalo1, tHalo2, tFondo, tAltura;
 uniform float uFoco, uDesenfoque;
 uniform vec2 uResolucion;
 uniform float uSemilla, uGrano, uHalacion, uExposicion, uNegro, uTemperatura, uSaturacion, uVineta;
 uniform float uRevelado, uFuga, uFugaAngulo, uDia;
+uniform float uOficina, uPersiana;
 varying vec2 vUv;
 
 float hash(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
@@ -79,6 +80,24 @@ void main() {
     c = mix(v1, c, smoothstep(.35, 1., r));
   }
 
+  // modo oficina: luz de tubo fluorescente, fr\xEDa, plana y sin color
+  if (uOficina > .001) {
+    float lo = luma(c);
+    vec3 tubo = mix(vec3(.5), vec3(lo), .78) * vec3(.94, .99, 1.05) * .93 + vec3(.0, .006, .014);
+    c = mix(c, tubo, uOficina);
+  }
+  // las persianas: bandas de sombra suaves, en diagonal, como la luz que entra entre las tablillas. Al abrirse, la
+  // sombra de cada tablilla se afina hasta desaparecer
+  if (uPersiana > .001) {
+    vec2 q = gl_FragCoord.xy / uResolucion.y;
+    float d = dot(q, vec2(.21, .978)) * 13.;
+    float banda = fract(d);
+    float sombra = uPersiana * .6;
+    float borde = .07;
+    float k = smoothstep(sombra - borde, sombra + borde, banda) * (1. - smoothstep(1. - borde * .6, 1., banda));
+    c *= mix(.56, 1., mix(1., k, smoothstep(0., .25, uPersiana)));
+  }
+
   // vi\xF1eta suave, c\xE1lida
   vec2 p = (uv - .5) * vec2(uResolucion.x / uResolucion.y, 1.);
   float vin = smoothstep(.35, 1.25, length(p) * 1.12);
@@ -104,7 +123,7 @@ void main() {
   c += g * amp * vec3(1., .97, .94);
 
   gl_FragColor = vec4(aSRGB(clamp(c, 0., 1.)), 1.);
-}`;function _(r,{muestras:z=4}={}){const c=new e.WebGLRenderTarget(2,2,{type:e.HalfFloatType,samples:z,depthBuffer:!0}),s={type:e.HalfFloatType,depthBuffer:!1},f=new e.WebGLRenderTarget(2,2,s),l=new e.WebGLRenderTarget(2,2,s),p=new e.WebGLRenderTarget(2,2,s),x=new e.WebGLRenderTarget(2,2,s),U=new e.BufferGeometry;U.setAttribute("position",new e.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));const H=new e.OrthographicCamera(-1,1,1,-1,0,1),D=new e.Mesh(U);D.frustumCulled=!1;const E=new e.Scene;E.add(D);const h=new e.WebGLRenderTarget(2,2,{type:e.HalfFloatType,depthBuffer:!0}),v=new e.WebGLRenderTarget(2,2,s),i=new e.WebGLRenderTarget(2,2,s),G=new e.ShaderMaterial({vertexShader:`#include <common>
+}`;function _(r,{muestras:z=4}={}){const c=new e.WebGLRenderTarget(2,2,{type:e.HalfFloatType,samples:z,depthBuffer:!0}),s={type:e.HalfFloatType,depthBuffer:!1},f=new e.WebGLRenderTarget(2,2,s),l=new e.WebGLRenderTarget(2,2,s),p=new e.WebGLRenderTarget(2,2,s),x=new e.WebGLRenderTarget(2,2,s),U=new e.BufferGeometry;U.setAttribute("position",new e.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));const q=new e.OrthographicCamera(-1,1,1,-1,0,1),D=new e.Mesh(U);D.frustumCulled=!1;const E=new e.Scene;E.add(D);const h=new e.WebGLRenderTarget(2,2,{type:e.HalfFloatType,depthBuffer:!0}),i=new e.WebGLRenderTarget(2,2,s),v=new e.WebGLRenderTarget(2,2,s),H=new e.ShaderMaterial({vertexShader:`#include <common>
       varying float vY;
       void main() {
         #include <begin_vertex>
@@ -114,4 +133,4 @@ void main() {
           w = instanceMatrix * w;
         #endif
         vY = (modelMatrix * w).y;
-      }`,fragmentShader:"varying float vY; void main() { gl_FragColor = vec4(vY, 0., 0., 1.); }",side:e.DoubleSide}),b=new e.ShaderMaterial({vertexShader:R,fragmentShader:"uniform sampler2D tFuente; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(tFuente, vUv).rgb, 1.); }",uniforms:{tFuente:{value:null}},depthTest:!1,depthWrite:!1}),q=new e.ShaderMaterial({vertexShader:R,fragmentShader:W,uniforms:{tEscena:{value:c.texture},uUmbral:{value:1.05}},depthTest:!1,depthWrite:!1}),M=new e.ShaderMaterial({vertexShader:R,fragmentShader:C,uniforms:{tFuente:{value:null},uPaso:{value:new e.Vector2}},depthTest:!1,depthWrite:!1}),n={tEscena:{value:c.texture},tHalo1:{value:f.texture},tHalo2:{value:p.texture},uResolucion:{value:new e.Vector2(1,1)},uSemilla:{value:0},uGrano:{value:.034},uHalacion:{value:.3},uExposicion:{value:1.03},uNegro:{value:.014},uTemperatura:{value:0},uSaturacion:{value:1.16},uVineta:{value:.15},uRevelado:{value:1},uFuga:{value:0},uFugaAngulo:{value:0},uDia:{value:.5},tFondo:{value:i.texture},tAltura:{value:h.texture},uFoco:{value:0},uDesenfoque:{value:0}},A=new e.ShaderMaterial({vertexShader:R,fragmentShader:P,uniforms:n,depthTest:!1,depthWrite:!1});function g(a,t){D.material=a,r.setRenderTarget(t),r.render(E,H)}function d(a,t,o,u){M.uniforms.tFuente.value=a.texture,M.uniforms.uPaso.value.set(o,u),g(M,t)}n.tHalo1.value=l.texture,n.tHalo2.value=x.texture;let F=2,S=2;return{objetivo:c,u:n,medir(a,t){F=a,S=t,c.setSize(a,t);const o=Math.max(2,a>>2),u=Math.max(2,t>>2),w=Math.max(2,a>>3),y=Math.max(2,t>>3);f.setSize(o,u),l.setSize(o,u),p.setSize(w,y),x.setSize(w,y),n.uResolucion.value.set(a,t);const m=Math.max(2,a>>1),T=Math.max(2,t>>1);h.setSize(m,T),v.setSize(m,T),i.setSize(m,T)},alturas(a,t){if(n.uDesenfoque.value<.001)return;const o=r.shadowMap.autoUpdate,u=a.background;r.shadowMap.autoUpdate=!1,a.overrideMaterial=G,a.background=new e.Color(-10,0,0),r.setRenderTarget(h),r.render(a,t),a.overrideMaterial=null,a.background=u,r.shadowMap.autoUpdate=o},componer(){const a=Math.max(2,F>>2),t=Math.max(2,S>>2),o=Math.max(2,F>>3),u=Math.max(2,S>>3);if(n.uDesenfoque.value>.001){const w=Math.max(2,F>>1),y=Math.max(2,S>>1);b.uniforms.tFuente.value=c.texture,g(b,v);for(const m of[1,2.2])d(v,i,m*1.9/w,0),d(i,v,0,m*1.9/y);b.uniforms.tFuente.value=v.texture,g(b,i)}g(q,l),d(l,f,1.2/a,0),d(f,l,0,1.2/t),d(l,p,1.6/o,0),d(p,x,0,1.6/u),g(A,null)},liberar(){[c,f,l,p,x,h,v,i].forEach(a=>a.dispose())}}}export{_ as crearPelicula};
+      }`,fragmentShader:"varying float vY; void main() { gl_FragColor = vec4(vY, 0., 0., 1.); }",side:e.DoubleSide}),b=new e.ShaderMaterial({vertexShader:R,fragmentShader:"uniform sampler2D tFuente; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(tFuente, vUv).rgb, 1.); }",uniforms:{tFuente:{value:null}},depthTest:!1,depthWrite:!1}),G=new e.ShaderMaterial({vertexShader:R,fragmentShader:A,uniforms:{tEscena:{value:c.texture},uUmbral:{value:1.05}},depthTest:!1,depthWrite:!1}),M=new e.ShaderMaterial({vertexShader:R,fragmentShader:C,uniforms:{tFuente:{value:null},uPaso:{value:new e.Vector2}},depthTest:!1,depthWrite:!1}),n={tEscena:{value:c.texture},tHalo1:{value:f.texture},tHalo2:{value:p.texture},uResolucion:{value:new e.Vector2(1,1)},uSemilla:{value:0},uGrano:{value:.034},uHalacion:{value:.3},uExposicion:{value:1.03},uNegro:{value:.014},uTemperatura:{value:0},uSaturacion:{value:1.16},uVineta:{value:.15},uRevelado:{value:1},uFuga:{value:0},uFugaAngulo:{value:0},uDia:{value:.5},tFondo:{value:v.texture},tAltura:{value:h.texture},uFoco:{value:0},uDesenfoque:{value:0},uOficina:{value:0},uPersiana:{value:0}},P=new e.ShaderMaterial({vertexShader:R,fragmentShader:W,uniforms:n,depthTest:!1,depthWrite:!1});function g(a,t){D.material=a,r.setRenderTarget(t),r.render(E,q)}function d(a,t,o,u){M.uniforms.tFuente.value=a.texture,M.uniforms.uPaso.value.set(o,u),g(M,t)}n.tHalo1.value=l.texture,n.tHalo2.value=x.texture;let F=2,S=2;return{objetivo:c,u:n,medir(a,t){F=a,S=t,c.setSize(a,t);const o=Math.max(2,a>>2),u=Math.max(2,t>>2),y=Math.max(2,a>>3),w=Math.max(2,t>>3);f.setSize(o,u),l.setSize(o,u),p.setSize(y,w),x.setSize(y,w),n.uResolucion.value.set(a,t);const m=Math.max(2,a>>1),T=Math.max(2,t>>1);h.setSize(m,T),i.setSize(m,T),v.setSize(m,T)},alturas(a,t){if(n.uDesenfoque.value<.001)return;const o=r.shadowMap.autoUpdate,u=a.background;r.shadowMap.autoUpdate=!1,a.overrideMaterial=H,a.background=new e.Color(-10,0,0),r.setRenderTarget(h),r.render(a,t),a.overrideMaterial=null,a.background=u,r.shadowMap.autoUpdate=o},componer(){const a=Math.max(2,F>>2),t=Math.max(2,S>>2),o=Math.max(2,F>>3),u=Math.max(2,S>>3);if(n.uDesenfoque.value>.001){const y=Math.max(2,F>>1),w=Math.max(2,S>>1);b.uniforms.tFuente.value=c.texture,g(b,i);for(const m of[1,2.2])d(i,v,m*1.9/y,0),d(v,i,0,m*1.9/w);b.uniforms.tFuente.value=i.texture,g(b,v)}g(G,l),d(l,f,1.2/a,0),d(f,l,0,1.2/t),d(l,p,1.6/o,0),d(p,x,0,1.6/u),g(P,null)},liberar(){[c,f,l,p,x,h,i,v].forEach(a=>a.dispose())}}}export{_ as crearPelicula};
