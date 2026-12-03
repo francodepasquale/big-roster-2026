@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fde3ee">
+  <title>Sedal × BIG · Una línea por mes</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Propuesta de BIG para Sedal: doce creadoras y ocho líneas, con una línea foco por mes en 2027.">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script type="module" src="app.js?v=1"></script>
+</head>
+<body class="is-cargando sin-barra" data-parada="portada">
+  <h1 class="sr-only">Sedal × BIG: una línea por mes.</h1>
+
+  <!-- los fondos: planos, en un tono muy claro del color de la línea en foco (la variable c), con el título gigante en un tono hondo
+       detrás del frasco (como el nombre de la marca en la referencia de Lunéa). app.js llena los títulos -->
+  <div class="fondos" aria-hidden="true">
+    <!-- data-lado: de qué lado va el recuadro (el frasco va del otro, y cruza la pantalla en cada paso).
+         data-tam del título: ancho (toda la pantalla, detrás de todo), enorme, medio o chico, según la historia -->
+    <div class="fondo" data-fondo="portada"></div>
+    <div class="fondo" data-fondo="idea" data-lado="der"><div class="gigante" data-tam="ancho" data-gigante="idea"></div></div>
+    <div class="fondo" data-fondo="lineas" data-lado="izq"><div class="gigante" data-tam="medio" data-gigante="lineas"></div></div>
+    <div class="fondo" data-fondo="formatos" data-lado="der"><div class="gigante" data-tam="chico" data-gigante="formatos"></div></div>
+    <div class="fondo" data-fondo="calendario" data-lado="izq"><div class="gigante" data-tam="enorme" data-gigante="calendario"></div></div>
+    <div class="fondo" data-fondo="proceso" data-lado="der"><div class="gigante" data-tam="chico" data-gigante="proceso"></div></div>
+    <div class="fondo" data-fondo="hablamos" data-lado="izq"><div class="gigante" data-tam="ancho" data-gigante="hablamos"></div></div>
+  </div>
+  <!-- la revelación de la portada: el color de la idea que se abre desde el frasco -->
+  <div class="revela" aria-hidden="true"></div>
+
+  <!-- el objeto 3D: el frasco de Sedal, en un único lienzo transparente y fijo -->
+  <canvas class="objeto" aria-hidden="true"></canvas>
+
+  <!-- la carga: el frasco que se llena (la silueta del pack, con el avance real) -->
+  <div class="carga" aria-hidden="true"><i class="carga__nivel"></i></div>
+  <p class="sr-only" role="status" aria-live="polite" data-carga-texto>Cargando</p>
+
+  <!-- lo que abre el frasco en la portada: un botón redondo que late; abre la tapa y empieza la presentación -->
+  <button class="abrir" type="button" aria-label="Abrir el frasco y empezar" data-tip="Abrir" data-destapar>
+    <svg class="i" aria-hidden="true"><use href="#i-flecha"/></svg>
+  </button>
+
+  <header class="barra">
+    <a class="logo vidrio" href="#idea" aria-label="BIG · volver al principio" data-tip="Inicio"><img src="assets/img/big-isologo.svg" alt="" width="98" height="109"></a>
+    <nav class="isla vidrio" aria-label="Capítulos" data-isla></nav>
+    <div class="barra__der">
+      <button class="pdf vidrio" type="button" aria-label="Descargar en PDF" data-tip="Descargar en PDF" data-pdf>
+        <svg class="i" aria-hidden="true"><use href="#i-descargar"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="escenario">
+    <!-- 0 · la portada: solo el frasco. Se agarra y se gira; un toque lo destapa y empieza -->
+    <section class="capa" data-capa="portada" aria-label="Portada">
+      <div class="ancla" data-ancla></div>
+      <button class="sr-only" type="button" data-destapar>Destapar el frasco y empezar</button>
+    </section>
+
+    <!-- 1 · la idea: ocho líneas, una creadora para cada una -->
+    <section class="capa" data-capa="idea" data-lado="der" aria-labelledby="t-idea">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza recuadro__cabeza--bajada">
+          <h2 id="t-idea" class="recuadro__titulo recuadro__titulo--enorme" data-idea-titulo></h2>
+          <p class="recuadro__bajada" data-idea-bajada></p>
+        </div>
+        <div class="recuadro__panel" data-idea-panel></div>
+        <div class="recuadro__pie">
+          <button class="boton-pill" type="button" data-ir="lineas">Las líneas<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · líneas y creadoras: el estante de ocho; la línea elegida cambia el frasco y el color de la página, y abajo
+         aparecen sus creadoras (una o dos). La elegida corre su clip en el teléfono, al lado del frasco -->
+    <section class="capa" data-capa="lineas" data-lado="izq" aria-labelledby="t-lineas">
+      <div class="telefono" aria-hidden="true"><div class="telefono__pantalla" data-telefono></div></div>
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <h2 id="t-lineas" class="sr-only">Ocho líneas de Sedal, una creadora para cada una</h2>
+        <div class="muestras" role="tablist" aria-label="Líneas de Sedal" data-muestras="lineas"></div>
+        <div class="recuadro__panel panel--linea" aria-live="polite" data-linea-frase></div>
+        <div class="recuadro__panel" aria-live="polite" data-scroll-libre data-perfil></div>
+        <div class="recuadro__pie">
+          <button class="boton-pill" type="button" data-ir="formatos">Los formatos<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · los formatos: seis, con su objetivo, lo que incluye, las creadoras y las líneas que mejor se lucen -->
+    <section class="capa" data-capa="formatos" data-lado="der" aria-labelledby="t-formatos">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <h2 id="t-formatos" class="sr-only">Seis formatos para contar cada línea</h2>
+        <div class="selector" role="tablist" aria-label="Formatos" data-formatos></div>
+        <div class="recuadro__panel panel--linea" aria-live="polite" data-formato-frase></div>
+        <div class="recuadro__panel" data-formato-filas></div>
+        <div class="recuadro__pie">
+          <button class="boton-pill" type="button" data-ir="calendario">El calendario<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · el calendario 2027: doce meses en dos semestres, cada uno con su línea foco -->
+    <section class="capa" data-capa="calendario" data-lado="izq" aria-labelledby="t-calendario">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <h2 id="t-calendario" class="sr-only">Calendario 2027: una línea foco por mes</h2>
+        <div class="recuadro__panel"><div class="meses" role="tablist" aria-label="Meses de 2027" data-meses></div></div>
+        <div class="recuadro__panel panel--linea" aria-live="polite" data-mes-panel></div>
+        <div class="recuadro__pie">
+          <button class="boton-pill" type="button" data-ir="proceso">El proceso<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · el proceso: seis etapas, todos los meses -->
+    <section class="capa" data-capa="proceso" data-lado="der" aria-labelledby="t-proceso">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado lado--ancho">
+        <div class="recuadro__cabeza"><h2 id="t-proceso" class="recuadro__titulo recuadro__titulo--grande">Tiempo y orden, todos los meses.</h2></div>
+        <div class="grilla" data-pasos></div>
+        <div class="recuadro__pie">
+          <button class="boton-pill" type="button" data-ir="hablamos">Conversemos<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · el cierre: BIG, sus números, las marcas de Unilever y un solo botón -->
+    <section class="capa" data-capa="hablamos" data-lado="izq" aria-labelledby="t-hablamos">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza recuadro__cabeza--bajada">
+          <h2 id="t-hablamos" class="recuadro__titulo recuadro__titulo--enorme" data-cierre-titulo></h2>
+          <p class="recuadro__bajada" data-cierre-bajada></p>
+        </div>
+        <div class="numeros" data-numeros></div>
+        <div class="recuadro__panel" data-unilever></div>
+        <div class="recuadro__panel recuadro__panel--cinta"><div class="cinta" data-cinta></div></div>
+        <div class="recuadro__pie">
+          <a class="boton-pill" data-mail>¿Hablamos?<svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mando vidrio" aria-label="Navegación">
+    <button class="redondo" type="button" data-mando="atras" aria-label="Anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
+    <button class="redondo mando__sig" type="button" data-mando="adelante" aria-label="Siguiente" data-tip="Siguiente"><svg class="mando__icono" aria-hidden="true"><use href="#i-idea"/></svg><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
+  </nav>
+  <div class="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>
