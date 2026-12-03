@@ -13,11 +13,11 @@
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
 </head>
 <body class="is-cargando sin-barra">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -115,19 +115,6 @@
       </div>
     </section>
 
-    <section class="capa alcance" aria-labelledby="t-alcance">
-      <div class="recuadro alcance__total">
-        <div class="recuadro__cabeza"><h2 id="t-alcance" class="titulo"><span class="l"><span><b class="cifra" data-cifra="4.6" data-formato="millones">4,6 M</b></span></span><span class="l"><span>de seguidores.</span></span></h2></div>
-        <div class="alcance__redes"></div>
-      </div>
-      <div class="recuadro alcance__por">
-        <div class="recuadro__cabeza"><p class="recuadro__titulo">Por qué funciona</p></div>
-        <ul class="recuadro__panel filas alcance__razones"></ul>
-        <div class="recuadro__pie">
-          <span class="estado alcance__prueba"><i></i></span>
-        </div>
-      </div>
-    </section>
 
     <section class="capa nacho" aria-labelledby="t-nacho">
       <div class="recuadro nacho__tarjeta">
@@ -138,6 +125,10 @@
           </div>
           <div class="nacho__datos">
             <ul class="recuadro__panel filas nacho__redes"></ul>
+            <div class="recuadro__panel nacho__por">
+              <p class="nacho__por-titulo">Por qué funciona</p>
+              <ul class="filas nacho__razones"></ul>
+            </div>
             <dl class="nacho__llegada"></dl>
           </div>
         </div>
@@ -154,7 +145,7 @@
         </div>
       </div>
       <div class="recuadro hoy__suma">
-        <div class="recuadro__cabeza"><p class="recuadro__titulo">Los dos videos</p><span class="recuadro__dato">Ago–nov 2026</span></div>
+        <div class="recuadro__cabeza"><p class="recuadro__titulo">Los dos videos</p><span class="recuadro__dato">Jul–nov 2026</span></div>
         <dl class="recuadro__panel filas hoy__totales"></dl>
       </div>
     </section>
@@ -209,7 +200,6 @@
   <main class="recorrido">
     <section class="tramo" id="inicio" data-tramo="frasco" style="--largo:100"></section>
     <section class="tramo" id="portada" data-tramo="portada" style="--largo:100"></section>
-    <section class="tramo" id="alcance" data-tramo="alcance" style="--largo:100"></section>
     <section class="tramo" id="nacho" data-tramo="nacho" style="--largo:100"></section>
     <section class="tramo" id="hoy" data-tramo="hoy" style="--largo:220"></section>
     <section class="tramo" id="cierre" data-tramo="cierre" style="--largo:110"></section>
