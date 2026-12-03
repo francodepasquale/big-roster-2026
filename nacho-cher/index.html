@@ -13,11 +13,11 @@
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script type="module" src="app.js?v=2"></script>
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body class="is-cargando sin-barra">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -102,33 +102,15 @@
     <section class="capa portada" aria-labelledby="t-portada">
       <div class="recuadro portada__tarjeta">
         <div class="recuadro__panel portada__panel">
-          <h1 id="t-portada" class="portada__titulo" aria-label="El aroma de tus 15 es CHER.">
-            <span class="l" aria-hidden="true"><span>El aroma</span></span>
-            <span class="l" aria-hidden="true"><span>de tus 15</span></span>
+          <h1 id="t-portada" class="portada__titulo" aria-label="El aroma de tus XV es CHER.">
+            <span class="l portada__renglon" aria-hidden="true"><span>El aroma de tus XV</span></span>
             <span class="l" aria-hidden="true"><span>es <span class="logo-cher portada__cher"></span></span></span>
           </h1>
-          <p class="texto portada__texto">Cada fin de semana, Nacho Mer se escapa un rato de la pista con la cumpleañera para charlar a cámara y hacerle un regalo. Queremos que ese regalo sea un kit CHER.</p>
+          <p class="texto portada__texto">Cada fin de semana, Nacho Mer está en las fiestas de XV más esperadas. En medio de la noche aparta un rato a la cumpleañera, para charlar a cámara y hacerle un regalo. Queremos que ese regalo sea un kit CHER, para que el aroma de la noche más importante de su vida lleve el nombre de la marca.</p>
         </div>
         <div class="recuadro__pie">
-          <span class="estado"><i></i>Con Nacho Mer</span>
+          <span class="estado"><i></i>Con @inachomer</span>
           <button class="boton-pill" type="button" data-siguiente>Ver la propuesta<svg aria-hidden="true"><use href="#flecha"/></svg></button>
-        </div>
-      </div>
-    </section>
-
-    <section class="capa idea" aria-labelledby="t-idea">
-      <div class="recuadro idea__tarjeta">
-        <div class="recuadro__cabeza"><h2 id="t-idea" class="titulo"><span class="l"><span>Los 15 se viven una noche.</span></span><span class="l"><span>El perfume la trae de vuelta.</span></span></h2></div>
-        <div class="recuadro__panel idea__panel">
-          <p class="idea__insight">A los 15 ya tienen perfumes. Lo que no tienen es <b>el perfume de esa noche.</b></p>
-          <ul class="filas idea__filas">
-            <li class="fila"><span class="icono-caja"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-charla"/></svg></span><p class="fila__titulo">Nacho se lleva a la cumpleañera y a su mejor amiga a charlar a cámara</p></li>
-            <li class="fila"><span class="icono-caja"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-regalo"/></svg></span><p class="fila__titulo">Le pregunta qué perfume usa y le regala un kit CHER</p></li>
-            <li class="fila"><span class="icono-caja"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#ic-spray"/></svg></span><p class="fila__titulo">Se perfuma, perfuma a su amiga y vuelve a la pista oliendo a CHER</p></li>
-          </ul>
-        </div>
-        <div class="recuadro__pie">
-          <span class="estado"><i></i>Cada vez que se ponga CHER, vuelve a sus 15</span>
         </div>
       </div>
     </section>
@@ -171,26 +153,6 @@
       </div>
     </section>
 
-    <section class="capa momento" aria-labelledby="t-momento">
-      <div class="recuadro momento__recuadro">
-        <div class="recuadro__cabeza"><h2 id="t-momento" class="titulo"><span class="l"><span>Cinco pasos.</span></span><span class="l"><span class="titulo__suave">Una charla que huele a CHER.</span></span></h2></div>
-        <ol class="recuadro__panel momento__pasos"></ol>
-      </div>
-    </section>
-
-    <section class="capa kits" aria-labelledby="t-kits">
-      <div class="recuadro kits__recuadro">
-        <div class="recuadro__cabeza kits__cabeza">
-          <h2 id="t-kits" class="titulo"><span class="l"><span>Un kit CHER para</span></span><span class="l"><span>cada cumpleañera.</span></span></h2>
-        </div>
-        <div class="kits__tabs" role="tablist" aria-label="Kits"></div>
-        <div class="recuadro__panel kits__fichas"></div>
-        <div class="recuadro__pie">
-          <span class="estado kits__nota"><i></i></span>
-        </div>
-      </div>
-    </section>
-
     <section class="capa hoy" aria-labelledby="t-hoy">
       <div class="recuadro hoy__recuadro">
         <div class="recuadro__cabeza"><h2 id="t-hoy" class="titulo"><span class="l"><span>El formato</span></span><span class="l"><span>ya funciona.</span></span></h2></div>
@@ -206,22 +168,13 @@
       </div>
     </section>
 
-    <section class="capa guion" aria-labelledby="t-guion">
-      <div class="recuadro guion__recuadro">
-        <div class="recuadro__cabeza"><h2 id="t-guion" class="titulo"><span class="l"><span>El video CHER.</span></span><span class="l"><span class="titulo__suave">Cuatro escenas, menos de un minuto.</span></span></h2></div>
-        <ol class="recuadro__panel guion__escenas"></ol>
-        <div class="recuadro__pie">
-          <span class="estado"><i></i>En colaboración con @cherbeautyok</span>
-        </div>
-      </div>
-    </section>
-
     <section class="capa cierre" aria-labelledby="t-cierre">
       <div class="recuadro cierre__tarjeta">
         <div class="recuadro__panel">
           <h2 id="t-cierre" class="cierre__titulo"><span class="l"><span>CHER, ¿le regalamos</span></span><span class="l"><span>el aroma de sus 15?</span></span></h2>
           <p class="texto">Si les gusta la idea, definimos juntos los kits, las fiestas y las fechas. Nacho y la cumpleañera hacen el resto.</p>
         </div>
+        <ul class="recuadro__panel filas cierre__kits" aria-label="Los kits"></ul>
         <div class="recuadro__pie">
           <span class="cierre__marcas"><img src="assets/img/big-isologo.svg" alt="BIG" width="98" height="109"><span aria-hidden="true">×</span><span class="logo-cher" role="img" aria-label="CHER"></span></span>
           <a class="boton-pill" data-correo href="mailto:contacto@bigagency.com.ar?subject=CHER%20%C3%97%20Nacho%20Mer%20%C2%B7%20El%20aroma%20de%20tus%2015">¿Hablamos?<svg aria-hidden="true"><use href="#flecha"/></svg></a>
@@ -265,12 +218,9 @@
   <main class="recorrido">
     <section class="tramo" id="inicio" data-tramo="frasco" style="--largo:100"></section>
     <section class="tramo" id="portada" data-tramo="portada" style="--largo:100"></section>
-    <section class="tramo" id="idea" data-tramo="idea" style="--largo:200"></section>
+    <section class="tramo" id="alcance" data-tramo="alcance" style="--largo:100"></section>
     <section class="tramo" id="nacho" data-tramo="nacho" style="--largo:100"></section>
-    <section class="tramo" id="momento" data-tramo="momento" style="--largo:420"></section>
     <section class="tramo" id="hoy" data-tramo="hoy" style="--largo:420"></section>
-    <section class="tramo" id="kits" data-tramo="kits" style="--largo:270"></section>
-    <section class="tramo" id="video" data-tramo="guion" style="--largo:360"></section>
     <section class="tramo" id="cierre" data-tramo="cierre" style="--largo:110"></section>
   </main>
 </body>
