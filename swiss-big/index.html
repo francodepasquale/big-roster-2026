@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c80032">
+  <title>Swiss Medical × BIG · Entrená tranquilo</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Propuesta de BIG para Swiss Medical: una mini serie con cuatro creadores que entrenan en serio, con humor y un imprevisto en cada episodio.">
+  <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=24">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script type="module" src="app.js?v=16"></script>
+</head>
+<body class="is-cargando sin-barra" data-parada="portada">
+  <h1 class="sr-only">Swiss Medical × BIG: Entrená tranquilo.</h1>
+
+  <!-- los fondos: planos y claros, con el título gigante de cada parada detrás de la mancuerna y los teléfonos
+       (estilo editorial deportivo); la idea abre con una foto a sangre de un reel. Los títulos los llena app.js (GIGANTES en datos.js) -->
+  <div class="fondos" aria-hidden="true">
+    <div class="fondo fondo--portada" data-fondo="portada"></div>
+    <div class="fondo fondo--idea" data-fondo="idea"><div class="hero"></div><div class="gigante" data-gigante="idea"></div><div class="swity-hero"><img src="assets/fotos/swity.png" alt=""><i class="swity-hero__sombra"></i></div></div>
+    <div class="fondo fondo--episodio" data-fondo="episodio"><div class="gigante" data-gigante="episodio"></div></div>
+    <div class="fondo fondo--productos" data-fondo="productos"><div class="gigante" data-gigante="productos"></div></div>
+    <div class="fondo fondo--creadores" data-fondo="creadores"><div class="gigante gigante--linea" data-gigante="creadores"></div></div>
+    <div class="fondo fondo--porque" data-fondo="porque"><div class="gigante" data-gigante="porque"></div></div>
+    <div class="fondo fondo--entregables" data-fondo="entregables"><div class="gigante" data-gigante="entregables"></div></div>
+    <div class="fondo fondo--hablamos" data-fondo="hablamos"><div class="gigante" data-gigante="hablamos"></div></div>
+  </div>
+
+  <!-- el objeto 3D: una mancuerna hexagonal de Swiss Medical, en un único lienzo transparente y fijo -->
+  <canvas class="objeto" aria-hidden="true"></canvas>
+
+  <!-- la carga: una línea fina roja con el avance real; al terminar, aparece directo la mancuerna 3D -->
+  <div class="carga" aria-hidden="true"><i class="carga__nivel"></i></div>
+  <p class="sr-only" role="status" aria-live="polite" data-carga-texto>Cargando</p>
+
+  <header class="barra">
+    <a class="logo vidrio" href="#idea" aria-label="BIG · volver al principio" data-tip="Inicio"><img src="assets/img/big-isologo.svg" alt="" width="98" height="109"></a>
+    <nav class="isla vidrio" aria-label="Capítulos" data-isla></nav>
+    <div class="barra__der">
+      <button class="pdf vidrio" type="button" aria-label="Descargar en PDF" data-tip="Descargar en PDF" data-pdf>
+        <svg class="i" aria-hidden="true"><use href="#i-descargar"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="escenario">
+    <!-- 0 · la portada: la mancuerna, sin texto. Se agarra y se gira; un toque (o un gesto) la levanta -->
+    <section class="capa" data-capa="portada" aria-label="Portada">
+      <div class="ancla" data-ancla></div>
+      <button class="sr-only" type="button" data-destapar>Levantar la mancuerna y empezar</button>
+    </section>
+
+    <!-- 1 · la idea: el título, el insight en tinta y las dos protecciones en dos tarjetas (blanca y roja) -->
+    <section class="capa" data-capa="idea" aria-labelledby="t-idea">
+      <div class="ancla" data-ancla></div>
+      <div class="chip-dato" data-chip-comunidad></div>
+      <div class="recuadro lado lado--idea">
+        <h2 id="t-idea" class="sr-only" data-idea-titulo></h2>
+        <div class="recuadro__panel panel--tinta" data-idea-insight></div>
+        <div class="dos" data-idea-capas></div>
+      </div>
+    </section>
+
+    <!-- 2 · así es un episodio: el teléfono los pasa solo; al lado, el momento en grande y la línea de los cinco -->
+    <section class="capa" data-capa="episodio" aria-labelledby="t-episodio">
+      <div class="telefono telefono--episodio" aria-hidden="true">
+        <div class="telefono__pantalla" data-pantalla>
+          <div class="telefono__avance" data-avance></div>
+          <div class="pantalla" data-pantalla-capa></div>
+        </div>
+      </div>
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado lado--episodio">
+        <h2 id="t-episodio" class="sr-only">Así es un episodio</h2>
+        <div class="recuadro__panel momento" aria-live="polite" data-momento-grande></div>
+        <div class="recuadro__panel"><div class="linea" role="tablist" aria-label="Momentos del episodio" data-momentos></div></div>
+      </div>
+    </section>
+
+    <!-- 3 · qué comunicamos: un selector de tres, la frase del producto en rojo y sus tres razones en tarjetas -->
+    <section class="capa" data-capa="productos" aria-labelledby="t-productos">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado lado--ancho">
+        <h2 id="t-productos" class="sr-only">Una producción. El producto que ustedes elijan.</h2>
+        <div class="selector" role="tablist" aria-label="Productos" data-productos></div>
+        <div class="recuadro__panel panel--rojo" role="tabpanel" aria-live="polite" data-producto-frase></div>
+        <div class="tres" data-producto-filas></div>
+      </div>
+    </section>
+
+    <!-- 4 · los creadores: cuatro teléfonos con su reel real; el elegido corre y abre su perfil al costado -->
+    <section class="capa" data-capa="creadores" aria-labelledby="t-creadores">
+      <div class="reels" role="tablist" aria-label="Elegir creador" data-reels></div>
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado lado--perfil">
+        <h2 id="t-creadores" class="sr-only">Cuatro que entrenan en serio.</h2>
+        <div class="recuadro__panel" aria-live="polite" data-scroll-libre data-perfil></div>
+      </div>
+    </section>
+
+    <!-- 5 · por qué Swiss: seis tarjetas en grilla -->
+    <section class="capa" data-capa="porque" aria-labelledby="t-porque">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado lado--ancho">
+        <h2 id="t-porque" class="sr-only" data-porque-titulo></h2>
+        <div class="grilla" data-scroll-libre data-porque-filas></div>
+      </div>
+    </section>
+
+    <!-- 6 · qué incluye y cuándo: cifras grandes y enero en rojo -->
+    <section class="capa" data-capa="entregables" aria-labelledby="t-entregables">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado lado--ancho">
+        <h2 id="t-entregables" class="sr-only" data-entregables-titulo></h2>
+        <div class="cifras" data-scroll-libre data-entregables-filas></div>
+      </div>
+    </section>
+
+    <!-- 7 · el cierre: todo junto y un solo botón -->
+    <section class="capa" data-capa="hablamos" aria-labelledby="t-hablamos">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado lado--cierre">
+        <h2 id="t-hablamos" class="sr-only" data-cierre-titulo></h2>
+        <div class="recuadro__cabeza"><p class="recuadro__bajada recuadro__bajada--fuerte" data-cierre-bajada></p></div>
+        <div class="recuadro__panel"><ul class="filas" data-cierre-filas></ul></div>
+        <div class="recuadro__pie">
+          <a class="boton-pill" data-mail>¿Hablamos?<svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mando vidrio" aria-label="Navegación">
+    <button class="redondo" type="button" data-mando="atras" aria-label="Anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
+    <button class="redondo mando__sig" type="button" data-mando="adelante" aria-label="Siguiente" data-tip="Siguiente"><svg class="mando__icono" aria-hidden="true"><use href="#i-idea"/></svg><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
+  </nav>
+  <div class="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>
