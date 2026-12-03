@@ -13,11 +13,11 @@
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script type="module" src="app.js?v=6"></script>
+  <script type="module" src="app.js?v=7"></script>
 </head>
 <body class="is-cargando sin-barra">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -198,11 +198,13 @@
   <p class="siguiente" aria-hidden="true"><span class="siguiente__texto">Deslizá</span><svg><use href="#chevron"/></svg></p>
 
   <main class="recorrido">
-    <section class="tramo" id="inicio" data-tramo="frasco" style="--largo:100"></section>
-    <section class="tramo" id="portada" data-tramo="portada" style="--largo:100"></section>
-    <section class="tramo" id="nacho" data-tramo="nacho" style="--largo:100"></section>
-    <section class="tramo" id="hoy" data-tramo="hoy" style="--largo:220"></section>
-    <section class="tramo" id="cierre" data-tramo="cierre" style="--largo:110"></section>
+    <div class="recorrido__largo">
+      <section class="tramo" id="inicio" data-tramo="frasco" style="--largo:100"></section>
+      <section class="tramo" id="portada" data-tramo="portada" style="--largo:100"></section>
+      <section class="tramo" id="nacho" data-tramo="nacho" style="--largo:100"></section>
+      <section class="tramo" id="hoy" data-tramo="hoy" style="--largo:220"></section>
+      <section class="tramo" id="cierre" data-tramo="cierre" style="--largo:110"></section>
+    </div>
   </main>
 </body>
 </html>
