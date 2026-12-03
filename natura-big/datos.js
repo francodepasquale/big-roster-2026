@@ -61,7 +61,7 @@ export const CREADORES = [
   { id: 'brisa', nombre: 'Yo Soy Brisa', r: 'Lifestyle', foto: f('yo-soy-brisa'), redes: { instagram: 771, tiktok: 1500, youtube: 596 }, p: 'Rutinas de cuidado facial contadas desde su día a día.' },
   { id: 'morena', nombre: 'Morena', r: 'Belleza y maquillaje', foto: f('morena'), redes: { instagram: 92, tiktok: 148, youtube: 4 }, p: 'Tutoriales y looks con el maquillaje de Una.' },
   { id: 'keruza', nombre: 'Keruza', r: 'Humor', foto: f('keruza'), redes: { instagram: 338, tiktok: 317, youtube: 3 }, p: 'Humor sobre regalos y fechas comerciales.' },
-  { id: 'benca', nombre: 'Agus Benca', r: 'Humor y baile', foto: f('agus-benca'), redes: { instagram: 298, tiktok: 700 }, p: 'Trends de baile con las fragancias de Kaiak.' },
+  { id: 'benca', nombre: 'Agus Benca', r: 'Humor', foto: f('agus-benca'), redes: { instagram: 298, tiktok: 700 }, p: 'Humor con las fragancias de Kaiak.' },
   { id: 'bruno', nombre: 'Bruno Rondini', r: 'Actor y humor', foto: f('bruno-rondini'), redes: { instagram: 127, tiktok: 92.4 }, p: 'Protagonista de una serie vertical de branded content.' },
   { id: 'cambra', nombre: 'Agus Cambra', r: 'Lifestyle', foto: f('agus-cambra'), redes: { instagram: 35.3, tiktok: 2000, youtube: 8 }, p: 'Lanzamientos de fragancias con una estética editorial.' },
   { id: 'facu', nombre: 'Facu Trivisonno', r: 'Humor y sketch', foto: f('facu-trivisonno'), redes: { instagram: 171, tiktok: 52.5 }, p: 'Sketches sobre la rutina de cuidado masculino.' },

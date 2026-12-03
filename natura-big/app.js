@@ -4,9 +4,8 @@
 // la navegación (un gesto = un paso; las líneas son siete pasos, una página por línea), el viaje de los productos
 // 3D entre las anclas, el círculo alrededor del producto, los fondos, los recuadros y la propuesta (lo elegido en
 // formatos, creadores y fechas arma el brief del mail, como en el deck del equipo).
-import { MARCA, CONTACTO, PORTADA, BIG, MARCAS, CREADORES, LINEAS, FORMATOS, CALENDARIO, PROPUESTAS, CIERRE } from './datos.js?v=3';
+import { MARCA, CONTACTO, PORTADA, BIG, MARCAS, CREADORES, LINEAS, FORMATOS, CALENDARIO, PROPUESTAS, CIERRE } from './datos.js?v=4';
 import { sprite } from './iconos.js';
-import * as S from './sonido.js';
 import { MODO_PDF, prepararBotonPdf, armarPdf } from './pdf.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -68,7 +67,6 @@ const sumarHTML = (k, id, [no, si]) => `<button class="sumar" type="button" data
 function alternar(k, id) {
   sel[k].has(id) ? sel[k].delete(id) : sel[k].add(id);
   guardar();
-  S.sonar(sel[k].has(id) ? 'agarrar' : 'soltar');
   $$(`[data-sumar="${k}:${id}"]`).forEach(b => b.setAttribute('aria-pressed', String(sel[k].has(id))));
   pintarElegidos();
 }
@@ -135,7 +133,7 @@ function pintarCierre() {
   const fila = (icono, titulo, dato) => `<li class="fila"><span class="icono-caja">${ic(icono)}</span><span class="fila__titulo">${titulo}</span>${dato}</li>`;
   $('[data-cierre-filas]').innerHTML =
     fila('video', f.length ? f.map(x => esc(x.t)).join(' · ') : `${FORMATOS.length} formatos`, `<span class="fila__dato">${(f.length ? f : FORMATOS).map(x => `<span data-tip="${esc(x.t)}">${ic(x.icono)}</span>`).join('')}</span>`)
-    + fila('creadores', `${gente.length} ${gente.length > 1 ? 'creadores' : 'creador'} · ${miles(gente.reduce((a, x) => a + totalDe(x), 0))}`, `<span class="caras caras--apiladas">${gente.map(caraHTML).join('')}</span>`)
+    + fila('creadores', `${gente.length} ${gente.length > 1 ? 'creadores' : 'creador'} · ${miles(gente.reduce((a, x) => a + totalDe(x), 0))} seguidores en total`, `<span class="caras caras--apiladas">${gente.map(caraHTML).join('')}</span>`)
     + fila('calendario', d.length ? d.map(x => esc(x.t)).join(' · ') : `${CALENDARIO.length} fechas`, '<span></span>')
     + fila('mundo', `<a href="${CONTACTO.ig.url}" target="_blank" rel="noopener">${CONTACTO.ig.usuario}</a> · <a href="${CONTACTO.web.url}" target="_blank" rel="noopener">${CONTACTO.web.t}</a>`, '<span></span>');
   const cuerpo = ['Hola BIG, queremos avanzar con una propuesta para Natura.', '',
@@ -146,7 +144,6 @@ function pintarCierre() {
 
 /* ── la agencia: las cifras cuentan al llegar y las marcas pasan solas ── */
 function contarCifras() {
-  S.sonar('contar');
   $$('[data-cifra]').forEach((el, i) => {
     const o = { v: 0 }, n = +el.dataset.n, fmt = CIFRA[el.dataset.formatoCifra];
     gsap.to(o, { v: n, duration: REDUCIDO ? 0 : 1.6, delay: .15 * i, ease: 'power3.out', onUpdate: () => { el.textContent = fmt(Math.round(o.v)); } });
@@ -162,7 +159,7 @@ function pintarLinea(k, { animar = true } = {}) {
   const t = $('[data-linea-titulo]');
   t.textContent = l.linea; t.style.setProperty('--c', l.c);
   $('[data-linea-pagina]').innerHTML = LINEAS.map((_, j) => `<i class="punto${j === k ? ' is-actual' : ''}"></i>`).join('');
-  $('[data-linea-estado]').textContent = `${CREADORES.length} creadores · ${miles(comunidad)}`;
+  $('[data-linea-estado]').innerHTML = `<span class="no-movil">${CREADORES.length} creadores · </span>${miles(comunidad)} seguidores en total`;
   $('[data-capa="lineas"] .estado').style.setProperty('--c', l.c);
   const caja = $('[data-linea]');
   caja.style.setProperty('--c', l.c);
@@ -201,7 +198,6 @@ function verFormato(i, { sonar = true } = {}) {
     <div class="detalle__pie"><span class="caras caras--apiladas caras--medianas">${f.cr.map(id => caraHTML(porId[id])).join('')}</span>${sumarHTML('f', f.id, ['Sumar a la propuesta', 'En la propuesta'])}</div>`;
   if (sonar && !REDUCIDO) gsap.fromTo(det.children, { y: 6, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .4, stagger: .05 });
   pintarPantalla();
-  if (sonar) S.sonar('deslizar', 1);
 }
 function pintarPantalla() {
   const f = FORMATOS[formatoVisto], c = porId[f.cr[creadorVisto]];
@@ -228,7 +224,6 @@ function verMes(i, { sonar = true } = {}) {
     <div class="detalle__pie"><span class="caras caras--apiladas caras--medianas">${m.l.map(id => productoHTML(lineaPorId[id])).join('')}${m.cr.map(id => caraHTML(porId[id])).join('')}</span>${sumarHTML('d', m.id, ['Sumar esta fecha', 'Fecha sumada'])}</div>`;
   if (sonar && !REDUCIDO) gsap.fromTo(det.children, { y: 6, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .4, stagger: .05 });
   document.documentElement.style.setProperty('--marcador', lineaPorId[m.l[0]].c);
-  if (sonar) S.sonar('deslizar', 1);
   if (objeto && PASOS[nav.i]?.parada === 'calendario') {
     const antes = objeto.actual, prod = lineaPorId[m.l[0]].producto;
     if (antes !== prod) { objeto.mostrar(prod); gsap.to(trazo, { strokeDashoffset: 1, duration: .2, overwrite: true, onComplete: () => setTimeout(() => marcar(true), 450) }); }
@@ -267,7 +262,7 @@ function marcar(dibujar = true) {
   Object.assign(marcador.style, { left: `${r.left + r.width / 2 - w / 2}px`, top: `${r.top + r.height / 2 - h / 2 - r.height * .03}px`, width: `${w}px`, height: `${h}px` });
   trazo.style.strokeWidth = `${3.4 * 200 / w}`;
   marcador.classList.add('is-visible');
-  if (dibujar) gsap.fromTo(trazo, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: REDUCIDO ? 0 : 1.1, ease: 'power2.inOut', overwrite: true, onStart: () => S.sonar('trazo') });
+  if (dibujar) gsap.fromTo(trazo, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: REDUCIDO ? 0 : 1.1, ease: 'power2.inOut', overwrite: true });
 }
 
 /* ═══ los fondos: cada parada es una página. Al pasar, la nueva entra con un pliegue de hoja ═══ */
@@ -282,7 +277,6 @@ function pintarFondo(nombre, dir = 1) {
   gsap.fromTo(nuevo, { clipPath: desde }, { clipPath: 'inset(0 0% 0 0%)', duration: 1.05, ease: 'power3.inOut', onComplete: () => { gsap.set(nuevo, { clipPath: 'none' }); listo(); } });
   const pl = $('.pliegue');
   gsap.fromTo(pl, { xPercent: dir > 0 ? 100 : -100, autoAlpha: 1, scaleX: dir > 0 ? 1 : -1 }, { xPercent: 0, duration: 1.05, ease: 'power3.inOut', onComplete: () => gsap.set(pl, { autoAlpha: 0 }) });
-  S.sonar('hoja', dir);
 }
 
 /* ═══ la portada: la revista cerrada, sin texto ═══
@@ -322,7 +316,6 @@ addEventListener('pointerdown', e => {
   if (!objeto || !objeto.tocado(e.clientX, e.clientY)) return;
   agarre = { id: e.pointerId, x: e.clientX, lx: e.clientX, t: performance.now(), lt: performance.now(), v: 0, movio: false };
   document.body.classList.add('agarrando');
-  S.sonar('agarrar');
 });
 addEventListener('pointermove', e => {
   puntero.x = e.clientX; puntero.y = e.clientY;
@@ -336,7 +329,7 @@ addEventListener('pointermove', e => {
   }
   if (!objeto || !nav.listo) return;
   const sobre = objeto.tocado(e.clientX, e.clientY);
-  if (sobre !== moverSobre.ultimo) { objeto.sobre(sobre); document.body.classList.toggle('sobre-objeto', sobre); moverSobre.ultimo = sobre; if (sobre) S.sonar('sobre'); }
+  if (sobre !== moverSobre.ultimo) { objeto.sobre(sobre); document.body.classList.toggle('sobre-objeto', sobre); moverSobre.ultimo = sobre; }
 }, { passive: true });
 const moverSobre = { ultimo: false };
 addEventListener('pointerup', e => {
@@ -345,15 +338,13 @@ addEventListener('pointerup', e => {
   objeto.soltar(performance.now() - agarre.lt > 90 ? 0 : agarre.v);
   agarre = null;
   document.body.classList.remove('agarrando');
-  if (toque) { if (!nav.adentro) abrir(); else { objeto.saltar(); S.sonar('saltar'); } }
-  else S.sonar('soltar');
+  if (toque) { if (!nav.adentro) abrir(); else objeto.saltar(); }
 });
 
 function abrir() {
   if (nav.adentro || !nav.listo) return;
   nav.adentro = true;
   if (!objeto || REDUCIDO) { $('[data-revista]').classList.add('is-abierta'); gsap.set('[data-revista]', { autoAlpha: 0 }); llegar(true); return; }
-  S.sonar('destapar');
   const revista = $('[data-revista]'), rv = revista.getBoundingClientRect(), a = ancla('portada');
   // 1 · el producto está parado delante de la tapa: antes de que la tapa gire hacia afuera, salta a un costado
   // (a la derecha de la revista; en el teléfono, arriba y más chico), fuera del recorrido de la tapa
@@ -403,7 +394,6 @@ function irA(n, { corte = false } = {}) {
   if (mismaParada) {
     // misma página de la revista, otra línea: el fondo cambia de color y el círculo se vuelve a dibujar
     if (!REDUCIDO) gsap.fromTo('[data-capa="lineas"] .recuadro', { x: 10 * Math.sign(i - desde) }, { x: 0, duration: .6, ease: 'power3.out' });
-    S.sonar('hoja', Math.sign(i - desde));
     gsap.to(trazo, { strokeDashoffset: 1, duration: .25, ease: 'power2.in', overwrite: true, onComplete: () => setTimeout(() => marcar(true), 450) });
   } else {
     const demora = corte ? .35 : .75;
@@ -422,7 +412,6 @@ function irA(n, { corte = false } = {}) {
     if (nombre === 'big') setTimeout(contarCifras, demora * 1000);
     if (nombre === 'trabajos' && !REDUCIDO) gsap.fromTo('.recorte', { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, stagger: .08, delay: demora, ease: 'back.out(1.4)' });
   }
-  S.ambiente(nombre === 'conversemos' ? .9 : 1);
   pintarIsla();
   pintarMando();
   nav.moviendo = true;
@@ -434,7 +423,6 @@ function paso(dir) {
   if (!nav.adentro) { if (dir > 0) abrir(); return; }
   const sig = clamp(nav.i + dir, 1, PASOS.length - 1);
   if (sig === nav.i) return;
-  S.sonar('paso', dir);
   irA(sig);
 }
 // cuando el deck espera un gesto, el botón de adelante late suave (solo al principio)
@@ -447,7 +435,7 @@ function pintarIsla() {
   const isla = $('[data-isla]');
   if (!isla.children.length) {
     isla.innerHTML = CAPITULOS.map(c => `<button class="isla__cap" type="button" data-cap="${c.id}" aria-label="${esc(c.nombre)}" data-tip="${esc(c.nombre)}">${ic(c.icono)}</button>`).join('');
-    isla.addEventListener('click', e => { const b = e.target.closest('[data-cap]'); if (b) { S.sonar('tic'); irA(b.dataset.cap); } });
+    isla.addEventListener('click', e => { const b = e.target.closest('[data-cap]'); if (b) { irA(b.dataset.cap); } });
   }
   const p = PASOS[nav.i]?.parada;
   $$('[data-cap]').forEach(b => { const a = b.dataset.cap === p; b.classList.toggle('is-actual', a); b.toggleAttribute('aria-current', a); });
@@ -469,10 +457,10 @@ $('[data-mando="adelante"]').addEventListener('click', () => paso(1));
 $('[data-mando="atras"]').addEventListener('click', () => paso(-1));
 document.addEventListener('click', e => {
   const ir = e.target.closest('[data-ir]');
-  if (ir) { S.sonar('paso', 1); irA(ir.dataset.ir); return; }
+  if (ir) { irA(ir.dataset.ir); return; }
   if (e.target.closest('[data-linea-sig]')) { paso(1); return; }
   const tab = e.target.closest('[data-tab]');
-  if (tab) { S.sonar('cara', +tab.dataset.tab); irA(pasoDe('lineas', +tab.dataset.tab)); return; }
+  if (tab) { irA(pasoDe('lineas', +tab.dataset.tab)); return; }
   const sumar = e.target.closest('[data-sumar]');
   if (sumar) { const [k, id] = sumar.dataset.sumar.split(':'); alternar(k, id); return; }
   const fmt = e.target.closest('[data-formato]');
@@ -480,7 +468,7 @@ document.addEventListener('click', e => {
   const mes = e.target.closest('[data-mes]');
   if (mes) { verMes(+mes.dataset.i); return; }
   if (e.target.closest('[data-destapar]')) abrir();
-  if (e.target.closest('.logo')) { e.preventDefault(); S.sonar('tic'); irA(1); }
+  if (e.target.closest('.logo')) { e.preventDefault(); irA(1); }
 });
 addEventListener('hashchange', () => { const p = PARADAS.indexOf(location.hash.slice(1)); if (p > 0 && nav.adentro && PASOS[nav.i].parada !== PARADAS[p]) irA(PARADAS[p]); });
 
@@ -575,14 +563,6 @@ document.addEventListener('pointerover', e => {
 });
 document.addEventListener('pointerout', e => { if (e.target.closest?.('[data-tip]') && !e.relatedTarget?.closest?.('[data-tip]')) ocultarTip(); });
 
-/* el botón de sonido */
-function pintarSonido() {
-  document.body.classList.toggle('sin-sonido', !S.sonidoPrendido());
-  document.body.classList.toggle('sonido-bloqueado', S.sonidoBloqueado());
-  $('.sonido').setAttribute('aria-pressed', String(S.sonidoPrendido()));
-}
-S.avisarCambios(pintarSonido);
-$('.sonido').addEventListener('click', () => { S.alternarSonido(); pintarSonido(); });
 
 /* ═══ la carga: real (fuentes, el módulo 3D y cada uno de los siete productos), dibujada como una hoja que se llena ═══ */
 const nivel = $('.carga__nivel');
@@ -593,7 +573,7 @@ async function arrancar() {
   armarRecuadros();
   pintarLinea(0, { animar: false });
   armarHojas();
-  pintarIsla(); pintarMando(); pintarSonido();
+  pintarIsla(); pintarMando();
   pintarFondo('portada');
   const t0 = performance.now();
   avanzar(8);
