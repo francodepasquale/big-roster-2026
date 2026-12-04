@@ -13,11 +13,11 @@
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script type="module" src="app.js?v=9"></script>
+  <script type="module" src="app.js?v=10"></script>
 </head>
 <body class="is-cargando sin-barra">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -129,7 +129,7 @@
           <div class="nacho__datos">
             <ul class="recuadro__panel filas nacho__redes"></ul>
             <div class="recuadro__panel nacho__por">
-              <p class="nacho__por-titulo">Por qué funciona</p>
+              <p class="nacho__por-titulo">Por qué <span>funciona</span></p>
               <ul class="filas nacho__razones"></ul>
             </div>
             <dl class="nacho__llegada"></dl>
@@ -164,24 +164,11 @@
         </div>
         <div class="recuadro__pie">
           <span></span>
-          <a class="boton-pill hoja__enviar" href="#" target="_blank" rel="noopener"><svg class="boton-pill__icono" viewBox="0 0 48 48" aria-hidden="true"><use href="#red-whatsapp"/></svg>Pedir presupuesto<svg aria-hidden="true"><use href="#flecha"/></svg></a>
+          <a class="boton-pill hoja__enviar" href="#" target="_blank" rel="noopener"><svg class="boton-pill__icono" viewBox="0 0 48 48" aria-hidden="true"><use href="#red-whatsapp"/></svg>Trabajar con BIG<svg aria-hidden="true"><use href="#flecha"/></svg></a>
         </div>
       </div>
     </section>
 
-    <section class="capa cierre" aria-labelledby="t-cierre">
-      <div class="recuadro cierre__tarjeta">
-        <div class="recuadro__panel">
-          <h2 id="t-cierre" class="cierre__titulo"><span class="l"><span>CHER, ¿le regalamos</span></span><span class="l"><span>el aroma de sus 15?</span></span></h2>
-          <p class="texto">Definimos juntos los kits, las fiestas y las fechas. Nacho y la cumpleañera hacen el resto.</p>
-        </div>
-        <ul class="recuadro__panel filas cierre__kits" aria-label="Los kits"></ul>
-        <div class="recuadro__pie">
-          <span class="cierre__marcas"><img src="assets/img/big-isologo.svg" alt="BIG" width="98" height="109"><span aria-hidden="true">×</span><span class="logo-cher" role="img" aria-label="CHER"></span></span>
-          <a class="boton-pill" data-correo href="mailto:contacto@bigagency.com.ar?subject=CHER%20%C3%97%20Nacho%20Mer%20%C2%B7%20El%20aroma%20de%20tus%2015">¿Hablamos?<svg aria-hidden="true"><use href="#flecha"/></svg></a>
-        </div>
-      </div>
-    </section>
 
     <div class="telefono" aria-hidden="true">
       <div class="telefono__pantalla">
@@ -223,7 +210,6 @@
       <section class="tramo" id="nacho" data-tramo="nacho" style="--largo:100"></section>
       <section class="tramo" id="hoy" data-tramo="hoy" style="--largo:110"></section>
       <section class="tramo" id="presupuesto" data-tramo="presupuesto" style="--largo:110"></section>
-      <section class="tramo" id="cierre" data-tramo="cierre" style="--largo:110"></section>
     </div>
   </main>
 </body>
