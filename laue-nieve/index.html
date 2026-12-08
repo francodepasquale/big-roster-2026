@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e2531b">
+  <title>Laué en la nieve · Laué × InHouse</title>
+  <meta name="claude:search" content="Propuesta de colaboración interactiva para Laué: un viaje a Baqueira Beret con seis creadores y el post-ski como momento de marca. Una lata en 3D recorre la página: la idea, los momentos del viaje, el squad con sus redes, las formas de activarlo y el cierre. Pitch deck web de marketing de influencers.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Laué en la nieve: después de la pista, empieza el momento Laué. Seis creadores en Baqueira Beret, diciembre 2026.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261208b">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script type="module" src="app.js?v=20261208b"></script>
+</head>
+<body class="is-cargando sin-barra" data-parada="portada">
+  <h1 class="sr-only">Laué en la nieve: después de la pista, empieza el momento Laué.</h1>
+
+  <!-- los fondos: planos, con el naranja y el crema de Laué; el recurso gráfico son las burbujas del frizzante -->
+  <div class="fondos" aria-hidden="true">
+    <div class="fondo fondo--portada" data-fondo="portada"><i class="forma forma--halo"></i><div class="gotas" data-gotas></div></div>
+    <div class="fondo fondo--idea" data-fondo="idea"><div class="postales" data-postales></div></div>
+    <div class="fondo fondo--momentos" data-fondo="momentos"><i class="forma forma--arco"></i></div>
+    <div class="fondo fondo--squad" data-fondo="squad"><i class="forma forma--sol"></i></div>
+    <div class="fondo fondo--activacion" data-fondo="activacion"><i class="forma forma--arco forma--arco2"></i></div>
+    <div class="fondo fondo--hablamos" data-fondo="hablamos"><i class="forma forma--halo"></i><div class="mosaico" data-mosaico></div></div>
+    <div class="burbujas" data-burbujas></div>
+  </div>
+  <div class="revela" aria-hidden="true"></div>
+
+  <!-- el objeto 3D: la lata de Laué -->
+  <canvas class="objeto" aria-hidden="true"></canvas>
+  <div class="estallido" aria-hidden="true" data-estallido></div>
+
+  <!-- la carga: la silueta de la lata que se llena. Sin texto -->
+  <div class="carga" aria-hidden="true">
+    <svg viewBox="0 0 100 200"><defs><clipPath id="silueta"><path d="M30 6h40l6 10v168l-6 10H30l-6-10V16z"/></clipPath></defs>
+      <g clip-path="url(#silueta)"><rect class="carga__fondo" width="100" height="200"/><rect class="carga__nivel" y="200" width="100" height="200"/></g></svg>
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" data-carga-texto>Cargando</p>
+
+  <header class="barra">
+    <a class="logo logo--marcas vidrio" href="#idea" aria-label="Laué × InHouse · volver al principio" data-tip="Inicio"><img src="assets/img/laue-tinta.png" alt="" height="16"><span>×</span><img src="assets/img/inhouse-tinta.png" alt="" height="9"></a>
+    <nav class="isla vidrio" aria-label="Capítulos" data-isla></nav>
+    <div class="barra__der">
+      <button class="pdf vidrio" type="button" aria-label="Descargar en PDF" data-tip="Descargar en PDF" data-pdf>
+        <svg class="i" aria-hidden="true"><use href="#i-descargar"/></svg>
+      </button>
+      <button class="sonido vidrio" type="button" aria-pressed="true" aria-label="Sonido" data-tip="Sonido">
+        <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="escenario">
+    <!-- 0 · portada: la lata. Se agarra y se gira; un toque (o un gesto) la abre -->
+    <section class="capa" data-capa="portada" aria-label="Portada">
+      <div class="ancla" data-ancla></div>
+      <button class="sr-only" type="button" data-destapar>Abrir la lata y empezar</button>
+    </section>
+
+    <!-- 1 · la idea -->
+    <section class="capa" data-capa="idea" aria-labelledby="t-idea">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-idea" class="recuadro__titulo recuadro__titulo--enorme" data-idea-titulo></h2></div>
+        <div class="recuadro__panel"><ul class="filas" data-idea-filas></ul></div>
+        <div class="recuadro__panel"><ul class="filas filas--viaje" data-viaje></ul></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span>Propuesta de colaboración</span></span>
+          <button class="boton-pill" type="button" data-ir="momentos">Cómo se vive<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · los momentos: un solo teléfono que los pasa en el mismo lugar -->
+    <section class="capa" data-capa="momentos" aria-labelledby="t-momentos">
+      <div class="telefono" aria-hidden="true" data-telefono>
+        <div class="telefono__pantalla" data-pantalla>
+          <img class="telefono__foto" src="assets/fotos/grupo.webp" alt="" data-pantalla-foto>
+          <div class="telefono__avance" data-avance></div>
+          <span class="telefono__texto" data-pantalla-texto></span>
+          <span class="telefono__cara" data-pantalla-cara></span>
+        </div>
+      </div>
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-momentos" class="recuadro__titulo recuadro__titulo--grande">Un viaje, tres momentos para brindar</h2></div>
+        <div class="recuadro__panel"><div class="filas" role="tablist" aria-label="Momentos" data-momentos></div></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span>Contado por los seis</span></span>
+          <button class="boton-pill" type="button" data-ir="squad">El squad<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · el squad: caras en círculos con aro; cada una abre su ficha -->
+    <section class="capa" data-capa="squad" aria-labelledby="t-squad">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-squad" class="recuadro__titulo recuadro__titulo--grande">Seis creadores, un mismo plan</h2><span class="recuadro__dato" data-creadores-dato></span></div>
+        <div class="recuadro__panel"><div class="caras caras--elegir caras--seis" role="tablist" aria-label="Elegir creador" data-caras></div></div>
+        <div class="recuadro__panel" role="tabpanel" aria-live="polite" data-scroll-libre data-perfil></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span data-creadores-estado></span></span>
+          <a class="boton-pill" target="_blank" rel="noopener" data-perfil-link>Ver perfil<svg aria-hidden="true"><use href="#i-externo"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · cómo lo activamos -->
+    <section class="capa" data-capa="activacion" aria-labelledby="t-activacion">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-activacion" class="recuadro__titulo recuadro__titulo--grande">Tres formas de estar en el viaje</h2></div>
+        <div class="recuadro__panel"><ul class="filas" data-activacion></ul></div>
+        <div class="recuadro__panel"><div class="fila"><span class="icono-caja" style="--c: var(--m-primario)"><svg class="i" aria-hidden="true"><use href="#i-paquete"/></svg></span>
+          <span><span class="fila__titulo">Producto aportado por Laué</span><span class="fila__bajada">Las tres formas se combinan y se adaptan a los objetivos de la marca.</span></span><span></span></div></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span>Combinables</span></span>
+          <button class="boton-pill" type="button" data-ir="hablamos">¿Brindamos?<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · el cierre: todo junto y un solo llamado -->
+    <section class="capa" data-capa="hablamos" aria-labelledby="t-hablamos">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado lado--cierre">
+        <div class="recuadro__cabeza"><h2 id="t-hablamos" class="recuadro__titulo recuadro__titulo--enorme" data-cierre-titulo></h2></div>
+        <div class="recuadro__panel"><ul class="filas" data-cierre-filas></ul></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span>Formatos, cantidades e inversión: los definimos juntos</span></span>
+          <a class="boton-pill" data-mail hidden>Escríbenos<svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+        </div>
+        <div class="firma"><img src="assets/img/laue-tinta.png" alt="Laué" height="22"><span>×</span><img src="assets/img/inhouse-tinta.png" alt="InHouse" height="12"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mando vidrio" aria-label="Navegación">
+    <button class="redondo" type="button" data-mando="atras" aria-label="Anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
+    <button class="redondo mando__sig" type="button" data-mando="adelante" aria-label="Siguiente" data-tip="Siguiente"><svg class="mando__icono" aria-hidden="true"><use href="#i-idea"/></svg><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
+  </nav>
+  <div class="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>
