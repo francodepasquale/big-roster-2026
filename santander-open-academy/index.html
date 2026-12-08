@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ec0000">
+  <title>Santander Open Academy × BIG</title>
+  <meta name="claude:search" content="Deck comercial interactivo de BIG para Santander Open Academy. Un birrete en 3D recorre la página paso a paso: la idea, las piezas, las etapas del público, los diez creadores con sus redes, la medición, tres escenarios de precio y el contacto. Propuesta de campaña con influencers, pitch deck, presentación web.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Propuesta de BIG para Santander Open Academy: una campaña con diez creadores para generar tráfico y nuevos registros.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261208a">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script type="module" src="app.js?v=20261208a"></script>
+</head>
+<body class="is-cargando sin-barra" data-parada="portada">
+  <h1 class="sr-only">Santander Open Academy × BIG: una campaña con creadores para sumar usuarios a la plataforma.</h1>
+
+  <!-- los fondos: planos, con el rojo Santander y su curva como recurso (arcos de trazo grueso) -->
+  <div class="fondos" aria-hidden="true">
+    <div class="fondo fondo--portada" data-fondo="portada"><i class="forma forma--curva forma--c1"></i><i class="forma forma--curva forma--c2"></i><div class="gotas" data-gotas></div></div>
+    <div class="fondo fondo--idea" data-fondo="idea"><i class="forma forma--sol"></i><i class="forma forma--curva forma--c3"></i></div>
+    <div class="fondo fondo--piezas" data-fondo="piezas"><i class="forma forma--arco"></i></div>
+    <div class="fondo fondo--etapas" data-fondo="etapas"><i class="forma forma--curva forma--c4"></i><i class="forma forma--curva forma--c5"></i></div>
+    <div class="fondo fondo--creadores" data-fondo="creadores"><i class="forma forma--sol"></i></div>
+    <div class="fondo fondo--medicion" data-fondo="medicion"><i class="forma forma--curva forma--c3"></i></div>
+    <div class="fondo fondo--escenarios" data-fondo="escenarios"><i class="forma forma--sol"></i></div>
+    <div class="fondo fondo--hablamos" data-fondo="hablamos"><i class="forma forma--curva forma--c1"></i><div class="mosaico" data-mosaico></div></div>
+  </div>
+  <div class="revela" aria-hidden="true"></div>
+
+  <!-- el objeto 3D: el birrete. Un único lienzo transparente y fijo que va y viene entre las anclas -->
+  <canvas class="objeto" aria-hidden="true"></canvas>
+  <div class="estallido" aria-hidden="true" data-estallido></div>
+
+  <!-- la carga: la silueta del birrete que se llena con la carga real. Sin texto -->
+  <div class="carga" aria-hidden="true">
+    <svg viewBox="0 0 200 150"><defs><clipPath id="silueta"><path d="M100 8 196 50 100 92 4 50Z M46 70 100 94 154 70V112C154 132 46 132 46 112Z M170 58h5v52h-5z"/></clipPath></defs>
+      <g clip-path="url(#silueta)"><rect class="carga__fondo" width="200" height="150"/><rect class="carga__nivel" y="150" width="200" height="150"/></g></svg>
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" data-carga-texto>Cargando</p>
+
+  <header class="barra">
+    <a class="logo vidrio" href="#idea" aria-label="BIG · volver al principio" data-tip="Inicio"><img src="assets/img/big-isologo.svg" alt="" width="98" height="109"></a>
+    <nav class="isla vidrio" aria-label="Capítulos" data-isla></nav>
+    <div class="barra__der">
+      <button class="pdf vidrio" type="button" aria-label="Descargar en PDF" data-tip="Descargar en PDF" data-pdf>
+        <svg class="i" aria-hidden="true"><use href="#i-descargar"/></svg>
+      </button>
+      <button class="sonido vidrio" type="button" aria-pressed="true" aria-label="Sonido" data-tip="Sonido">
+        <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="escenario">
+    <!-- 0 · portada: el birrete. Se agarra y se gira; un toque (o un gesto) lo lanza al aire -->
+    <section class="capa" data-capa="portada" aria-label="Portada">
+      <div class="ancla" data-ancla></div>
+      <button class="sr-only" type="button" data-destapar>Lanzar el birrete y empezar</button>
+    </section>
+
+    <!-- 1 · la idea -->
+    <section class="capa" data-capa="idea" aria-labelledby="t-idea">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-idea" class="recuadro__titulo recuadro__titulo--enorme" data-idea-titulo></h2></div>
+        <div class="recuadro__panel"><ul class="filas" data-idea-filas></ul></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span>Campaña de captación</span></span>
+          <button class="boton-pill" type="button" data-ir="piezas">Cómo se ve<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · las piezas: un solo teléfono que las pasa en el mismo lugar -->
+    <section class="capa" data-capa="piezas" aria-labelledby="t-piezas">
+      <div class="telefono" aria-hidden="true" data-telefono>
+        <div class="telefono__pantalla" data-pantalla>
+          <div class="telefono__avance" data-avance></div>
+          <div class="telefono__formas"><i></i><i></i><i></i></div>
+          <span class="telefono__texto" data-pantalla-texto></span>
+          <span class="telefono__enlace" data-pantalla-enlace><svg class="i" aria-hidden="true"><use href="#i-flecha"/></svg>Santander Open Academy</span>
+          <span class="telefono__cara" data-pantalla-cara></span>
+        </div>
+      </div>
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-piezas" class="recuadro__titulo recuadro__titulo--grande">Tres piezas por creador, una sola dirección</h2></div>
+        <div class="recuadro__panel"><div class="filas" role="tablist" aria-label="Piezas" data-piezas></div></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span>Mensaje adaptado a cada creador</span></span>
+          <button class="boton-pill" type="button" data-ir="etapas">A quién llega<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · las etapas: el mapa del público, cada creador en una sola -->
+    <section class="capa" data-capa="etapas" aria-labelledby="t-etapas">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-etapas" class="recuadro__titulo recuadro__titulo--grande">Un público en cada etapa de la formación</h2><span class="recuadro__dato" data-etapas-dato></span></div>
+        <div class="recuadro__panel"><ul class="filas" data-etapas></ul></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span>Un público distinto por etapa</span></span>
+          <button class="boton-pill" type="button" data-ir="creadores">Los diez<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · los creadores: caras en círculos con aro; cada una abre su ficha -->
+    <section class="capa" data-capa="creadores" aria-labelledby="t-creadores">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-creadores" class="recuadro__titulo recuadro__titulo--grande">Quienes ya hablan con ellos</h2><span class="recuadro__dato" data-creadores-dato></span></div>
+        <div class="recuadro__panel"><div class="caras caras--elegir caras--diez" role="tablist" aria-label="Elegir creador" data-caras></div></div>
+        <div class="recuadro__panel" role="tabpanel" aria-live="polite" data-scroll-libre data-perfil></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span data-creadores-estado></span></span>
+          <a class="boton-pill" target="_blank" rel="noopener" data-perfil-link>Ver perfil<svg aria-hidden="true"><use href="#i-externo"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · la medición -->
+    <section class="capa" data-capa="medicion" aria-labelledby="t-medicion">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-medicion" class="recuadro__titulo recuadro__titulo--grande">De la visibilidad al registro</h2></div>
+        <div class="recuadro__panel"><ul class="filas filas--embudo" data-medicion></ul></div>
+        <div class="recuadro__panel"><div class="fila"><span class="icono-caja" style="--c: var(--m-primario)"><svg class="i" aria-hidden="true"><use href="#i-megafono"/></svg></span>
+          <span><span class="fila__titulo">Y, si suma, pauta</span><span class="fila__bajada">Una segunda vida para los mejores contenidos, segmentada por intereses. Se presupuesta aparte.</span></span><span></span></div></div>
+        <div class="recuadro__pie">
+          <span class="estado" style="--c: var(--ambar)"><i></i><span>Sin resultados garantizados</span></span>
+          <button class="boton-pill" type="button" data-ir="escenarios">Tres escenarios<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · los escenarios: un marcador con el total y las caras que entran -->
+    <section class="capa" data-capa="escenarios" aria-labelledby="t-escenarios">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado">
+        <div class="recuadro__cabeza"><h2 id="t-escenarios" class="recuadro__titulo recuadro__titulo--grande">Tres escenarios, de seis a diez creadores</h2><span class="recuadro__dato" data-esc-n></span></div>
+        <div class="recuadro__panel"><div class="selector" role="tablist" aria-label="Escenarios" data-escenarios-tabs></div></div>
+        <div class="recuadro__panel" data-escenario></div>
+        <div class="recuadro__panel" data-scroll-libre><div class="minis" data-esc-perfiles></div></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span>Pauta aparte</span></span>
+          <button class="boton-pill" type="button" data-ir="hablamos">¿Lo ponemos en marcha?<svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · el cierre: todo junto y un solo botón -->
+    <section class="capa" data-capa="hablamos" aria-labelledby="t-hablamos">
+      <div class="ancla" data-ancla></div>
+      <div class="recuadro lado lado--cierre">
+        <div class="recuadro__cabeza"><h2 id="t-hablamos" class="recuadro__titulo recuadro__titulo--enorme" data-cierre-titulo></h2></div>
+        <div class="recuadro__panel"><ul class="filas" data-cierre-filas></ul></div>
+        <div class="recuadro__pie">
+          <span class="estado"><i></i><span data-mail-texto></span></span>
+          <a class="boton-pill" data-mail>Escríbenos<svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mando vidrio" aria-label="Navegación">
+    <button class="redondo" type="button" data-mando="atras" aria-label="Anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
+    <button class="redondo mando__sig" type="button" data-mando="adelante" aria-label="Siguiente" data-tip="Siguiente"><svg class="mando__icono" aria-hidden="true"><use href="#i-idea"/></svg><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
+  </nav>
+  <div class="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>
