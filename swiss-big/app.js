@@ -4,7 +4,7 @@
 // Los datos están en datos.js; la mancuerna en objeto.js; el PDF en pdf.js. Sin sonido (pedido del 3/12/2026).
 import { MARCA, CONTACTO, IDEA, EPISODIO, PRODUCTOS, CREADORES, PORQUE, ENTREGABLES, CIERRE, GIGANTES } from './datos.js';
 import { sprite } from './iconos.js';
-import { MODO_PDF, prepararBotonPdf, armarPdf } from './pdf.js';
+import { MODO_PDF, armarPdf } from './pdf.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -136,20 +136,29 @@ function elegirMomento(i, { sonar = true } = {}) {
   clearTimeout(relojMomentos);
   if (PARADAS[nav.i] === 'episodio' && !MODO_PDF) relojMomentos = setTimeout(() => elegirMomento(momentoActual + 1, { sonar: false }), DUR_MOMENTO);
 }
+// el teléfono del episodio pasa el reel real de cada creador (en el PDF, su cuadro fijo)
+const fondoReel = c => {
+  const foco = `style="object-position:${c.reel.foco || '50% 50%'}"`;
+  return MODO_PDF || REDUCIDO
+    ? `<img src="${esc(c.reel.img)}" alt="" ${foco}>`
+    : `<video src="${esc(c.reel.video)}" data-desde="${c.reel.desde || 0}" poster="${esc(c.reel.img)}" muted autoplay loop playsinline preload="auto" ${foco}></video>`;
+};
 function pintarPantalla(m) {
   const capa = $('[data-pantalla-capa]');
   const c = m.creador ? porId[m.creador] : null;
   if (m.pantalla === 'foto') {
     capa.className = 'pantalla pantalla--foto';
-    capa.innerHTML = `<img src="${esc(c.foto)}" alt="" style="object-position:${c.foco}"><span class="pantalla__usuario">${caraHTML(c)}${esc(c.usuario)}</span><span class="pantalla__linea">${esc(m.linea)}</span>`;
+    capa.innerHTML = `${fondoReel(c)}<span class="pantalla__usuario">${caraHTML(c)}${esc(c.usuario)}</span><span class="pantalla__linea">${esc(m.linea)}</span>`;
   } else if (m.pantalla === 'swiss') {
     capa.className = 'pantalla pantalla--swiss';
     capa.innerHTML = `<span class="pantalla__logo"><b></b><b></b><b></b><b></b></span><span class="pantalla__grande">${esc(m.linea)}</span><span class="pantalla__marca">Swiss Medical</span>`;
   } else {
     capa.className = 'pantalla pantalla--comentario';
-    capa.innerHTML = `<img src="${esc(c.foto)}" alt="" style="object-position:${c.foco}"><span class="pantalla__burbuja">${caraHTML(c)}<span><b>${esc(c.usuario)}</b>${esc(m.linea)}</span></span>
+    capa.innerHTML = `${fondoReel(c)}<span class="pantalla__burbuja">${caraHTML(c)}<span><b>${esc(c.usuario)}</b>${esc(m.linea)}</span></span>
       <span class="pantalla__respuestas">${CREADORES.filter(x => x !== c).map(x => caraHTML(x)).join('')}${ic('charla')}</span>`;
   }
+  const v = $('video', capa); // arranca donde el creador ya está en cuadro
+  if (v && +v.dataset.desde) { const ir = () => { v.currentTime = +v.dataset.desde; }; if (v.readyState >= 1) ir(); else v.addEventListener('loadedmetadata', ir, { once: true }); }
   const av = $('[data-avance]');
   av.innerHTML = EPISODIO.map((_, k) => `<i><b style="transform:scaleX(${k < momentoActual ? 1 : 0})"></b></i>`).join('');
   if (!REDUCIDO && !MODO_PDF) {
@@ -546,7 +555,7 @@ async function arrancar() {
   if (directo) llegar(true);
   if (MODO_PDF) armarPdf(window.__deck, { titulo: `${MARCA.nombre} × BIG · ${MARCA.campana}` });
 }
-prepararBotonPdf($('[data-pdf]'), { archivo: `${MARCA.nombre} × BIG · ${MARCA.campana}` });
+// el PDF ya está hecho (assets/pdf): los dos botones lo bajan directo, sin armarlo en el momento
 arrancar();
 
 // para las pruebas y el PDF: resumenPdf deja una parada en su versión resumida (una sola página);

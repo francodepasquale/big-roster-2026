@@ -80,7 +80,7 @@ export const CREADORES = [
     foto: 'assets/fotos/juli-savioli.webp', foco: '50% 18%',
     redes: { tiktok: 8900, instagram: 2500, youtube: 980, twitch: null },
     links: { tiktok: 'https://www.tiktok.com/@julisavioli', instagram: 'https://www.instagram.com/julisavioli/', youtube: 'https://www.youtube.com/@julisaviolioficial', twitch: 'https://www.twitch.tv/julisavioli' },
-    reel: { video: 'assets/video/juli.mp4', img: 'assets/video/juli.jpg', url: 'https://www.instagram.com/reel/Dfx6ZHBj8f0/', vistas: '1 M' },
+    reel: { video: 'assets/video/juli.mp4', img: 'assets/video/juli.jpg', url: 'https://www.instagram.com/reel/Dfx6ZHBj8f0/', vistas: '1 M', desde: 12 },
   },
   {
     id: 'lucas', nombre: 'Lucas Monopoli', usuario: '@lucasmonopoli', c: '#e0567a', rol: 'Humor', rolIcono: 'risa',

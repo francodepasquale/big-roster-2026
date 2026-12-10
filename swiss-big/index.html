@@ -10,10 +10,10 @@
   <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=27">
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
   <script src="assets/vendor/gsap.min.js" defer></script>
-  <script type="module" src="app.js?v=16"></script>
+  <script type="module" src="app.js?v=23"></script>
 </head>
 <body class="is-cargando sin-barra" data-parada="portada">
   <h1 class="sr-only">Swiss Medical × BIG: Entrená tranquilo.</h1>
@@ -42,9 +42,10 @@
     <a class="logo vidrio" href="#idea" aria-label="BIG · volver al principio" data-tip="Inicio"><img src="assets/img/big-isologo.svg" alt="" width="98" height="109"></a>
     <nav class="isla vidrio" aria-label="Capítulos" data-isla></nav>
     <div class="barra__der">
-      <button class="pdf vidrio" type="button" aria-label="Descargar en PDF" data-tip="Descargar en PDF" data-pdf>
+      <!-- el PDF aparte (10/12/2026): ya está hecho en assets/pdf/swiss-medical-big-entrena-tranquilo.pdf, lo arma materiales/pdf/armar-pdf.mjs -->
+      <a class="pdf vidrio" href="assets/pdf/swiss-medical-big-entrena-tranquilo.pdf" download="Swiss Medical × BIG · Entrená tranquilo.pdf" aria-label="Descargar en versión PDF" data-tip="Descargar en versión PDF">
         <svg class="i" aria-hidden="true"><use href="#i-descargar"/></svg>
-      </button>
+      </a>
     </div>
   </header>
 
@@ -129,6 +130,7 @@
         <div class="recuadro__cabeza"><p class="recuadro__bajada recuadro__bajada--fuerte" data-cierre-bajada></p></div>
         <div class="recuadro__panel"><ul class="filas" data-cierre-filas></ul></div>
         <div class="recuadro__pie">
+          <a class="boton-pill boton-pill--claro" href="assets/pdf/swiss-medical-big-entrena-tranquilo.pdf" download="Swiss Medical × BIG · Entrená tranquilo.pdf">Descargar en versión PDF<svg aria-hidden="true"><use href="#i-descargar"/></svg></a>
           <a class="boton-pill" data-mail>¿Hablamos?<svg aria-hidden="true"><use href="#i-mail"/></svg></a>
         </div>
       </div>

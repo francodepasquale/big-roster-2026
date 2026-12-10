@@ -116,7 +116,7 @@ body:not(.is-cargando) .carga { opacity: 0; }
 .telefono__avance i b { display: block; height: 100%; width: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
 /* las pantallas del episodio: una foto del creador con la línea como subtítulo, la placa roja de Swiss o el comentario */
 .pantalla { position: absolute; inset: 0; color: #fff; }
-.pantalla > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pantalla > img, .pantalla > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pantalla--foto::after, .pantalla--comentario::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 8, 14, .35) 0, transparent 22%, transparent 55%, rgba(20, 8, 14, .78) 100%); }
 .pantalla__usuario { position: absolute; z-index: 1; left: 14px; top: 30px; display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; }
 .pantalla__usuario .cara, .reel__usuario .cara { --t: 28px; padding: 2px; }
@@ -218,6 +218,8 @@ body:not(.is-cargando) .carga { opacity: 0; }
 .recuadro__pie { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-height: 58px; padding: 10px 6px 4px 14px; flex: none; }
 .boton-pill { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 20px; border-radius: 999px; background: var(--tinta); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; transition: transform .25s var(--resorte), background .25s; flex: none; cursor: pointer; }
 .boton-pill svg { width: 16px; height: 16px; stroke-width: 2; }
+.boton-pill--claro { background: #fff; color: var(--tinta); box-shadow: 0 1px 2px rgba(10, 16, 60, .08); }
+.boton-pill--claro:hover { background: var(--m-suave); }
 .boton-pill:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--tinta) 85%, #fff); }
 .redondo { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; flex: none; transition: transform .25s var(--resorte), background .25s; }
 .redondo svg { width: 18px; height: 18px; stroke-width: 1.9; }
@@ -294,6 +296,8 @@ button.cara:hover { transform: translateY(-2px) scale(1.04); }
 [data-capa="porque"] .recuadro__titulo { color: #fff; }
 [data-capa="porque"] .boton-pill, [data-capa="hablamos"] .boton-pill { background: #fff; color: var(--tinta); }
 [data-capa="hablamos"] .boton-pill { background: var(--m-primario); color: #fff; }
+[data-capa="hablamos"] .boton-pill--claro { background: #fff; color: var(--tinta); }
+[data-capa="hablamos"] .boton-pill--claro:hover { background: var(--m-suave); }
 body[data-parada="porque"] .mando { background: rgba(255, 255, 255, .7); }
 
 /* ═══ los formatos de cada parada (para que no sean todas «recuadro + lista») ═══ */
@@ -542,4 +546,10 @@ body[data-parada="porque"] .mando { background: rgba(255, 255, 255, .7); }
   .capa[data-capa="productos"] .ancla, .capa[data-capa="porque"] .ancla, .capa[data-capa="entregables"] .ancla { top: calc(var(--arriba) + 18vh); --h: min(11vh, 32vw); }
   .capa[data-capa="idea"] .ancla, .capa[data-capa="hablamos"] .ancla { top: calc(var(--arriba) + 21vh); }
   .capa[data-capa="idea"] .ancla { --h: 6vh; --cx: 32vw; top: calc(var(--arriba) + 37vh); } /* chica, en el piso al lado de Swity */
+}
+
+/* el cierre con los dos botones (PDF y ¿Hablamos?): en el teléfono, uno arriba del otro y a lo ancho */
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .lado--cierre .recuadro__pie { flex-direction: column; align-items: stretch; gap: 8px; }
+  .lado--cierre .boton-pill { justify-content: center; }
 }
