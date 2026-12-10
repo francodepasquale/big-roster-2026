@@ -10,10 +10,10 @@
   <link rel="icon" href="assets/img/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=29">
   <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
   <script src="assets/vendor/gsap.min.js" defer></script>
-  <script type="module" src="app.js?v=25"></script>
+  <script type="module" src="app.js?v=27"></script>
 </head>
 <body class="is-cargando sin-barra" data-parada="portada">
   <h1 class="sr-only">Swiss Medical × BIG: Entrená tranquilo.</h1>
@@ -86,10 +86,9 @@
     <section class="capa" data-capa="productos" aria-labelledby="t-productos">
       <div class="ancla" data-ancla></div>
       <div class="recuadro lado lado--ancho">
-        <h2 id="t-productos" class="sr-only">Una producción. El producto que ustedes elijan.</h2>
-        <div class="selector" role="tablist" aria-label="Productos" data-productos></div>
-        <div class="recuadro__panel panel--rojo" role="tabpanel" aria-live="polite" data-producto-frase></div>
-        <div class="tres" data-producto-filas></div>
+        <h2 id="t-productos" class="sr-only">3 mensajes clave</h2>
+        <!-- 10/12: los tres mensajes a la vista, sin selector -->
+        <div class="tres tres--mensajes" data-producto-filas></div>
       </div>
     </section>
 

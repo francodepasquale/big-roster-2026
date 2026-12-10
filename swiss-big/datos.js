@@ -27,7 +27,7 @@ export const IDEA = {
   // (la bajada «La técnica es la primera protección. Swiss Medical, la segunda.» se sacó: repetía las dos tarjetas)
   filas: [
     { icono: 'alerta', titulo: 'Los accidentes pasan aunque entrenes bien', bajada: '' },
-    { icono: 'pesa', titulo: 'La técnica', bajada: 'Cuatro creadores, con humor.' },
+    { icono: 'pesa', titulo: 'La técnica', bajada: 'La primera protección.' }, // del deck del equipo («Cuatro creadores, con humor» no se entendía, 10/12)
     { icono: 'escudo', titulo: 'Swiss Medical', bajada: 'Entra cuando aparece el imprevisto.' },
   ],
 };
@@ -141,7 +141,7 @@ export const CIERRE = {
 export const GIGANTES = {
   idea: ['Entrená', 'tranquilo.'],
   episodio: ['Técnica primero,', 'después el peso.'],
-  productos: ['Una producción.', 'Ustedes eligen.'],
+  productos: ['3 mensajes', 'clave.'],
   creadores: ['Cuatro que entrenan en serio.'],
   porque: ['Prevención contada', 'por quienes entrenan.'],
   entregables: ['Qué incluye.', 'Y cuándo.'],

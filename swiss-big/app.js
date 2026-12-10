@@ -57,6 +57,8 @@ function ajustarGigantes() {
     const ancho = el.clientWidth, mayor = Math.max(...$$('span', el).map(sp => sp.scrollWidth), 1);
     const tope = innerHeight * (vertical() ? .085 : el.dataset.gigante === 'idea' ? .2 : .15);
     el.style.fontSize = `${Math.min(tope, 100 * ancho / mayor * .98)}px`;
+    // dónde termina el título del episodio: el teléfono arranca debajo (10/12, tapaba el «después»)
+    if (el.dataset.gigante === 'episodio') document.documentElement.style.setProperty('--tope-episodio', `${el.offsetTop + el.offsetHeight}px`);
   });
 }
 addEventListener('resize', ajustarGigantes);
@@ -77,10 +79,6 @@ function armarRecuadros() {
   $('[data-momentos]').innerHTML = `<span class="linea__riel"><i data-linea-avance></i></span>` + EPISODIO.map((m, i) => `
     <button class="linea__paso${m.pantalla === 'swiss' ? ' linea__paso--swiss' : ''}" type="button" role="tab" aria-selected="false" data-momento="${i}" aria-label="${esc(m.titulo)}" data-tip="${esc(m.titulo)}">${ic(m.icono)}</button>`).join('');
 
-  // los productos: el selector
-  $('[data-productos]').innerHTML = PRODUCTOS.map((p, i) => `
-    <button class="selector__op" type="button" role="tab" aria-selected="false" data-prod="${i}" data-tip="${esc(p.corto)}">${ic(p.icono)}<span>${esc(p.nombre)}</span></button>`).join('');
-
   // los creadores: cuatro teléfonos con su reel real
   $('[data-reels]').innerHTML = CREADORES.map((c, i) => `
     <button class="reel" type="button" role="tab" aria-selected="false" data-cara="${c.id}" data-i="${i}" aria-label="${esc(c.nombre)}" style="--c:${c.c}">
@@ -97,7 +95,7 @@ function armarRecuadros() {
   $('[data-porque-titulo]').textContent = PORQUE.titulo;
   $('[data-porque-filas]').innerHTML = PORQUE.filas.map(f => `
     <div class="tarjeta tarjeta--chica"><span class="icono-caja">${ic(f.icono)}</span>
-      <span class="tarjeta__titulo">${esc(f.titulo)}</span><span class="tarjeta__texto">${esc(f.bajada)}</span></div>`).join('');
+      <span class="tarjeta__titulo">${esc(f.titulo)}</span></div>`).join(''); // 10/12: solo títulos
 
 
   // el cierre
@@ -164,21 +162,15 @@ function pintarPantalla(m) {
 /* ── qué comunicamos: el selector abre la frase del producto y sus tres razones ── */
 let productoActual = 0;
 function elegirProducto(i, { sonar = true } = {}) {
-  productoActual = (i + PRODUCTOS.length) % PRODUCTOS.length;
-  const p = PRODUCTOS[productoActual];
-  $$('[data-prod]').forEach(b => b.setAttribute('aria-selected', String(+b.dataset.prod === productoActual)));
-  $('[data-producto-frase]').innerHTML = `<p class="frase">${esc(p.frase)}</p>`;
-  $('[data-producto-filas]').innerHTML = p.filas.map(f => `<div class="tarjeta tarjeta--chica"><span class="icono-caja">${ic(f.icono)}</span><span class="tarjeta__texto tarjeta__texto--lectura">${esc(f.texto)}</span></div>`).join('');
-  if (!REDUCIDO && !MODO_PDF) {
-    gsap.fromTo('[data-producto-frase] > *', { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, stagger: .06, ease: 'power2.out' });
-    gsap.fromTo('[data-producto-filas] > *', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, stagger: .07, delay: .1, ease: 'power2.out' });
-  }
+  // 10/12: sin selector. Los tres mensajes a la vista a la vez: el producto y su frase
+  productoActual = 0;
+  const filas = $('[data-producto-filas]');
+  if (!filas.children.length) filas.innerHTML = PRODUCTOS.map(p => `<div class="tarjeta mensaje"><span class="icono-caja">${ic(p.icono)}</span><span class="mensaje__producto">${esc(p.nombre)}</span><p class="mensaje__frase">${esc(p.frase)}</p></div>`).join('');
+  if (!REDUCIDO && !MODO_PDF && !sonar) gsap.fromTo(filas.children, { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .5, stagger: .12, delay: .9, ease: 'power2.out' });
 }
 // el resumen para el PDF: los tres productos con su frase, en las tres tarjetas
 function resumirProductos() {
-  $('[data-productos]').hidden = true;
-  $('[data-producto-frase]').innerHTML = `<p class="frase">La misma idea funciona para distintos productos de Swiss Medical.</p>`;
-  $('[data-producto-filas]').innerHTML = PRODUCTOS.map(p => `<div class="tarjeta tarjeta--chica"><span class="icono-caja">${ic(p.icono)}</span><span class="tarjeta__titulo">${esc(p.nombre)}</span><span class="tarjeta__texto">${esc(p.frase)}</span></div>`).join('');
+  elegirProducto(0); // ya son los tres a la vista
 }
 
 /* ── creadores: el teléfono elegido pasa al frente, corre su reel y abre el perfil ── */
@@ -229,7 +221,7 @@ async function cargarObjeto() {
   try {
     const prueba = document.createElement('canvas');
     if (!(prueba.getContext('webgl2') || prueba.getContext('webgl'))) throw new Error('sin webgl');
-    const { crearObjeto } = await import('./objeto.js?v=5');
+    const { crearObjeto } = await import('./objeto.js?v=6');
     objeto = crearObjeto($('.objeto'), { color: E.primario, reducido: REDUCIDO, guardarCuadro: MODO_PDF });
   } catch (e) {
     console.warn('Sin 3D:', e.message);
@@ -240,11 +232,13 @@ const ancla = nombre => (nombre === 'creadores' && !vertical() ? anclaCreador() 
 // en «Los creadores», la mancuerna se apoya arriba del teléfono del creador elegido: va pasando de mano en mano
 function anclaCreador() {
   const r = $(`.reel[data-i="${creadorActual}"] .reel__telefono`).getBoundingClientRect();
-  const h = Math.min(innerHeight * .075, r.width * .36), w = h * 2.1;
+  // nunca encima del título gigante (10/12): si no entra entre el título y el teléfono, se achica
+  const titulo = Math.max(0, ...$$('[data-gigante="creadores"] span').map(s => s.getBoundingClientRect().bottom));
+  const h = Math.max(22, Math.min(innerHeight * .075, r.width * .36, r.top - 14 - titulo - 10)), w = h * 2.1;
   return { left: r.left + r.width / 2 - w / 2, top: r.top - h - 14, width: w, height: h };
 }
 // la postura de la mancuerna en cada parada: la historia del episodio contada por el objeto
-const POSTURA = { idea: { reps: 0 }, productos: { colchon: 1 }, creadores: { colchon: 1 }, porque: { colchon: 1, reps: .55 }, entregables: { colchon: 1 }, hablamos: { colchon: 1 } };
+const POSTURA = { idea: { reps: 0 }, productos: { colchon: 1 }, creadores: { colchon: 1 }, porque: { forma: 1 }, entregables: { colchon: 1 }, hablamos: { colchon: 1 } };
 addEventListener('resize', () => { if (objeto && nav.listo) objeto.poner(ancla(PARADAS[nav.i])); });
 
 /* ═══ los fondos: se cruzan al cambiar de parada ═══ */

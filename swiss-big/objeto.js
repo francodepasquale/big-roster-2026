@@ -33,7 +33,15 @@ export function crearObjeto(canvas, { color = '#c80032', reducido = false, guard
   // raíz: posición y escala · inclina: el balanceo del viaje y la mirada desde arriba · gira: el giro sobre su eje
   const raiz = new THREE.Group(), inclina = new THREE.Group(), gira = new THREE.Group();
   inclina.add(gira); raiz.add(inclina); escena.add(raiz);
-  const piezas = armarMancuerna(gira, { color, renderer });
+  const cuerpo = new THREE.Group(); // la mancuerna (se achica cuando aparece el logo)
+  gira.add(cuerpo);
+  const piezas = armarMancuerna(cuerpo, { color, renderer });
+  // el logo de Swiss Medical en 3D (10/12): en «Por qué Swiss» la mancuerna se vuelve el logo, para que no sea
+  // siempre el mismo objeto con el mismo movimiento. Va en la raíz, sin la mirada desde arriba: de frente
+  const logoSwiss = armarLogoSwiss(color);
+  logoSwiss.visible = false;
+  raiz.add(logoSwiss);
+  piezas.push(...logoSwiss.children);
 
   // la sombra de contacto: en el piso de la mancuerna (gira con ella, así se acorta cuando queda de punta)
   const sombra = new THREE.Mesh(new THREE.PlaneGeometry(LARGO * 1.12, 1.25), new THREE.MeshBasicMaterial({ map: texturaSombra(), transparent: true, depthWrite: false, opacity: .5 }));
@@ -51,7 +59,7 @@ export function crearObjeto(canvas, { color = '#c80032', reducido = false, guard
 
   // reps: amplitud de las repeticiones (la técnica) · cae: la pose del imprevisto (se resbala y queda torcida)
   // colchon: 0 a 1, la colchoneta debajo
-  const e = { x: 0, y: 0, s: 1, giro: -.5, vel: 0, auto: .3, incl: 0, inclZ: 0, alza: 0, rodar: 0, visible: 1, reps: 0, cae: 0, colchon: 0 };
+  const e = { x: 0, y: 0, s: 1, giro: -.5, vel: 0, auto: .3, incl: 0, inclZ: 0, alza: 0, rodar: 0, visible: 1, reps: 0, cae: 0, colchon: 0, forma: 0 };
   let arrastrando = false, sobre = false;
   const alPx = () => 2 * DIST * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) / innerHeight;
   function desdeRect(r) {
@@ -98,6 +106,15 @@ export function crearObjeto(canvas, { color = '#c80032', reducido = false, guard
     sombra.material.opacity = .5 * e.visible * (1 - Math.min(1, e.colchon) * .5) / (1 + (e.alza + rep) * 5);
     sombra.position.y = -.5 - (e.alza + rep) * .9;
     sombra.scale.setScalar(1 + e.alza * .6);
+    // forma: 0 la mancuerna, 1 el logo. Una se achica mientras el otro crece y da media vuelta
+    const f = Math.min(1, Math.max(0, e.forma));
+    cuerpo.scale.setScalar(Math.max(.001, 1 - f));
+    cuerpo.visible = f < .999;
+    logoSwiss.visible = f > .001;
+    logoSwiss.scale.setScalar(Math.max(.001, e.forma));
+    logoSwiss.rotation.set(-.12, (reducido ? 0 : Math.sin(t * .7) * .45) + (1 - f) * Math.PI, 0); // se mece, siempre de frente
+    logoSwiss.position.y = .08 + Math.sin(t * 1.4) * .025 * (reducido ? 0 : 1);
+    sombra.visible = f < .5;
     renderer.render(escena, camara);
   }
   // el cuadro se dibuja en el mismo tic de GSAP que mueve los valores: nunca se pinta un valor viejo
@@ -163,10 +180,11 @@ export function crearObjeto(canvas, { color = '#c80032', reducido = false, guard
       return tl;
     },
     // el estado de cada parada fuera del episodio: con o sin colchoneta, con o sin repeticiones
-    postura({ reps = 0, colchon = 0 } = {}) {
-      gsap.killTweensOf(e, 'reps,cae,colchon');
-      if (reducido) { Object.assign(e, { reps: 0, cae: 0, colchon }); return; }
+    postura({ reps = 0, colchon = 0, forma = 0 } = {}) {
+      gsap.killTweensOf(e, 'reps,cae,colchon,forma');
+      if (reducido) { Object.assign(e, { reps: 0, cae: 0, colchon, forma }); return; }
       gsap.to(e, { reps, colchon, cae: 0, rodar: Math.round(e.rodar / (Math.PI * 2)) * Math.PI * 2, duration: .6, ease: colchon > e.colchon ? 'back.out(1.8)' : 'power2.out' });
+      if (forma !== e.forma) gsap.to(e, { forma, duration: forma ? 1 : .6, delay: forma ? .5 : 0, ease: forma ? 'back.out(1.6)' : 'power2.inOut' });
     },
     // levantar: n levantadas seguidas, una cada `cada` segundos (los entregables entran con cada una)
     levantar(n, cada = .5, demora = 0) {
@@ -190,6 +208,20 @@ function armarColchon() {
     m.position.set(x * (lado + sep) / 2, 0, z * (lado + sep) / 2 * .62);
     m.scale.z = .62;
     m.raycast = () => {};
+    g.add(m);
+  }
+  return g;
+}
+
+/* ── el logo de Swiss Medical: cuatro cuadrados redondeados en rojo, con la cruz blanca (el aire) entre ellos ── */
+function armarLogoSwiss(color) {
+  const g = new THREE.Group();
+  const lado = .5, sep = .09, fondo = .2;
+  const mat = new THREE.MeshPhysicalMaterial({ color, roughness: .42, clearcoat: .5, clearcoatRoughness: .3, sheen: .15, sheenColor: new THREE.Color('#ff6f8c') });
+  const geo = new RoundedBoxGeometry(lado, lado, fondo, 5, .11);
+  for (const [x, y] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x * (lado + sep) / 2, y * (lado + sep) / 2, 0);
     g.add(m);
   }
   return g;

@@ -350,6 +350,14 @@ body[data-parada="porque"] .mando { background: rgba(255, 255, 255, .7); }
 .panel--rojo .frase { color: #fff; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.08; padding: 6px 4px 10px; }
 .frase__producto { display: inline-flex; align-items: center; gap: 8px; padding: 0 4px 4px; font-size: 13.5px; font-weight: 600; color: rgba(255, 255, 255, .85); }
 .frase__producto .i { width: 16px; height: 16px; }
+/* 3 mensajes clave (10/12): los tres a la vista, sin selector; el producto chico y su frase grande */
+.tres--mensajes { margin-top: 0; }
+.mensaje { padding: 18px; gap: 8px; justify-content: flex-start; }
+.mensaje .icono-caja { width: 42px; height: 42px; border-radius: 13px; }
+.mensaje__producto { font-size: 13.5px; font-weight: 600; color: var(--m-primario); }
+.mensaje__frase { font-family: var(--titulo); font-weight: 800; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.12; color: var(--tinta); }
+/* el episodio (10/12): el teléfono más abajo, para que no tape el «después» del título */
+[data-capa="episodio"] .telefono { --tel: min(58vh, 560px, calc(100vh - var(--tope-episodio, 30vh) - var(--abajo) - 44px)); height: var(--tel); top: calc(var(--tope-episodio, 30vh) + 22px); left: calc(var(--m) + var(--libre) / 2 - var(--tel) * 9 / 19 / 2 - min(4vw, 60px)); }
 /* los creadores: cuatro teléfonos con su reel; el elegido pasa al frente y corre */
 .reels { position: absolute; left: var(--m); width: var(--libre); top: calc(var(--arriba) + 10px); bottom: calc(var(--abajo) + 10px); display: flex; align-items: center; justify-content: center; gap: clamp(10px, 1.4vw, 22px); pointer-events: none; }
 .capa.is-viva .reels .reel { pointer-events: auto; }
@@ -454,9 +462,9 @@ body[data-parada="porque"] .mando { background: rgba(255, 255, 255, .7); }
 .chip-dato__pie { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: color-mix(in srgb, var(--tinta) 70%, transparent); }
 .chip-dato .cara > span { box-shadow: 0 0 0 2px #fff; }
 /* el teléfono del episodio baja para que la primera línea del título se lea entera */
-[data-capa="episodio"] .telefono { height: min(62vh, 600px); top: calc(50% - min(62vh, 600px) / 2 + 9vh); }
+/* (10/12) el teléfono del episodio va más abajo: ver la regla de arriba, junto a los mensajes */
 /* los creadores: los teléfonos bajan un poco para dejar ver el título de arriba */
-.reels { top: calc(var(--arriba) + 15vh); }
+.reels { top: calc(var(--arriba) + 18vh); } /* 10/12: más aire entre el título y la mancuerna */
 /* el marco de los recuadros, casi sólido sobre los fondos claros: el vidrio muy transparente se veía sucio */
 .capa .recuadro { background: rgba(255, 255, 255, .78); }
 /* sin botón de «siguiente» en el recuadro (el mando de abajo ya lo hace): solo el cierre conserva su pie con ¿Hablamos? */
@@ -541,7 +549,7 @@ body[data-parada="porque"] .mando { background: rgba(255, 255, 255, .7); }
   .logo-forma--hero { display: none; }
   .chip-dato { display: none; }
   .reels { top: calc(var(--arriba) + 7vh); }
-  [data-capa="episodio"] .telefono { height: 28vh; top: calc(var(--arriba) + 13vh); }
+  [data-capa="episodio"] .telefono { height: 28vh; top: calc(var(--arriba) + 13vh); left: calc(50vw - 28vh * 9 / 19 / 2 - 6vw); }
   .capa[data-capa="episodio"] .ancla { top: calc(var(--arriba) + 22vh); }
   .capa[data-capa="productos"] .ancla, .capa[data-capa="porque"] .ancla, .capa[data-capa="entregables"] .ancla { top: calc(var(--arriba) + 18vh); --h: min(11vh, 32vw); }
   .capa[data-capa="idea"] .ancla, .capa[data-capa="hablamos"] .ancla { top: calc(var(--arriba) + 21vh); }
@@ -552,4 +560,11 @@ body[data-parada="porque"] .mando { background: rgba(255, 255, 255, .7); }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .lado--cierre .recuadro__pie { flex-direction: column; align-items: stretch; gap: 8px; }
   .lado--cierre .boton-pill { justify-content: center; }
+}
+/* 3 mensajes clave en el teléfono: uno debajo del otro */
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .tres--mensajes { grid-auto-flow: row; }
+  .mensaje { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 12px 14px; gap: 4px 10px; }
+  .mensaje .icono-caja { width: 32px; height: 32px; border-radius: 10px; margin: 0; }
+  .mensaje__frase { flex-basis: 100%; font-size: 16px; }
 }
