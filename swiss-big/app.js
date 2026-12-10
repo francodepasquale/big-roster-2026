@@ -226,7 +226,7 @@ async function cargarObjeto() {
   try {
     const prueba = document.createElement('canvas');
     if (!(prueba.getContext('webgl2') || prueba.getContext('webgl'))) throw new Error('sin webgl');
-    const { crearObjeto } = await import('./objeto.js?v=6');
+    const { crearObjeto } = await import('./objeto.js?v=7');
     objeto = crearObjeto($('.objeto'), { color: E.primario, reducido: REDUCIDO, guardarCuadro: MODO_PDF });
   } catch (e) {
     console.warn('Sin 3D:', e.message);
@@ -545,16 +545,14 @@ async function arrancar() {
   if (!MODO_PDF) await new Promise(r => setTimeout(r, Math.max(0, (REDUCIDO ? 150 : 500) - (performance.now() - t0))));
   const directo = PARADAS.indexOf(location.hash.slice(1)) > 0 || !objeto || MODO_PDF;
   if (objeto && !directo && !REDUCIDO) {
-    // la entrada (10/12): primero aparece el logo de Swiss Medical, se queda un momento y se vuelve la mancuerna,
-    // que da una vuelta y se asienta con un rebote corto
+    // la entrada (10/12): primero aparece el logo de Swiss Medical y se queda un momento; después se va y en su
+    // lugar aparece la mancuerna (dos objetos distintos que se reemplazan, sin transformarse uno en otro)
     const e = objeto.estado;
-    Object.assign(e, { forma: .001 });
+    Object.assign(e, { forma: .5, formaHacia: 1 }); // nada a la vista: entra el logo
     gsap.timeline()
-      .to(e, { forma: 1, duration: .8, ease: 'back.out(1.7)' }, .15)
-      .to(e, { forma: 0, duration: 1.1, ease: 'power2.inOut' }, 1.9)
-      .to(e, { alza: .45, duration: .5, ease: 'power2.out' }, 1.9)
-      .to(e, { alza: 0, duration: .8, ease: 'bounce.out' }, 2.4)
-      .to(e, { giro: e.giro + Math.PI * 2, duration: 1.6, ease: 'power3.out' }, 1.9);
+      .to(e, { forma: 1, duration: .5, ease: 'none' }, .15)
+      .add(() => { e.formaHacia = 0; }, 1.9)
+      .to(e, { forma: 0, duration: .9, ease: 'none' }, 1.9);
   }
   document.body.classList.remove('is-cargando');
   document.body.classList.add('en-portada');

@@ -59,7 +59,7 @@ export function crearObjeto(canvas, { color = '#c80032', reducido = false, guard
 
   // reps: amplitud de las repeticiones (la técnica) · cae: la pose del imprevisto (se resbala y queda torcida)
   // colchon: 0 a 1, la colchoneta debajo
-  const e = { x: 0, y: 0, s: 1, giro: -.5, vel: 0, auto: .3, incl: 0, inclZ: 0, alza: 0, rodar: 0, visible: 1, reps: 0, cae: 0, colchon: 0, forma: 0 };
+  const e = { x: 0, y: 0, s: 1, giro: -.5, vel: 0, auto: .3, incl: 0, inclZ: 0, alza: 0, rodar: 0, visible: 1, reps: 0, cae: 0, colchon: 0, forma: 0, formaHacia: 1 };
   let arrastrando = false, sobre = false;
   const alPx = () => 2 * DIST * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) / innerHeight;
   function desdeRect(r) {
@@ -106,13 +106,21 @@ export function crearObjeto(canvas, { color = '#c80032', reducido = false, guard
     sombra.material.opacity = .5 * e.visible * (1 - Math.min(1, e.colchon) * .5) / (1 + (e.alza + rep) * 5);
     sombra.position.y = -.5 - (e.alza + rep) * .9;
     sombra.scale.setScalar(1 + e.alza * .6);
-    // forma: 0 la mancuerna, 1 el logo. Una se achica mientras el otro crece y da media vuelta
+    // forma: 0 la mancuerna, 1 el logo. Son dos objetos distintos que se reemplazan en el lugar (10/12: sin
+    // transformarse uno en otro): en la primera mitad sale el que está, en la segunda entra el otro con un rebote
     const f = Math.min(1, Math.max(0, e.forma));
-    cuerpo.scale.setScalar(Math.max(.001, 1 - f));
-    cuerpo.visible = f < .999;
-    logoSwiss.visible = f > .001;
-    logoSwiss.scale.setScalar(Math.max(.001, e.forma));
-    logoSwiss.rotation.set(-.12, (reducido ? 0 : Math.sin(t * .7) * .45) + (1 - f) * Math.PI, 0); // se mece, siempre de frente
+    const sale = x => Math.max(.001, 1 - x * x * x);                                   // se va hacia adentro, rápido al final
+    const entra = x => { const c = 1.9; return Math.max(.001, 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2); }; // aparece con rebote
+    if (e.formaHacia === 0) { // vuelve a la mancuerna: primero se va el logo, después aparece ella
+      logoSwiss.scale.setScalar(f > .5 ? sale((1 - f) * 2) : .001);
+      cuerpo.scale.setScalar(f < .5 ? entra((.5 - f) * 2) : .001);
+    } else {                  // va al logo: primero se va la mancuerna, después aparece él
+      cuerpo.scale.setScalar(f < .5 ? sale(f * 2) : .001);
+      logoSwiss.scale.setScalar(f > .5 ? entra(f * 2 - 1) : .001);
+    }
+    cuerpo.visible = cuerpo.scale.x > .002;
+    logoSwiss.visible = logoSwiss.scale.x > .002;
+    logoSwiss.rotation.set(-.12, reducido ? 0 : Math.sin(t * .7) * .45, 0); // se mece, siempre de frente
     logoSwiss.position.y = .08 + Math.sin(t * 1.4) * .025 * (reducido ? 0 : 1);
     sombra.visible = f < .5;
     renderer.render(escena, camara);
@@ -184,7 +192,7 @@ export function crearObjeto(canvas, { color = '#c80032', reducido = false, guard
       gsap.killTweensOf(e, 'reps,cae,colchon,forma');
       if (reducido) { Object.assign(e, { reps: 0, cae: 0, colchon, forma }); return; }
       gsap.to(e, { reps, colchon, cae: 0, rodar: Math.round(e.rodar / (Math.PI * 2)) * Math.PI * 2, duration: .6, ease: colchon > e.colchon ? 'back.out(1.8)' : 'power2.out' });
-      if (forma !== e.forma) gsap.to(e, { forma, duration: forma ? 1 : .6, delay: forma ? .5 : 0, ease: forma ? 'back.out(1.6)' : 'power2.inOut' });
+      if (forma !== e.forma) { e.formaHacia = forma; gsap.to(e, { forma, duration: .9, delay: forma ? .4 : 0, ease: 'none' }); }
     },
     // levantar: n levantadas seguidas, una cada `cada` segundos (los entregables entran con cada una)
     levantar(n, cada = .5, demora = 0) {
