@@ -72,21 +72,21 @@ export const PRODUCTOS = [
 ];
 
 // Los creadores. Cifras en miles (seguidores a noviembre de 2026, del deck del equipo).
-// Las redes sin cifra en el original van como link sin número (null). `reel`: un reel de cada uno, con sus vistas.
+// TikTok de Lucas, Gena y Nico y YouTube de Nico: cifras que pasó Tomás el 10/12. Sin Twitch (pedido del 10/12). `reel`: un reel de cada uno, con sus vistas.
 export const CREADORES = [
   {
     id: 'juli', nombre: 'Juli Savioli', usuario: '@julisavioli', c: '#c80032', rol: 'Alcance masivo', rolIcono: 'megafono',
-    bajada: 'Actriz, cantante y bailarina. Entrena y lo muestra en sus redes.',
+    bajada: 'Ganadora de UFA 2026. Actriz, cantante y bailarina.',
     foto: 'assets/fotos/juli-savioli.webp', foco: '50% 18%',
-    redes: { tiktok: 8900, instagram: 2500, youtube: 980, twitch: null },
-    links: { tiktok: 'https://www.tiktok.com/@julisavioli', instagram: 'https://www.instagram.com/julisavioli/', youtube: 'https://www.youtube.com/@julisaviolioficial', twitch: 'https://www.twitch.tv/julisavioli' },
+    redes: { tiktok: 8900, instagram: 2500, youtube: 980 },
+    links: { tiktok: 'https://www.tiktok.com/@julisavioli', instagram: 'https://www.instagram.com/julisavioli/', youtube: 'https://www.youtube.com/@julisaviolioficial' },
     reel: { video: 'assets/video/juli.mp4', img: 'assets/video/juli.jpg', url: 'https://www.instagram.com/reel/Dfx6ZHBj8f0/', vistas: '1 M', desde: 12 },
   },
   {
     id: 'lucas', nombre: 'Lucas Monopoli', usuario: '@lucasmonopoli', c: '#e0567a', rol: 'Humor', rolIcono: 'risa',
     bajada: 'Entrenamiento y musculación, «todo con humor».',
     foto: 'assets/fotos/lucas-monopoli.webp', foco: '50% 20%',
-    redes: { instagram: 99.4, tiktok: null },
+    redes: { instagram: 99.4, tiktok: 182.9 },
     links: { instagram: 'https://www.instagram.com/lucasmonopoli/', tiktok: 'https://www.tiktok.com/@lucasmonopoli' },
     reel: { video: 'assets/video/lucas.mp4', img: 'assets/video/lucas.jpg', url: 'https://www.instagram.com/reel/Dbgny56uG06/', vistas: '73,5 mil' },
   },
@@ -94,7 +94,7 @@ export const CREADORES = [
     id: 'gena', nombre: 'Gena Pedrazzoli', usuario: '@genapedrazzoli', c: '#2b2530', rol: 'Coach', rolIcono: 'medalla',
     bajada: 'Coach y co-host del podcast Raw Project.',
     foto: 'assets/fotos/gena-pedrazzoli.webp', foco: '50% 22%',
-    redes: { instagram: 61.8, tiktok: null },
+    redes: { instagram: 61.8, tiktok: 192.8 },
     links: { instagram: 'https://www.instagram.com/genapedrazzoli/', tiktok: 'https://www.tiktok.com/@genapedrazzoli' },
     reel: { video: 'assets/video/gena.mp4', img: 'assets/video/gena.jpg', url: 'https://www.instagram.com/reel/DfSTAwTPuOX/', vistas: '14,8 mil' },
   },
@@ -102,7 +102,7 @@ export const CREADORES = [
     id: 'nico', nombre: 'Nico Grasso', usuario: '@grassonico', c: '#8a8289', rol: 'Coach', rolIcono: 'medalla',
     bajada: 'Fitness y asesorías 1 a 1. Co-host de Raw Project.',
     foto: 'assets/fotos/nico-grasso.webp', foco: '50% 14%',
-    redes: { instagram: 22.9, tiktok: null, youtube: null },
+    redes: { instagram: 22.9, tiktok: 18.3, youtube: 6.2 },
     links: { instagram: 'https://www.instagram.com/grassonico/', tiktok: 'https://www.tiktok.com/@grassonico', youtube: 'https://www.youtube.com/@grassonico' },
     reel: { video: 'assets/video/nico.mp4', img: 'assets/video/nico.jpg', url: 'https://www.instagram.com/reel/DUb9CEAjoKk/', vistas: '16,7 mil' },
   },

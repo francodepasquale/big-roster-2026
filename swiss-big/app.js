@@ -20,21 +20,21 @@ for (const [k, v] of Object.entries({ '--m-fondo': E.fondo, '--m-primario': E.pr
   document.documentElement.style.setProperty(k, v);
 
 /* ═══ el recorrido ═══ */
-const PARADAS = ['portada', 'idea', 'episodio', 'productos', 'creadores', 'porque', 'entregables', 'hablamos'];
+// «Qué incluye y cuándo» se sacó el 10/12/2026 (pedido de Tomás); enero pasó al cierre
+const PARADAS = ['portada', 'idea', 'episodio', 'productos', 'creadores', 'porque', 'hablamos'];
 const CAPITULOS = [
   { id: 'idea', icono: 'idea', nombre: 'La idea' },
   { id: 'episodio', icono: 'video', nombre: 'Así es un episodio' },
   { id: 'productos', icono: 'escudo', nombre: 'Qué comunicamos' },
   { id: 'creadores', icono: 'creadores', nombre: 'Los creadores' },
   { id: 'porque', icono: 'medalla', nombre: 'Por qué Swiss' },
-  { id: 'entregables', icono: 'calendario', nombre: 'Qué incluye y cuándo' },
   { id: 'hablamos', icono: 'coordinar', nombre: '¿Arrancamos?' },
 ];
 const nav = { i: 0, listo: false, adentro: false, moviendo: false };
 
 /* ═══ cifras (es-AR) ═══ */
 const nf = (v, d = 0) => v.toLocaleString('es-AR', { minimumFractionDigits: d, maximumFractionDigits: d });
-const miles = k => k >= 1000 ? `${nf(k / 1000, 1).replace(/,0$/, '')} M` : `${nf(k, k < 100 && k % 1 ? 1 : 0)} K`;
+const miles = k => k >= 1000 ? `${nf(k / 1000, 1).replace(/,0$/, '')} M` : `${nf(k, k % 1 ? 1 : 0)} K`;
 // la comunidad total, en un solo lugar: la suma de las redes con cifra (12,6 M), que el equipo redondea a «+12 M»
 const comunidad = CREADORES.reduce((a, c) => a + Object.values(c.redes).reduce((x, y) => x + (y || 0), 0), 0);
 const COMUNIDAD = `+${Math.floor(comunidad / 1000)} M`;
@@ -99,13 +99,6 @@ function armarRecuadros() {
     <div class="tarjeta tarjeta--chica"><span class="icono-caja">${ic(f.icono)}</span>
       <span class="tarjeta__titulo">${esc(f.titulo)}</span><span class="tarjeta__texto">${esc(f.bajada)}</span></div>`).join('');
 
-  // qué incluye y cuándo: cifras grandes y enero
-  $('[data-entregables-titulo]').textContent = ENTREGABLES.titulo;
-  $('[data-entregables-filas]').innerHTML = ENTREGABLES.filas.map(f => `
-    <div class="cifra${f.opcional ? ' cifra--opcional' : ''}"><span class="cifra__num">${esc(f.num)}</span>
-      <span class="cifra__unidad">${esc(f.unidad)}</span>${f.bajada ? `<span class="tarjeta__texto">${esc(f.bajada)}</span>` : ''}</div>`).join('') + `
-    <div class="cifra cifra--mes"><span class="cifra__icono">${ic('calendario')}</span><span class="cifra__num">${esc(ENTREGABLES.cuando.titulo)}</span>
-      <span class="tarjeta__texto">${esc(ENTREGABLES.cuando.bajada)}</span></div>`;
 
   // el cierre
   $('[data-cierre-titulo]').textContent = CIERRE.titulo;
@@ -113,6 +106,7 @@ function armarRecuadros() {
   const episodios = ENTREGABLES.filas[0];
   // el cierre no vuelve a resumir el deck: los cuatro creadores y Swity, listos para arrancar
   $('[data-cierre-filas]').innerHTML = `
+    <li class="fila"><span class="icono-caja">${ic('calendario')}</span><span><span class="fila__titulo">${esc(ENTREGABLES.cuando.titulo)}</span><span class="fila__bajada">${esc(ENTREGABLES.cuando.bajada)}</span></span></li>
     <li class="fila fila--cierre"><span class="caras caras--cierre">${CREADORES.map(c => caraHTML(c)).join('')}</span><span class="swity" data-tip="Swity|${esc(CIERRE.swity.frase)}"><img src="${esc(CIERRE.swity.img)}" alt="Swity, la mascota de Swiss Medical"></span></li>`;
   const cuerpo = `Hola, BIG. Vimos «${MARCA.campana}» para ${MARCA.nombre}: ${CREADORES.length} creadores y ${ENTREGABLES.filas[0].num} episodios colaborativos para enero. ¿Hablamos?`;
   $('[data-mail]').dataset.tip = CONTACTO.mail;
@@ -212,7 +206,11 @@ function tocarReel() {
   $$('[data-video]').forEach(v => {
     const elegido = aca && +v.dataset.video === creadorActual;
     if (elegido) {
-      if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); }
+      if (v.preload !== 'auto') {
+        v.preload = 'auto'; v.load();
+        const desde = CREADORES[+v.dataset.video].reel.desde; // el de Juli arranca cuando ella ya está en cuadro
+        if (desde) v.addEventListener('loadedmetadata', () => { v.currentTime = desde; }, { once: true });
+      }
       v.muted = true;
       v.play().catch(() => {});
       v.classList.add('is-viva');
@@ -370,6 +368,7 @@ function irA(n, { corte = false } = {}) {
     }
   });
   clearTimeout(relojMomentos);
+  if (nombre === 'episodio' && i !== desde) momentoActual = i > desde ? 0 : EPISODIO.length - 1; // de adelante, el primero; volviendo, el último
   if (nombre === 'episodio') setTimeout(() => { if (PARADAS[nav.i] === 'episodio') elegirMomento(momentoActual, { sonar: false }); }, demora * 600);
   if (nombre === 'productos') elegirProducto(productoActual, { sonar: false });
   if (nombre === 'creadores') elegirCreador(creadorActual, { sonar: false }); else tocarReel();
@@ -383,6 +382,12 @@ function irA(n, { corte = false } = {}) {
 function paso(dir) {
   if (!nav.listo) return;
   if (!nav.adentro) { if (dir > 0) destapar(); return; }
+  // en el episodio, «siguiente» y «anterior» recorren primero los cinco momentos (si vas rápido no te los perdés)
+  if (PARADAS[nav.i] === 'episodio') {
+    if (nav.moviendo) return; // mientras llega, el gesto no la saltea
+    const m = momentoActual + dir;
+    if (m >= 0 && m < EPISODIO.length) { elegirMomento(m); return; }
+  }
   const sig = clamp(nav.i + dir, 1, PARADAS.length - 1);
   if (sig === nav.i) return;
  
