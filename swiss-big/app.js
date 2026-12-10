@@ -52,6 +52,9 @@ function armarGigantes() {
   $$('[data-gigante]').forEach(el => { el.innerHTML = (GIGANTES[el.dataset.gigante] || []).map(l => `<span>${esc(l)}</span>`).join(''); });
 }
 function ajustarGigantes() {
+  // la escala de la interfaz (--z en styles.css): 1 en 1440×880; crece en pantallas grandes, nunca baja de .92
+  const z = vertical() ? 1 : Math.min(1.4, Math.max(.92, Math.min(innerWidth / 1440, innerHeight / 880)));
+  document.documentElement.style.setProperty('--z', z.toFixed(3));
   $$('[data-gigante]').forEach(el => {
     el.style.fontSize = '100px';
     const ancho = el.clientWidth, mayor = Math.max(...$$('span', el).map(sp => sp.scrollWidth), 1);
@@ -59,6 +62,8 @@ function ajustarGigantes() {
     el.style.fontSize = `${Math.min(tope, 100 * ancho / mayor * .98)}px`;
     // dónde termina el título del episodio: el teléfono arranca debajo (10/12, tapaba el «después»)
     if (el.dataset.gigante === 'episodio') document.documentElement.style.setProperty('--tope-episodio', `${el.offsetTop + el.offsetHeight}px`);
+    // y en cada parada, el 3D nunca arranca encima de su título (--tope en la capa, lo usa .ancla)
+    $(`.capa[data-capa="${el.dataset.gigante}"]`)?.style.setProperty('--tope', `${el.offsetTop + el.offsetHeight}px`);
   });
 }
 addEventListener('resize', ajustarGigantes);
@@ -540,13 +545,16 @@ async function arrancar() {
   if (!MODO_PDF) await new Promise(r => setTimeout(r, Math.max(0, (REDUCIDO ? 150 : 500) - (performance.now() - t0))));
   const directo = PARADAS.indexOf(location.hash.slice(1)) > 0 || !objeto || MODO_PDF;
   if (objeto && !directo && !REDUCIDO) {
-    // la entrada: la mancuerna cae desde arriba girando y se asienta con un rebote corto
+    // la entrada (10/12): primero aparece el logo de Swiss Medical, se queda un momento y se vuelve la mancuerna,
+    // que da una vuelta y se asienta con un rebote corto
     const e = objeto.estado;
-    Object.assign(e, { alza: 1.5, giro: e.giro - Math.PI * 1.5, rodar: -.6 });
+    Object.assign(e, { forma: .001 });
     gsap.timeline()
-      .to(e, { alza: 0, duration: .9, ease: 'bounce.out' }, .15)
-      .to(e, { giro: e.giro + Math.PI * 1.5, duration: 1.1, ease: 'power3.out' }, .15)
-      .to(e, { rodar: 0, duration: .9, ease: 'power2.out' }, .15);
+      .to(e, { forma: 1, duration: .8, ease: 'back.out(1.7)' }, .15)
+      .to(e, { forma: 0, duration: 1.1, ease: 'power2.inOut' }, 1.9)
+      .to(e, { alza: .45, duration: .5, ease: 'power2.out' }, 1.9)
+      .to(e, { alza: 0, duration: .8, ease: 'bounce.out' }, 2.4)
+      .to(e, { giro: e.giro + Math.PI * 2, duration: 1.6, ease: 'power3.out' }, 1.9);
   }
   document.body.classList.remove('is-cargando');
   document.body.classList.add('en-portada');

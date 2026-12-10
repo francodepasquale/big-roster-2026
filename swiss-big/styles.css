@@ -31,7 +31,10 @@
   --m: clamp(16px, 3.2vw, 48px);
   --arriba: 78px;
   --abajo: 84px;
-  --lado: min(470px, 38vw);
+  /* --z: la escala de la interfaz (app.js la calcula con el tamaño de la pantalla: 1 en 1440×880, hasta 1,4 en
+     pantallas grandes). Los recuadros se agrandan con zoom, así textos, íconos y paneles crecen juntos */
+  --z: 1;
+  --lado: min(calc(470px * var(--z)), 38vw);
   --libre: calc(100vw - var(--lado) - var(--m) * 2); /* el ancho libre a la izquierda del recuadro */
   --titulo: 'Archivo', 'Arial', sans-serif;
   --datos: 'Inter', 'Arial', sans-serif;
@@ -96,7 +99,7 @@ body:not(.is-cargando) .carga { opacity: 0; }
 
 /* las anclas: dónde va la mancuerna en cada parada (invisibles; app.js lee su lugar). Apaisadas: la mancuerna mide
    2,1 altos de largo (LARGO en objeto.js); --h es su alto */
-.ancla { position: absolute; pointer-events: none; aspect-ratio: 2.1 / 1; height: var(--h, 20vh); top: calc(50% - var(--h, 20vh) / 2 + var(--dy, 0vh)); left: calc(var(--cx, 50vw) - var(--h, 20vh) * 1.05); }
+.ancla { position: absolute; pointer-events: none; aspect-ratio: 2.1 / 1; height: var(--h, 20vh); top: max(calc(50% - var(--h, 20vh) / 2 + var(--dy, 0vh)), calc(var(--tope, 0px) + 3vh + var(--h, 20vh) * .5)); /* el 3D visto desde arriba asoma por encima de su ancla */ left: calc(var(--cx, 50vw) - var(--h, 20vh) * 1.05); }
 .capa[data-capa="portada"] .ancla { --h: min(28vh, 40vw); --cx: 50vw; }
 .capa:not([data-capa="portada"]) .ancla { --cx: calc(var(--m) + var(--libre) / 2); --h: min(22vh, calc(var(--libre) / 2.6)); }
 /* la idea: la mancuerna chica, apoyada en el piso al lado de Swity (sin repeticiones): un solo grupo, no tres cosas que compiten */
@@ -104,7 +107,7 @@ body:not(.is-cargando) .carga { opacity: 0; }
 .capa[data-capa="episodio"] .ancla { --h: min(11vh, calc(var(--libre) / 5)); --dy: 29vh; --cx: calc(var(--m) + var(--libre) / 2 + min(20vw, 285px)); }
 .capa[data-capa="creadores"] .ancla { --h: 7vh; --dy: 38vh; --cx: calc(var(--m) + 9vh); }
 .capa[data-capa="productos"] .ancla { --dy: 3vh; }
-.capa[data-capa="porque"] .ancla { --dy: 8vh; }
+.capa[data-capa="porque"] .ancla { --dy: 6vh; --h: min(30vh, calc(var(--libre) / 1.7)); } /* el logo de Swiss, más grande que la mancuerna */
 .capa[data-capa="entregables"] .ancla { --dy: 2vh; }
 .capa[data-capa="hablamos"] .ancla { --h: min(20vh, calc(var(--libre) / 2.6)); --dy: 20vh; }
 
@@ -302,8 +305,8 @@ body[data-parada="porque"] .mando { background: rgba(255, 255, 255, .7); }
 
 /* ═══ los formatos de cada parada (para que no sean todas «recuadro + lista») ═══ */
 /* paradas con el recuadro ancho: el espacio libre de la izquierda se achica y la mancuerna se ajusta sola */
-.capa[data-capa="productos"], .capa[data-capa="porque"], .capa[data-capa="entregables"], .fondo--productos, .fondo--porque, .fondo--entregables { --lado: min(800px, 56vw); --libre: calc(100vw - var(--lado) - var(--m) * 2); }
-.capa[data-capa="idea"], .fondo--idea { --lado: min(560px, 42vw); --libre: calc(100vw - var(--lado) - var(--m) * 2); }
+.capa[data-capa="productos"], .capa[data-capa="porque"], .capa[data-capa="entregables"], .fondo--productos, .fondo--porque, .fondo--entregables { --lado: min(calc(780px * var(--z)), 56vw); --libre: calc(100vw - var(--lado) - var(--m) * 2); }
+.capa[data-capa="idea"], .fondo--idea { --lado: min(calc(560px * var(--z)), 42vw); --libre: calc(100vw - var(--lado) - var(--m) * 2); }
 /* paneles de color: tinta (el insight) y rojo (la frase, la comunidad) */
 .panel--tinta { background: var(--m-secundario); color: #fff; }
 .panel--rojo { background: var(--m-primario); color: #fff; }
@@ -397,15 +400,24 @@ body[data-parada="porque"] .mando { background: rgba(255, 255, 255, .7); }
 .caras--cierre .cara { --t: 54px; padding: 3px; margin-left: -10px; }
 .caras--cierre .cara:first-child { margin-left: 0; }
 .fila--cierre .swity { width: 56px; height: 56px; }
-.grilla .tarjeta { padding: 16px; }
-.grilla .tarjeta__titulo { font-size: 18px; }
+/* por qué Swiss (10/12): solo títulos, así que tarjetas más altas, con el ícono grande arriba y el título abajo */
+.grilla .tarjeta { padding: 20px 18px 18px; min-height: 168px; justify-content: space-between; }
+.grilla .tarjeta .icono-caja { width: 48px; height: 48px; border-radius: 14px; }
+.grilla .tarjeta .icono-caja .i { width: 24px; height: 24px; }
+.grilla .tarjeta__titulo { font-size: 22px; line-height: 1.1; }
+/* la idea: el insight y las dos capas, un punto más grandes */
+.lado--idea .insight { font-size: 16px; }
+.lado--idea .tarjeta { padding: 16px; }
+.lado--idea .tarjeta__titulo { font-size: 22px; }
+.lado--idea .tarjeta__texto { font-size: 14.5px; }
 /* el resumen del PDF: los productos sin selector */
 [data-productos][hidden] { display: none; }
 
 /* ═══ dónde van los recuadros: a un costado (escritorio) o abajo (teléfono) ═══ */
 /* centrado en alto sin transform (GSAP anima el transform de la entrada) */
-.lado { right: var(--m); top: calc(var(--arriba) + 8px); bottom: calc(var(--abajo) - 40px); margin: auto 0; height: max-content; width: var(--lado); max-height: calc(100vh - var(--arriba) - var(--abajo) + 32px); }
-.lado--cierre { --lado: min(520px, 42vw); }
+/* con zoom: cada medida propia se divide por --z para que el recuadro quede en el mismo lugar y del ancho de --lado */
+.lado { zoom: var(--z); right: calc(var(--m) / var(--z)); top: calc((var(--arriba) + 8px) / var(--z)); bottom: calc((var(--abajo) - 40px) / var(--z)); margin: auto 0; height: max-content; width: calc(var(--lado) / var(--z)); max-height: calc((100vh - var(--arriba) - var(--abajo) + 32px) / var(--z)); }
+.lado--cierre { --lado: min(calc(520px * var(--z)), 42vw); }
 .lado [data-scroll-libre] { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .lado [data-scroll-libre]::-webkit-scrollbar { display: none; }
 
@@ -457,7 +469,7 @@ body[data-parada="porque"] .mando { background: rgba(255, 255, 255, .7); }
 .swity-hero__sombra { position: absolute; left: 14%; right: 14%; bottom: 0; height: 5%; border-radius: 50%; background: radial-gradient(closest-side, rgba(90, 20, 40, .28), transparent); }
 .fondo--idea:not(.is-vivo) .swity-hero { transform: translateY(8vh); opacity: 0; }
 /* la tarjeta de vidrio oscuro con la cifra (el «18K+» de la referencia) */
-.chip-dato { position: absolute; z-index: 2; left: calc(var(--m) + 14px); bottom: calc(var(--abajo) + 10px); display: grid; gap: 8px; padding: 16px 18px 14px; border-radius: 24px; color: var(--tinta); background: #fff; box-shadow: 0 1px 2px rgba(43, 37, 48, .06), 0 20px 40px -24px rgba(120, 20, 50, .35); }
+.chip-dato { position: absolute; z-index: 2; zoom: var(--z); left: calc((var(--m) + 14px) / var(--z)); bottom: calc((var(--abajo) + 10px) / var(--z)); display: grid; gap: 8px; padding: 16px 18px 14px; border-radius: 24px; color: var(--tinta); background: #fff; box-shadow: 0 1px 2px rgba(43, 37, 48, .06), 0 20px 40px -24px rgba(120, 20, 50, .35); }
 .chip-dato__cifra { font-size: 46px; font-weight: 500; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
 .chip-dato__pie { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: color-mix(in srgb, var(--tinta) 70%, transparent); }
 .chip-dato .cara > span { box-shadow: 0 0 0 2px #fff; }
@@ -551,7 +563,7 @@ body[data-parada="porque"] .mando { background: rgba(255, 255, 255, .7); }
   .reels { top: calc(var(--arriba) + 7vh); }
   [data-capa="episodio"] .telefono { height: 28vh; top: calc(var(--arriba) + 13vh); left: calc(50vw - 28vh * 9 / 19 / 2 - 6vw); }
   .capa[data-capa="episodio"] .ancla { top: calc(var(--arriba) + 22vh); }
-  .capa[data-capa="productos"] .ancla, .capa[data-capa="porque"] .ancla, .capa[data-capa="entregables"] .ancla { top: calc(var(--arriba) + 18vh); --h: min(11vh, 32vw); }
+  .capa[data-capa="productos"] .ancla, .capa[data-capa="porque"] .ancla, .capa[data-capa="entregables"] .ancla { top: max(calc(var(--arriba) + 18vh), calc(var(--tope, 0px) + 2vh + var(--h) * .55)); --h: min(11vh, 32vw); }
   .capa[data-capa="idea"] .ancla, .capa[data-capa="hablamos"] .ancla { top: calc(var(--arriba) + 21vh); }
   .capa[data-capa="idea"] .ancla { --h: 6vh; --cx: 32vw; top: calc(var(--arriba) + 37vh); } /* chica, en el piso al lado de Swity */
 }
@@ -568,3 +580,11 @@ body[data-parada="porque"] .mando { background: rgba(255, 255, 255, .7); }
   .mensaje .icono-caja { width: 32px; height: 32px; border-radius: 10px; margin: 0; }
   .mensaje__frase { flex-basis: 100%; font-size: 16px; }
 }
+/* por qué Swiss en el teléfono: las tres razones en filas (ícono y título), sin huecos */
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .grilla { grid-template-columns: 1fr; }
+  .grilla .tarjeta { min-height: 0; flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; }
+  .grilla .tarjeta .icono-caja { width: 38px; height: 38px; margin: 0; }
+  .grilla .tarjeta__titulo { font-size: 18px; }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) { .grilla .tarjeta { justify-content: flex-start; } }
