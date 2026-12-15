@@ -1,0 +1,157 @@
+/* BIG × Cruz de Malta · Que dure — v2: el festival interactivo.
+   Sobre base.css (los estilos del deck: letras, titular con contorno, puntos, estampillas, teléfono, barra y mando).
+   Acá: el mapa a pantalla completa con su cámara, los marcadores de cada lugar y la postal que cuenta cada idea.
+   La postal es verde (la faja del paquete) con el borde dentado de una estampilla: es lo único que va en soporte,
+   porque se lee arriba de un dibujo lleno de gente. */
+
+body { background: var(--arena); }
+
+/* el mapa: lo mueve y lo acerca la cámara (app.js) con un transform desde la esquina */
+.mapa-v2 { position: fixed; left: 0; top: 0; z-index: 0; transform-origin: 0 0; }
+.mapa-v2 .balneario { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* los marcadores: un sticker amarillo con el ícono del lugar y un pulso suave. El del lugar actual se esconde
+   (ahí está la cruz) */
+.marcadores { position: fixed; inset: 0; z-index: 2; pointer-events: none; transition: opacity .6s; }
+[data-pantalla="portada"] .marcadores, [data-pantalla="hablamos"] .marcadores { opacity: 0; }
+[data-pantalla="portada"] .marcador, [data-pantalla="hablamos"] .marcador { pointer-events: none; }
+.marcador { position: absolute; left: 0; top: 0; width: 54px; height: 54px; margin: -27px 0 0 -27px; pointer-events: auto; cursor: pointer; }
+.marcador__forma { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: var(--sol); color: var(--verde); box-shadow: 0 0 0 3px var(--verde), .18em .26em 0 3px var(--verde); transition: transform .35s var(--resorte), background .3s; }
+.marcador__forma .i { width: 26px; height: 26px; stroke-width: 2; }
+.marcador__forma::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 3px solid var(--sol); animation: pulso 2.2s ease-out infinite; pointer-events: none; }
+@keyframes pulso { from { transform: scale(1); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+.marcador:hover .marcador__forma { transform: scale(1.12) rotate(-6deg); background: var(--papel); }
+.marcador.is-actual { opacity: 0; pointer-events: none; }
+.marcador { transition: opacity .4s; }
+
+/* la postal */
+.postal {
+  position: fixed; z-index: 5; left: var(--m); top: calc(var(--arriba) + 6px); bottom: calc(var(--abajo) - 10px); margin: auto 0; height: max-content;
+  width: min(470px, 37vw); max-height: calc(100vh - var(--arriba) - var(--abajo) + 4px); overflow-y: auto; scrollbar-width: none;
+  padding: 34px 32px 30px; background: var(--faja); color: var(--papel);
+  /* el borde dentado: un rectángulo lleno, achicado un diente por lado, más los semicírculos del borde */
+  --diente: 8px;
+  -webkit-mask: linear-gradient(#000 0 0) center / calc(100% - var(--diente) * 2) calc(100% - var(--diente) * 2) no-repeat, radial-gradient(var(--diente) at var(--diente) var(--diente), #0000 96%, #000) calc(var(--diente) * -1) calc(var(--diente) * -1) / calc(var(--diente) * 2) calc(var(--diente) * 2) round;
+  mask: linear-gradient(#000 0 0) center / calc(100% - var(--diente) * 2) calc(100% - var(--diente) * 2) no-repeat, radial-gradient(var(--diente) at var(--diente) var(--diente), #0000 96%, #000) calc(var(--diente) * -1) calc(var(--diente) * -1) / calc(var(--diente) * 2) calc(var(--diente) * 2) round;
+  --s: #0c2a1a; --t: var(--papel); --a: var(--sol); --ic-fondo: var(--papel); --ic: var(--faja);
+  transition: opacity .5s, visibility 0s;
+}
+.postal::-webkit-scrollbar { display: none; }
+[data-parada="mapa"] .postal, .is-cargando .postal { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+.postal .titular { font-size: clamp(50px, 4.8vw, 88px); }
+.postal .acento { font-size: clamp(22px, 1.9vw, 32px); }
+.postal .bajada { margin-top: 16px; font-size: clamp(15px, 1.1vw, 17px); color: var(--papel); }
+.postal .puntos { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; }
+.postal .punto { align-items: center; }
+.postal .punto__titulo { color: var(--papel); }
+.postal .punto__bajada { color: #d6eadc; }
+.postal .punto--ir { color: inherit; }
+.postal .boton-pill { margin-top: 24px; }
+.postal .estampillas { margin-top: 22px; }
+.postal .estampilla-cap .estampilla { width: clamp(46px, 3.9vw, 62px); --diente: 4px; }
+.postal .estampillas { gap: 8px; }
+/* el agua: la cifra grande, en la letra de la marca */
+.grados-v2 { margin-top: 10px; font-family: var(--marca); font-weight: 900; font-size: clamp(90px, 9vw, 150px); line-height: .9; color: var(--sol); font-variant-numeric: tabular-nums;
+  text-shadow: .03em 0 0 var(--s), -.03em 0 0 var(--s), 0 .03em 0 var(--s), 0 -.03em 0 var(--s), .04em .07em 0 var(--s); }
+/* pasala: las cinco cosas, en chico */
+.pases--v2 { margin-top: 22px; padding-top: 0; gap: 10px; }
+.pases--v2 .pases__icono { width: clamp(52px, 4.2vw, 66px); color: var(--faja); }
+.pases--v2 .pases__cosa.is-actual .pases__icono { background: var(--sol); color: var(--verde); transform: none; }
+.pases--v2 .pases__nombre { font-size: 12.5px; }
+
+/* el teléfono de los reels: solo en los capitanes, del lado del mapa */
+.telefono--v2 { position: fixed; z-index: 5; left: auto; right: calc(var(--m) * 1.5); top: calc(50% - min(60vh, 560px) / 2 + 10px); height: min(60vh, 560px); opacity: 0; visibility: hidden; transform: translateY(20px); transition: opacity .5s, transform .6s var(--resorte), visibility 0s .5s; }
+[data-parada="capitanes"] .telefono--v2 { opacity: 1; visibility: visible; transform: none; transition: opacity .6s .5s, transform .7s var(--resorte) .5s, visibility 0s; pointer-events: auto; }
+
+/* ═══ teléfono y pantallas angostas: el mapa arriba, la postal abajo ═══ */
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .postal { left: 10px; right: 10px; top: auto; bottom: calc(var(--abajo) + 4px); width: auto; max-height: 52vh; padding: 22px 20px 20px; --diente: 6px; }
+  .postal .titular { font-size: clamp(40px, 12vw, 54px); }
+  .postal .acento { font-size: 19px; }
+  .postal .bajada { font-size: 14px; margin-top: 10px; }
+  .postal .puntos { gap: 8px; margin-top: 14px; }
+  .grados-v2 { font-size: 72px; }
+  .marcador { width: 42px; height: 42px; margin: -21px 0 0 -21px; }
+  .marcador__forma .i { width: 21px; height: 21px; }
+  .telefono--v2 { right: auto; left: calc(50vw - 30vh * 9 / 38); top: calc(var(--arriba) + 1vh); height: 30vh; padding: 6px; border-radius: 26px; }
+  .telefono--v2 .telefono__pantalla { border-radius: 21px; }
+  .telefono--v2 .telefono__cuenta { left: calc(100% + 10px); translate: 0 0; bottom: 10px; font-size: 0; gap: 0; padding: 0 8px; height: 30px; }
+}
+
+/* el velo: un círculo despejado sobre el lugar de la parada y el resto del mapa, aclarado con la arena */
+.velo { position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .7s ease;
+  background: radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), transparent var(--fr, 200px), rgba(241, 228, 204, .7) calc(var(--fr, 200px) + 140px)); }
+.velo.is-vivo { opacity: 1; }
+
+/* ═══ la postal es un paquete de Cruz de Malta (pedido de Tomás, 15/12) ═══
+   El frente del paquete: papel blanco con las hojas grises dibujadas a mano (los PNG del paquete), la faja verde
+   arriba, la cruz roja, el titular en verde como «CRUZ DE MALTA» y el acento en rojo como «Sabor Suave Duradero».
+   Un costado apenas más oscuro y el pliegue de arriba le dan el volumen del paquete. Pisa lo de arriba. */
+.postal {
+  -webkit-mask: none; mask: none;
+  background-color: #fbfaf6;
+  background-image: url('assets/img/marca/hoja_2.png'), url('assets/img/marca/hoja_1.png'), url('assets/img/marca/hoja_2.png');
+  background-repeat: no-repeat;
+  background-size: 50% auto, 36% auto, 30% auto;
+  background-position: 132% 118%, -30% 112%, 122% -8%;
+  border-radius: 10px 10px 8px 8px;
+  padding: 0 30px 30px 44px;
+  color: var(--verde);
+  box-shadow: inset 14px 0 0 #ecebe4, inset 0 18px 0 #f1f0ea, 0 30px 50px -24px rgba(30, 40, 20, .55), 0 2px 0 rgba(30, 40, 20, .08);
+  --s: transparent; --t: var(--verde); --a: var(--rojo); --ic-fondo: #fff; --ic: var(--rojo);
+}
+/* la faja verde de arriba y la cruz debajo */
+.postal::before { content: ''; display: block; width: 92px; height: 64px; margin: 18px auto 0; background: var(--faja); }
+.postal::after { content: ''; position: absolute; left: 50%; top: 96px; width: 46px; height: 46px; translate: -50% 0; background: var(--rojo); -webkit-mask: var(--cruz) center / contain no-repeat; mask: var(--cruz) center / contain no-repeat; }
+.postal > :first-child { margin-top: 74px; }
+.postal .titular { color: var(--verde); text-shadow: none; text-align: left; letter-spacing: .01em; }
+.postal .acento { color: var(--rojo); text-shadow: none; font-weight: 700; }
+.postal .bajada { color: var(--verde); }
+.postal .punto__titulo { color: var(--verde); }
+.postal .punto__bajada { color: color-mix(in srgb, var(--verde) 72%, #fff); }
+.postal .punto__icono { box-shadow: 0 0 0 2px var(--verde); }
+.postal .punto--ir:hover .punto__icono { background: var(--sol); color: var(--verde); }
+.postal .grados-v2 { color: var(--rojo); text-shadow: none; }
+.postal .pases--v2 .pases__icono { box-shadow: 0 0 0 2px var(--verde); color: var(--rojo); }
+.postal .pases--v2 .pases__nombre { color: var(--verde); }
+.postal .boton-pill { background: var(--rojo); color: var(--papel); }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .postal { padding: 0 18px 18px 28px; box-shadow: inset 10px 0 0 #ecebe4, inset 0 12px 0 #f1f0ea, 0 20px 40px -20px rgba(30, 40, 20, .55); }
+  .postal::before { width: 64px; height: 40px; margin-top: 12px; }
+  .postal::after { top: 60px; width: 30px; height: 30px; }
+  .postal > :first-child { margin-top: 46px; }
+}
+
+/* el mapa de juego: la mano de arrastrar, los controles en el mando y los marcadores tapados */
+body.is-adentro, body:not(.en-portada) { cursor: grab; }
+body.moviendo-mapa, body.moviendo-mapa * { cursor: grabbing !important; }
+.postal, .mando, .barra, .telefono { cursor: auto; }
+.mando__mapa { display: inline-flex; gap: 2px; padding-right: 6px; margin-right: 4px; }
+.mando__mapa .redondo svg { stroke-width: 2.2; }
+.marcador.is-tapado { opacity: 0; pointer-events: none; }
+
+/* la postal puede scrollear adentro si no entra (en el teléfono): el resto de la página no se mueve */
+.postal { touch-action: pan-y; overscroll-behavior: contain; }
+
+/* explorando el mapa a mano: el paquete se va hacia la izquierda y el teléfono hacia abajo; vuelven con la vista de
+   la parada (la diana, el mando, la isla o un marcador). En la diana late un aviso suave para volver */
+.postal { transition: opacity .45s, transform .55s var(--resorte), visibility 0s; }
+.explorando .postal { opacity: 0; transform: translateX(calc(-100% - 40px)); pointer-events: none; }
+.explorando .telefono--v2 { opacity: 0; transform: translateY(40px); pointer-events: none; }
+.explorando [data-centrar] { background: var(--sol); animation: late 1.8s ease-in-out infinite; }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .explorando .postal { transform: translateY(calc(100% + 40px)); }
+}
+
+/* ═══ la portada: su propio fondo, sin el mapa ═══
+   El cielo, el sol de rayos ondulados detrás de la cruz, las olas llenas abajo y el sello. Tapa el mapa y los
+   marcadores; al pasar al mapa se abre en círculo desde la cruz (app.js, abrirPortada) */
+.portada-fondo { position: fixed; inset: 0; z-index: 3; background: var(--cielo); overflow: hidden; pointer-events: none; }
+.portada-fondo .sol-ondulado--portada-v2 { width: min(92vh, 58vw); left: calc((var(--m) + min(470px, 37vw) + 100vw) / 2); top: 50%; color: var(--sol); }
+.portada-fondo__olas { position: absolute; inset: 0; }
+.portada-fondo__olas .lleno { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sello-caja--v2 { left: auto; right: calc(var(--m) * 1.2); top: auto; bottom: calc(var(--abajo) + 4vh); }
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .portada-fondo .sol-ondulado--portada-v2 { width: 48vh; left: 50vw; top: 24vh; }
+  .sello-caja--v2 { width: 86px; right: 14px; top: calc(var(--arriba) + 1vh); bottom: auto; }
+}

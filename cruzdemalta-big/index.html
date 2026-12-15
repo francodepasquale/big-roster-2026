@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1e4cc">
+  <title>BIG × Cruz de Malta · Que dure</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Que dure: un festival en la playa con Cruz de Malta, en Chapadmalal, Pinamar y Mar del Plata, con juegos, artistas y el mate pasando de mano en mano.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body class="is-cargando sin-barra" data-parada="portada">
+  <h1 class="sr-only">BIG × Cruz de Malta: Que dure, un festival en la playa.</h1>
+
+  <!-- el temblor de la mano para todos los dibujos de trazo (trazos.js) y la silueta de la cruz para la carga -->
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <!-- el trazo de crayón: el temblor de la mano (desplazamiento suave) y el grano del crayón (un ruido fino que
+           come el borde y deja poros en los rellenos). Lo usan todos los dibujos, también el balneario de la portada -->
+      <filter id="trazo" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="r"/>
+        <feDisplacementMap in="SourceGraphic" in2="r" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="mano"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -1.85" result="grano"/>
+        <feComposite in="mano" in2="grano" operator="in"/>
+      </filter>
+      <clipPath id="silueta-cruz"><path data-silueta/></clipPath>
+    </defs>
+  </svg>
+
+  <!-- los fondos: planos, en HTML y CSS, con la paleta del packaging y los dibujos de trazo -->
+  <div class="fondos" aria-hidden="true">
+    <!-- la portada: el balneario del festival en isométrico, lleno de gente (balneario.js); la cruz flota en el centro -->
+    <div class="fondo fondo--portada" data-fondo="portada">
+      <div class="balneario-caja" data-balneario></div>
+      <div class="brillos" data-brillos></div>
+    </div>
+    <div class="fondo fondo--idea" data-fondo="idea"><i class="hoja hoja--e"></i><div class="dibujo dibujo--idea" data-dibujo="idea"></div><i class="sol-ondulado sol-ondulado--idea" data-sol></i><i class="sello-caja" data-sello></i></div>
+    <!-- el mapa de la costa: un solo fondo para los tres momentos del día (cambia el color del cielo y del mar) -->
+    <div class="fondo fondo--dia" data-fondo="dia">
+      <div class="mapa" data-mapa>
+        <div data-mapa-svg></div>
+        <div class="mapa__pines" data-pines></div>
+      </div>
+    </div>
+    <div class="fondo fondo--pasala" data-fondo="pasala"><div class="hojas-llenas" data-hojas="pasala"></div><div class="dibujo dibujo--pasala" data-dibujo="pasala"></div></div>
+    <div class="fondo fondo--ronda" data-fondo="ronda"><div class="dibujo dibujo--ronda" data-dibujo="ronda"></div></div>
+    <div class="fondo fondo--juegos" data-fondo="juegos"><i class="sol-ondulado sol-ondulado--juegos" data-sol></i><div class="dibujo dibujo--juegos" data-dibujo="juegos"></div></div>
+    <div class="fondo fondo--montanita" data-fondo="montanita"><i class="sol-ondulado sol-ondulado--montanita" data-sol></i><div class="dibujo dibujo--montanita" data-dibujo="montanita"></div></div>
+    <div class="fondo fondo--agua" data-fondo="agua"><div class="hojas-llenas" data-hojas="agua"></div><div class="dibujo dibujo--agua" data-dibujo="agua"></div></div>
+    <div class="fondo fondo--capitanes" data-fondo="capitanes"><i class="sol-ondulado sol-ondulado--capitanes" data-sol></i></div>
+    <!-- el cierre: el mismo balneario de la portada, corrido para que la marca quede debajo de la cruz -->
+    <div class="fondo fondo--hablamos" data-fondo="hablamos"><div class="balneario-caja balneario-caja--cierre" data-balneario></div></div>
+  </div>
+  <div class="revela" aria-hidden="true"></div>
+
+
+  <!-- la cruz 3D: un único lienzo transparente y fijo. Va y viene entre las anclas de cada parada -->
+  <canvas class="objeto" aria-hidden="true"></canvas>
+  <div class="estallido" aria-hidden="true" data-estallido></div>
+
+  <!-- la carga: la silueta de la cruz que se llena con la carga real. Sin texto -->
+  <div class="carga" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><g clip-path="url(#silueta-cruz)"><rect class="carga__fondo" width="100" height="100"/><rect class="carga__nivel" y="100" width="100" height="100"/></g></svg>
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" data-carga-texto>Cargando</p>
+
+  <header class="barra">
+    <a class="logo vidrio" href="#idea" aria-label="BIG · volver al principio" data-tip="Inicio"><img src="assets/img/big-isologo.svg" alt="" width="98" height="109"></a>
+    <nav class="isla vidrio" aria-label="Capítulos" data-isla></nav>
+    <span></span>
+  </header>
+
+  <!-- las paradas: cada una es una pantalla completa con su propia composición (como en Pelao Khe × Red Bull).
+       El texto (titular, acento, bajada y puntos) lo arma app.js desde datos.js en .pantalla__texto; las piezas
+       propias de cada parada (el pase, la cancha, los 75°, las estampillas) van en .pantalla__arte, del lado del dibujo. -->
+  <main class="escenario">
+    <section class="capa" data-capa="portada" aria-label="Portada">
+      <div class="ancla" data-ancla></div>
+      <button class="sr-only" type="button" data-entrar>Entrar</button>
+    </section>
+    <section class="capa" data-capa="idea"><div class="ancla" data-ancla></div><div class="pantalla" data-pantalla="idea"></div></section>
+    <section class="capa" data-capa="amanecer"><div class="ancla" data-ancla></div><div class="pantalla" data-pantalla="amanecer"></div></section>
+    <section class="capa" data-capa="tarde"><div class="ancla" data-ancla></div><div class="pantalla" data-pantalla="tarde"></div></section>
+    <section class="capa" data-capa="noche"><div class="ancla" data-ancla></div><div class="pantalla" data-pantalla="noche"></div></section>
+    <section class="capa" data-capa="pasala"><div class="ancla" data-ancla></div><div class="pantalla" data-pantalla="pasala"></div></section>
+    <section class="capa" data-capa="ronda"><div class="ancla" data-ancla></div><div class="pantalla" data-pantalla="ronda"></div></section>
+    <section class="capa" data-capa="juegos">
+      <div class="ancla" data-ancla></div>
+      <div class="pantalla" data-pantalla="juegos"></div>
+      <!-- la cancha: el vóley se juega de verdad sobre el dibujo de la red (cuenta los toques y guarda el récord) -->
+      <div class="cancha" data-juego>
+        <span class="cancha__cuenta"><span data-toques>0</span><span class="cancha__record" data-tip="Récord"><svg class="i" aria-hidden="true"><use href="#i-medalla"/></svg><span data-record>0</span></span></span>
+        <button class="cancha__pelota" type="button" aria-label="Pegarle a la pelota" data-pelota></button>
+      </div>
+    </section>
+    <section class="capa" data-capa="montanita"><div class="ancla" data-ancla></div><div class="pantalla" data-pantalla="montanita"></div></section>
+    <section class="capa" data-capa="agua">
+      <div class="ancla" data-ancla></div>
+      <div class="pantalla" data-pantalla="agua"></div>
+      <div class="grados" aria-hidden="true"><span class="grados__cifra"><span data-grados>0</span>°</span></div>
+    </section>
+    <section class="capa" data-capa="capitanes">
+      <div class="ancla" data-ancla></div>
+      <div class="pantalla" data-pantalla="capitanes"></div>
+      <!-- los reels de los capitanes: un solo teléfono que los pasa en el mismo lugar, sin sonido; un toque pasa al siguiente -->
+      <figure class="telefono" data-telefono>
+        <div class="telefono__pantalla">
+          <video muted playsinline preload="metadata" data-reel></video>
+          <div class="telefono__avance" data-avance></div>
+          <p class="sr-only" aria-live="polite" data-reel-titulo></p>
+        </div>
+        <a class="telefono__cuenta" target="_blank" rel="noopener" data-reel-cuenta></a>
+      </figure>
+    </section>
+    <section class="capa" data-capa="hablamos"><div class="ancla" data-ancla></div><div class="pantalla" data-pantalla="hablamos"></div></section>
+  </main>
+
+  <nav class="mando vidrio" aria-label="Navegación">
+    <button class="redondo" type="button" data-mando="atras" aria-label="Anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
+    <button class="redondo mando__sig" type="button" data-mando="adelante" aria-label="Siguiente" data-tip="Siguiente"><svg class="mando__icono" aria-hidden="true"><use href="#i-sol"/></svg><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
+  </nav>
+  <div class="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>

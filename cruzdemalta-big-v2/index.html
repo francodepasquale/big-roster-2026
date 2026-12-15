@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1e4cc">
+  <title>BIG × Cruz de Malta · Que dure (el festival)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Que dure, en un mapa: el balneario del festival de Cruz de Malta, donde cada lugar cuenta una parte de la idea.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/saira-extra-condensed-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/alegreya.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="v2.css">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body class="is-cargando sin-barra" data-parada="portada">
+  <h1 class="sr-only">BIG × Cruz de Malta: Que dure, el festival en la playa, contado sobre el mapa del balneario.</h1>
+
+  <!-- el trazo de crayón (el mismo del deck) y la silueta de la cruz para la carga -->
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <filter id="trazo" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7" result="r"/>
+        <feDisplacementMap in="SourceGraphic" in2="r" scale="4.5" xChannelSelector="R" yChannelSelector="G" result="mano"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -1.85" result="grano"/>
+        <feComposite in="mano" in2="grano" operator="in"/>
+      </filter>
+      <clipPath id="silueta-cruz"><path data-silueta/></clipPath>
+    </defs>
+  </svg>
+
+  <!-- el mapa: el balneario entero (balneario.js). La cámara lo mueve y lo acerca con un transform -->
+  <div class="mapa-v2" data-mapa></div>
+  <!-- los marcadores de cada idea, sobre el mapa (se ubican con la cámara). Llevan a su parada -->
+  <!-- el velo: aclara todo menos el lugar de la parada, para que se note qué se mira -->
+  <!-- la portada: su propio fondo, sin el mapa (el cielo, el sol ondulado detrás de la cruz, las olas y el sello).
+       Al pasar al mapa se abre en círculo desde la cruz -->
+  <div class="portada-fondo" data-portada-fondo aria-hidden="true">
+    <i class="sol-ondulado sol-ondulado--portada-v2" data-sol></i>
+    <div class="portada-fondo__olas" data-olas></div>
+    <i class="sello-caja sello-caja--v2" data-sello></i>
+  </div>
+  <div class="velo" data-velo></div>
+  <div class="marcadores" data-marcadores></div>
+
+  <canvas class="objeto" aria-hidden="true"></canvas>
+
+  <div class="carga" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><g clip-path="url(#silueta-cruz)"><rect class="carga__fondo" width="100" height="100"/><rect class="carga__nivel" y="100" width="100" height="100"/></g></svg>
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" data-carga-texto>Cargando</p>
+
+  <header class="barra">
+    <a class="logo vidrio" href="#idea" aria-label="BIG · volver al principio" data-tip="Inicio"><img src="assets/img/big-isologo.svg" alt="" width="98" height="109"></a>
+    <nav class="isla vidrio" aria-label="Capítulos" data-isla></nav>
+    <span></span>
+  </header>
+
+  <!-- la postal: lo que cuenta cada lugar del mapa. Cambia de contenido con cada parada -->
+  <section class="postal" aria-live="polite" data-postal></section>
+
+  <!-- los reels de los capitanes: un solo teléfono, sin sonido; un toque pasa al siguiente -->
+  <figure class="telefono telefono--v2" data-telefono>
+    <div class="telefono__pantalla">
+      <video muted playsinline preload="metadata" data-reel></video>
+      <div class="telefono__avance" data-avance></div>
+      <p class="sr-only" aria-live="polite" data-reel-titulo></p>
+    </div>
+    <a class="telefono__cuenta" target="_blank" rel="noopener" data-reel-cuenta></a>
+  </figure>
+
+  <nav class="mando vidrio" aria-label="Navegación">
+    <button class="redondo" type="button" data-mando="atras" aria-label="Anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
+    <!-- los controles del mapa, como en un juego: alejar, acercar y volver al lugar de la parada -->
+    <span class="mando__mapa">
+      <button class="redondo" type="button" data-zoom="-1" aria-label="Alejar" data-tip="Alejar"><svg aria-hidden="true"><use href="#i-menos"/></svg></button>
+      <button class="redondo" type="button" data-zoom="1" aria-label="Acercar" data-tip="Acercar"><svg aria-hidden="true"><use href="#i-mas"/></svg></button>
+      <button class="redondo" type="button" data-centrar aria-label="Volver al lugar" data-tip="Volver al lugar"><svg aria-hidden="true"><use href="#i-diana"/></svg></button>
+    </span>
+    <button class="redondo mando__sig" type="button" data-mando="adelante" aria-label="Siguiente" data-tip="Siguiente"><svg class="mando__icono" aria-hidden="true"><use href="#i-sol"/></svg><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
+  </nav>
+  <div class="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>
