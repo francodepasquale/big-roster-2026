@@ -71,7 +71,7 @@ button.anchor{cursor:pointer}
 .still #pause::before{border:0;border-left:10px solid var(--orange);border-block:6px solid transparent;width:0;height:0}
 
 /* palabras que suben */
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .12em .1em;margin:-.14em -.12em -.1em}
+.w{display:inline-block;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em;clip-path:inset(-1em -1em 0 -1em);-webkit-clip-path:inset(-1em -1em 0 -1em)}
 .w>i{display:inline-block;font-style:normal;transform:translateY(105%);transition:transform .9s var(--ease);transition-delay:calc(var(--i)*55ms)}
 .in .w>i,.w.in>i{transform:none}
 .js .hero:not(.in) [data-r]{opacity:0;transform:translateY(34px)}.hero:not(.in) .w>i{transform:translateY(105%)}
