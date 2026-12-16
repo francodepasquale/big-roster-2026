@@ -252,7 +252,7 @@ footer .pill{background:none;padding:0;color:#fff}
 @media(max-width:600px){.fgrid{grid-template-columns:1fr}.fcard:nth-child(5){aspect-ratio:4/5}.rows li{grid-template-columns:1fr;gap:2px}.bar .pill i,#pause span{display:none}#pause{padding:9px 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
-<script>{const r=document.documentElement;let s=false;try{s=localStorage.getItem('nachano-still')==='1'}catch(e){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)s=true;r.classList.add('js');if(s)r.classList.add('still');else r.classList.add('loading')}</script>
+<script>{const r=document.documentElement;let s=false;if(matchMedia('(prefers-reduced-motion: reduce)').matches)s=true;r.classList.add('js');if(s)r.classList.add('still');else r.classList.add('loading')}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="big" viewBox="0 0 410.71 466.33"><path d="M409.52,245.64l-.46-2.58c-9.26-60.88-80.63-99.4-137.14-71.74-88.45,35.5-151.22,123.57-151.14,223.45,0,3.49-.78,6.98-2.6,9.96-9.03,14.8-34.91,11.92-39.67-5.3-.81-2.92-.82-6-.26-8.97,21.94-117.86,112.53-218.09,223.62-260.77.71-.31,1.41-.64,2.1-1,52.05-30.85,35.16-119.08-25.55-127.52-4.12-.76-8.35-1.16-12.68-1.16H0v466.33h410.49c-.73-9.18,1.48-207.5-.97-220.69Z"/></symbol></svg>
@@ -264,7 +264,6 @@ footer .pill{background:none;padding:0;color:#fff}
 
 <header class="bar">
  <a class="pill" href="#inicio" aria-label="BIG por Nachano, volver a la portada"><svg class="mark"><use href="#big"/></svg><i>×</i>NACHANO</a>
- <button class="pill" id="pause" type="button" aria-pressed="false"><span>Pausar movimiento</span></button>
 </header>
 
 <main>
@@ -445,8 +444,7 @@ $('isl-list').onclick=e=>{if(e.target.closest('a'))toggleIdx(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape')toggleIdx(false)});
 
 /* pausa */
-const setStill=s=>{root.classList.toggle('still',s);$('pause').setAttribute('aria-pressed',s);$('pause').firstElementChild.textContent=s?'Activar movimiento':'Pausar movimiento';try{localStorage.setItem('nachano-still',s?'1':'0')}catch(e){}frame()};
-$('pause').onclick=()=>setStill(!root.classList.contains('still'));
+const setStill=s=>{root.classList.toggle('still',s);frame()};
 
 /* nube: recorre la página y se posa en cada sección */
 const coin=$('coin'),cs=coin.style;
