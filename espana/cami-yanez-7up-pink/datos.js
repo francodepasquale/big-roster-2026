@@ -19,7 +19,7 @@ export const MARCA = {
 // El contacto: Julieta García, de Big España.
 export const CONTACTO = {
   nombre: 'Julieta García',
-  mail: 'julieta@bigagency.com.es',
+  mail: 'camilayanezcontacto@gmail.com',
   telefono: '624 912 762',
   asunto: 'BIG × 7UP Pink · Carnaval con Cami Yañez',
 };
@@ -61,7 +61,7 @@ export const REFERENCIA = 'https://www.instagram.com/p/DgacvljgHsp/';
 // Las dos opciones, con su precio. La diferencia se ve fila a fila.
 export const OPCIONES = [
   {
-    id: 'sola', titulo: 'Cami', caras: ['cami'], precio: '2.900 €',
+    id: 'sola', titulo: 'Cami', caras: ['cami'], precio: '2.100 €',
     filas: [
       { icono: 'mascaras', titulo: 'Un disfraz personalizado', bajada: 'Inspirado en 7UP Pink' },
       { icono: 'instagram', titulo: '2 reels en su perfil', bajada: 'El proceso y el día de Carnaval' },
@@ -71,7 +71,7 @@ export const OPCIONES = [
     ],
   },
   {
-    id: 'pareja', titulo: 'Cami y Javi', caras: ['cami', 'javi'], precio: '3.500 €',
+    id: 'pareja', titulo: 'Cami y Javi', caras: ['cami', 'javi'], precio: '2.800 €',
     filas: [
       { icono: 'dupla', titulo: 'Dos looks creados juntos', bajada: 'Inspirados en 7UP Pink' },
       { icono: 'instagram', titulo: '2 reels en colaboración', bajada: 'En los dos perfiles' },

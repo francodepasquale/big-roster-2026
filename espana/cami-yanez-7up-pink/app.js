@@ -100,9 +100,9 @@ function armarRecuadros() {
 
   $('[data-cierre-titulo]').textContent = CIERRE.titulo;
   $('[data-cierre-filas]').innerHTML = `
-    <li class="fila"><span class="icono-caja" style="--c:#4a0a2b">${ic('mail')}</span><span><span class="fila__titulo">${esc(CONTACTO.mail)}</span><span class="fila__bajada">${esc(CONTACTO.nombre)}</span></span><span></span></li>
+    <li class="fila"><span class="icono-caja" style="--c:#4a0a2b">${ic('mail')}</span><span><span class="fila__titulo">${esc(CONTACTO.mail)}</span><span class="fila__bajada">Contacto</span></span><span></span></li>
     <li class="fila"><span class="icono-caja">${ic('charla')}</span><span><span class="fila__titulo">${esc(CONTACTO.telefono)}</span><span class="fila__bajada">${esc(CONTACTO.nombre)}</span></span><span></span></li>`;
-  const cuerpo = `Hola, Julieta. Hemos visto la propuesta de Carnaval para 7UP Pink con Cami Yañez. ¿Hablamos?`;
+  const cuerpo = `Hola. Hemos visto la propuesta de Carnaval para 7UP Pink con Cami Yañez. ¿Hablamos?`;
   $('[data-mail]').href = `mailto:${CONTACTO.mail}?subject=${encodeURIComponent(CONTACTO.asunto)}&body=${encodeURIComponent(cuerpo)}`;
 }
 
