@@ -1,10 +1,10 @@
 // BIG — Deck base. La carga, la portada (el objeto que se agarra y se destapa), la navegación (un gesto = un paso),
 // el viaje del objeto 3D entre las anclas de cada parada, los fondos y los recuadros.
 // Los datos y la estética de la marca están en datos.js; el objeto en objeto.js; el sonido en sonido.js.
-import { MARCA, CONTACTO, IDEA, CAMI, JAVI, PIEZAS, REFERENCIA, OPCIONES, CALENDARIO, CIERRE } from './datos.js';
-import { sprite } from './iconos.js';
-import * as S from './sonido.js';
-import { MODO_PDF, prepararBotonPdf, armarPdf } from './pdf.js';
+import { MARCA, CONTACTO, IDEA, CAMI, JAVI, PIEZAS, REFERENCIA, OPCIONES, CALENDARIO, CIERRE } from './datos.js?v=20261217b';
+import { sprite } from './iconos.js?v=20261217b';
+import * as S from './sonido.js?v=20261217b';
+import { MODO_PDF, prepararBotonPdf, armarPdf } from './pdf.js?v=20261217b';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -136,7 +136,7 @@ async function cargarObjeto() {
   try {
     const prueba = document.createElement('canvas');
     if (!(prueba.getContext('webgl2') || prueba.getContext('webgl'))) throw new Error('sin webgl');
-    const { crearObjeto } = await import('./objeto.js');
+    const { crearObjeto } = await import('./objeto.js?v=20261217b');
     objeto = crearObjeto($('.objeto'), { reducido: REDUCIDO, guardarCuadro: MODO_PDF });
     await objeto.listas;
   } catch (e) {

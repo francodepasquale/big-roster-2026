@@ -2,7 +2,7 @@
 // lo propio del objeto (agarrarlo, soltarlo, destaparlo) está acá.
 // El navegador no deja sonar nada hasta el primer toque o tecla: el ambiente arranca ahí.
 // Para otra propuesta: sumar recetas en RECETAS con el mundo de la marca (si la marca tiene sonidos propios, imitarlos).
-import { SOUNDS as BENCHO } from './bencho.js';
+import { SOUNDS as BENCHO } from './bencho.js?v=20261217b';
 
 const MAX_VOCES = 18;
 const PICO = .3;
