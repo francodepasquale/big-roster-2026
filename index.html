@@ -602,19 +602,23 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
 .mosaico { position: relative; background: var(--fondo); padding: 92px 0 0; }
 /* las tarjetas son las mismas de las categorías (.bcard, clonadas por JS):
    foto, nombre arriba y chips abajo, adentro de la tarjeta */
+/* 6 por fila en escritorio. Cada tarjeta es un contenedor y sus textos se
+   miden en cqw: es la tarjeta grande de las categorías (307 px de ancho en
+   Figma) achicada pareja, con un piso para que se siga leyendo cuando la
+   pantalla es angosta */
 .mz-grilla {
   width: 100%; max-width: 1600px; margin: 0 auto; padding: 0 32px;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
-  gap: 12px;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
 }
-.mz-grilla .bcard { width: 100%; flex: none; perspective: 600px; }
-.mz-grilla .bcard-tilt { border-radius: 16px; }
-.mz-grilla .bcard-top { top: 11px; left: 10px; right: 10px; gap: 2px; }
-.mz-grilla .bcard-name { font-size: 14px; letter-spacing: -0.02em; }
-.mz-grilla .bcard-role { font-size: 9px; }
-.mz-grilla .bcard-bottom { left: 8px; right: 8px; bottom: 8px; gap: 3px; }
-.mz-grilla .bcard-chip { padding: 3px 5px 3px 3px; font-size: 8.5px; gap: 1px; letter-spacing: -0.01em; }
-.mz-grilla .bcard-chip svg { width: 10px; height: 10px; }
+.mz-grilla .bcard { width: 100%; flex: none; perspective: 700px; container-type: inline-size; }
+.mz-grilla .bcard-tilt { border-radius: max(16px, 10.4cqw); }
+.mz-grilla .bcard-top { top: max(11px, 8.5cqw); left: max(10px, 7.8cqw); right: max(10px, 7.8cqw); gap: max(2px, 1.6cqw); }
+.mz-grilla .bcard-name { font-size: max(14px, 10.4cqw); letter-spacing: -0.03em; }
+.mz-grilla .bcard-role { font-size: max(9px, 4.4cqw); }
+.mz-grilla .bcard-bottom { left: max(8px, 7.2cqw); right: max(8px, 7.2cqw); bottom: max(8px, 7.2cqw); gap: max(3px, 1.8cqw); }
+.mz-grilla .bcard-chip { padding: max(3px, 2.2cqw) max(5px, 3.2cqw) max(3px, 2.2cqw) max(3px, 2.5cqw); font-size: max(8.5px, 3.9cqw); gap: max(1px, 1.2cqw); letter-spacing: -0.01em; }
+.mz-grilla .bcard-chip svg { width: max(10px, 4.9cqw); height: max(10px, 4.9cqw); }
 .mz-grilla .bcard.visto {
   animation: cardReveal .9s var(--ease-io) forwards;
   animation-delay: calc(min(var(--k, 0), 8) * 45ms);
@@ -623,9 +627,11 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
   .mosaico { padding: 84px 0 0; }
   .mz-grilla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 12px; }
   .mz-grilla .bcard-tilt { border-radius: 14px; }
-  .mz-grilla .bcard-name { font-size: 12.5px; }
+  .mz-grilla .bcard-top { top: 11px; left: 10px; right: 10px; gap: 2px; }
+  .mz-grilla .bcard-name { font-size: 12.5px; letter-spacing: -0.02em; }
   .mz-grilla .bcard-role { font-size: 8.5px; }
-  .mz-grilla .bcard-chip { font-size: 8px; }
+  .mz-grilla .bcard-bottom { left: 8px; right: 8px; bottom: 8px; gap: 3px; }
+  .mz-grilla .bcard-chip { padding: 3px 5px 3px 3px; font-size: 8px; gap: 1px; }
   .mz-grilla .bcard-chip svg { width: 9px; height: 9px; }
 }
 /* al final de la grilla, sin flotar encima de los chips */
@@ -760,7 +766,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </div>
     <div class="cat-rail">
       <div class="rail-head">
-        <div class="rail-eyebrow">18 creadores</div>
+        <div class="rail-eyebrow">14 creadores</div>
       </div>
       <div class="rail-viewport">
         <div class="rail-wrap">
@@ -860,7 +866,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:12">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/martu_morales.webp" alt="Martu Morales" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/martu_morales.webp?v=20261217e" alt="Martu Morales" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Martu Morales</h3>
@@ -888,54 +894,9 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
         </div>
       </div>
     </article>
-    <article class="bcard" style="--i:10">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/giuli_lourdes.webp" alt="Giuli Lourdes" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Giuli Lourdes</h3>
-          <p class="bcard-role">Humor · Lifestyle</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/giulilourdes/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>317 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@giulianalourdes?lang=es-419" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>868 K</span></a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:4">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/giuli_bellicoso.webp" alt="Giuli Bellicoso" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Giuli Bellicoso</h3>
-          <p class="bcard-role">Humor · Sketch</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/giuli.bellicoso/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>252 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@giuli.bellicoso" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>748 K</span></a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:7">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/eve_vidal.webp" alt="Eve Vidal" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Eve Vidal</h3>
-          <p class="bcard-role">Cocina · Lifestyle</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/evecocinaybienestar/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>388 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@evecocinaybienestar?lang=es-419" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>360 K</span></a>
-          <a class="bcard-chip" href="https://www.youtube.com/@evecocinaybienestar" target="_blank" rel="noopener"><svg width="16" height="13" viewBox="4 5 12 10" aria-hidden="true"><use href="#ic-youtube"/></svg><span>40 K</span></a>
-        </div>
-      </div>
-    </article>
     <article class="bcard" style="--i:5">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/pauli_veltrano.webp" alt="Pauli Veltrano" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/pauli_veltrano.webp?v=20261217e" alt="Pauli Veltrano" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Pauli Veltrano</h3>
@@ -950,7 +911,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:8">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/inez.webp" alt="Inez" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/inez.webp?v=20261217e" alt="Inez" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Inez</h3>
@@ -960,21 +921,6 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
           <a class="bcard-chip" href="https://www.instagram.com/inezzzzzita/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>126 K</span></a>
           <a class="bcard-chip" href="https://www.tiktok.com/@inezzzzzita" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>464 K</span></a>
           <a class="bcard-chip" href="https://www.youtube.com/@mumyratibel" target="_blank" rel="noopener"><svg width="16" height="13" viewBox="4 5 12 10" aria-hidden="true"><use href="#ic-youtube"/></svg><span>4.8 K</span></a>
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:11">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/mely_francano.webp" alt="Mely Francano" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Mely Francano</h3>
-          <p class="bcard-role">Humor · Sketch</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/melyfrancanoo/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>154 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@melyfrancanoo" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>434 K</span></a>
-          
         </div>
       </div>
     </article>
@@ -1265,7 +1211,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:16">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/tomas_alvarez.webp" alt="Tomas Alvarez" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/tomas_alvarez.webp?v=20261217e" alt="Tomas Alvarez" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Tomas Alvarez</h3>
@@ -1325,7 +1271,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:2">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/tiago_bergallo.webp" alt="Tiago Bergallo" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/tiago_bergallo.webp?v=20261217e" alt="Tiago Bergallo" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Tiago Bergallo</h3>
@@ -1370,7 +1316,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:8">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/santi_gallo.webp" alt="Santi Gallo" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/santi_gallo.webp?v=20261217e" alt="Santi Gallo" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Santi Gallo</h3>
@@ -1415,7 +1361,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:19">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/lucas_monopoli.webp" alt="Lucas Monopoli" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/lucas_monopoli.webp?v=20261217e" alt="Lucas Monopoli" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Lucas Monopoli</h3>
@@ -1430,7 +1376,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:11">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/bruno_rondini.webp" alt="Bruno Rondini" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/bruno_rondini.webp?v=20261217e" alt="Bruno Rondini" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Bruno Rondini</h3>
@@ -1445,7 +1391,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:14">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/facu_garcia.webp" alt="Facu Garcia" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/facu_garcia.webp?v=20261217e" alt="Facu Garcia" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Facu Garcia</h3>
@@ -1460,7 +1406,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:21">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/valen_lopez.webp" alt="Valen Lopez" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/valen_lopez.webp?v=20261217e" alt="Valen Lopez" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Valen Lopez</h3>
@@ -1475,7 +1421,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:22">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/facundo_trivisonno.webp" alt="Facundo Trivisonno" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/facundo_trivisonno.webp?v=20261217e" alt="Facundo Trivisonno" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Facundo Trivisonno</h3>
@@ -1506,7 +1452,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
       </div>
       
       <button class="cat-toggle" aria-expanded="false">
-        <span>25 creadores</span>
+        <span>21 creadores</span>
         <svg width="13" height="8" viewBox="0 0 13 8" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 1L6.5 6.5L12 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -1514,7 +1460,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </div>
     <div class="cat-rail">
       <div class="rail-head">
-        <div class="rail-eyebrow">25 creadores</div>
+        <div class="rail-eyebrow">21 creadores</div>
       </div>
       <div class="rail-viewport">
         <div class="rail-wrap">
@@ -1659,7 +1605,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:17">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/martu_morales.webp" alt="Martu Morales" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/martu_morales.webp?v=20261217e" alt="Martu Morales" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Martu Morales</h3>
@@ -1674,7 +1620,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:18">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/tomas_alvarez.webp" alt="Tomas Alvarez" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/tomas_alvarez.webp?v=20261217e" alt="Tomas Alvarez" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Tomas Alvarez</h3>
@@ -1719,7 +1665,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:8">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/tiago_bergallo.webp" alt="Tiago Bergallo" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/tiago_bergallo.webp?v=20261217e" alt="Tiago Bergallo" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Tiago Bergallo</h3>
@@ -1729,36 +1675,6 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
           <a class="bcard-chip" href="https://www.instagram.com/tiagobergallo/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>140 K</span></a>
           <a class="bcard-chip" href="https://www.tiktok.com/@tiagobergallo?lang=es-419" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>615 K</span></a>
           <a class="bcard-chip" href="https://www.youtube.com/@tiagobergallo" target="_blank" rel="noopener"><svg width="16" height="13" viewBox="4 5 12 10" aria-hidden="true"><use href="#ic-youtube"/></svg><span>789 K</span></a>
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:15">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/giuli_lourdes.webp" alt="Giuli Lourdes" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Giuli Lourdes</h3>
-          <p class="bcard-role">Humor · Lifestyle</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/giulilourdes/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>317 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@giulianalourdes?lang=es-419" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>868 K</span></a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:5">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/giuli_bellicoso.webp" alt="Giuli Bellicoso" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Giuli Bellicoso</h3>
-          <p class="bcard-role">Humor · Sketch</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/giuli.bellicoso/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>252 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@giuli.bellicoso" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>748 K</span></a>
-          
         </div>
       </div>
     </article>
@@ -1779,7 +1695,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:7">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/santi_gallo.webp" alt="Santi Gallo" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/santi_gallo.webp?v=20261217e" alt="Santi Gallo" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Santi Gallo</h3>
@@ -1792,24 +1708,9 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
         </div>
       </div>
     </article>
-    <article class="bcard" style="--i:11">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/eve_vidal.webp" alt="Eve Vidal" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Eve Vidal</h3>
-          <p class="bcard-role">Cocina · Lifestyle</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/evecocinaybienestar/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>388 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@evecocinaybienestar?lang=es-419" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>360 K</span></a>
-          <a class="bcard-chip" href="https://www.youtube.com/@evecocinaybienestar" target="_blank" rel="noopener"><svg width="16" height="13" viewBox="4 5 12 10" aria-hidden="true"><use href="#ic-youtube"/></svg><span>40 K</span></a>
-        </div>
-      </div>
-    </article>
     <article class="bcard" style="--i:9">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/pauli_veltrano.webp" alt="Pauli Veltrano" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/pauli_veltrano.webp?v=20261217e" alt="Pauli Veltrano" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Pauli Veltrano</h3>
@@ -1824,7 +1725,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:12">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/inez.webp" alt="Inez" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/inez.webp?v=20261217e" alt="Inez" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Inez</h3>
@@ -1834,21 +1735,6 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
           <a class="bcard-chip" href="https://www.instagram.com/inezzzzzita/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>126 K</span></a>
           <a class="bcard-chip" href="https://www.tiktok.com/@inezzzzzita" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>464 K</span></a>
           <a class="bcard-chip" href="https://www.youtube.com/@mumyratibel" target="_blank" rel="noopener"><svg width="16" height="13" viewBox="4 5 12 10" aria-hidden="true"><use href="#ic-youtube"/></svg><span>4.8 K</span></a>
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:16">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/mely_francano.webp" alt="Mely Francano" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Mely Francano</h3>
-          <p class="bcard-role">Humor · Sketch</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/melyfrancanoo/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>154 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@melyfrancanoo" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>434 K</span></a>
-          
         </div>
       </div>
     </article>
@@ -1884,7 +1770,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:21">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/lucas_monopoli.webp" alt="Lucas Monopoli" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/lucas_monopoli.webp?v=20261217e" alt="Lucas Monopoli" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Lucas Monopoli</h3>
@@ -1915,7 +1801,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
       </div>
       
       <button class="cat-toggle" aria-expanded="false">
-        <span>7 creadores</span>
+        <span>4 creadores</span>
         <svg width="13" height="8" viewBox="0 0 13 8" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 1L6.5 6.5L12 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -1923,7 +1809,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </div>
     <div class="cat-rail">
       <div class="rail-head">
-        <div class="rail-eyebrow">7 creadores</div>
+        <div class="rail-eyebrow">4 creadores</div>
       </div>
       <div class="rail-viewport">
         <div class="rail-wrap">
@@ -1976,51 +1862,6 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
         </div>
       </div>
     </article>
-    <article class="bcard" style="--i:3">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/giuli_lourdes.webp" alt="Giuli Lourdes" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Giuli Lourdes</h3>
-          <p class="bcard-role">Humor · Lifestyle</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/giulilourdes/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>317 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@giulianalourdes?lang=es-419" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>868 K</span></a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:2">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/giuli_bellicoso.webp" alt="Giuli Bellicoso" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Giuli Bellicoso</h3>
-          <p class="bcard-role">Humor · Sketch</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/giuli.bellicoso/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>252 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@giuli.bellicoso" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>748 K</span></a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:4">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/mely_francano.webp" alt="Mely Francano" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Mely Francano</h3>
-          <p class="bcard-role">Humor · Sketch</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/melyfrancanoo/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>154 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@melyfrancanoo" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>434 K</span></a>
-          
-        </div>
-      </div>
-    </article>
 
     <article class="bcard" style="--i:6">
       <div class="bcard-tilt">
@@ -2055,7 +1896,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
       </div>
       
       <button class="cat-toggle" aria-expanded="false">
-        <span>28 creadores</span>
+        <span>25 creadores</span>
         <svg width="13" height="8" viewBox="0 0 13 8" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 1L6.5 6.5L12 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -2063,7 +1904,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </div>
     <div class="cat-rail">
       <div class="rail-head">
-        <div class="rail-eyebrow">28 creadores</div>
+        <div class="rail-eyebrow">25 creadores</div>
       </div>
       <div class="rail-viewport">
         <div class="rail-wrap">
@@ -2282,7 +2123,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:19">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/tomas_alvarez.webp" alt="Tomas Alvarez" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/tomas_alvarez.webp?v=20261217e" alt="Tomas Alvarez" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Tomas Alvarez</h3>
@@ -2312,7 +2153,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:11">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/tiago_bergallo.webp" alt="Tiago Bergallo" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/tiago_bergallo.webp?v=20261217e" alt="Tiago Bergallo" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Tiago Bergallo</h3>
@@ -2322,36 +2163,6 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
           <a class="bcard-chip" href="https://www.instagram.com/tiagobergallo/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>140 K</span></a>
           <a class="bcard-chip" href="https://www.tiktok.com/@tiagobergallo?lang=es-419" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>615 K</span></a>
           <a class="bcard-chip" href="https://www.youtube.com/@tiagobergallo" target="_blank" rel="noopener"><svg width="16" height="13" viewBox="4 5 12 10" aria-hidden="true"><use href="#ic-youtube"/></svg><span>789 K</span></a>
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:17">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/giuli_lourdes.webp" alt="Giuli Lourdes" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Giuli Lourdes</h3>
-          <p class="bcard-role">Humor · Lifestyle</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/giulilourdes/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>317 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@giulianalourdes?lang=es-419" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>868 K</span></a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:7">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/giuli_bellicoso.webp" alt="Giuli Bellicoso" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Giuli Bellicoso</h3>
-          <p class="bcard-role">Humor · Sketch</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/giuli.bellicoso/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>252 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@giuli.bellicoso" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>748 K</span></a>
-          
         </div>
       </div>
     </article>
@@ -2372,7 +2183,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:10">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/santi_gallo.webp" alt="Santi Gallo" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/santi_gallo.webp?v=20261217e" alt="Santi Gallo" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Santi Gallo</h3>
@@ -2402,7 +2213,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:13">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/inez.webp" alt="Inez" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/inez.webp?v=20261217e" alt="Inez" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Inez</h3>
@@ -2412,21 +2223,6 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
           <a class="bcard-chip" href="https://www.instagram.com/inezzzzzita/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>126 K</span></a>
           <a class="bcard-chip" href="https://www.tiktok.com/@inezzzzzita" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>464 K</span></a>
           <a class="bcard-chip" href="https://www.youtube.com/@mumyratibel" target="_blank" rel="noopener"><svg width="16" height="13" viewBox="4 5 12 10" aria-hidden="true"><use href="#ic-youtube"/></svg><span>4.8 K</span></a>
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:18">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/mely_francano.webp" alt="Mely Francano" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Mely Francano</h3>
-          <p class="bcard-role">Humor · Sketch</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/melyfrancanoo/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>154 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@melyfrancanoo" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>434 K</span></a>
-          
         </div>
       </div>
     </article>
@@ -2462,7 +2258,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:23">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/bruno_rondini.webp" alt="Bruno Rondini" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/bruno_rondini.webp?v=20261217e" alt="Bruno Rondini" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Bruno Rondini</h3>
@@ -2477,7 +2273,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:24">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/facundo_trivisonno.webp" alt="Facundo Trivisonno" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/facundo_trivisonno.webp?v=20261217e" alt="Facundo Trivisonno" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Facundo Trivisonno</h3>
@@ -2710,7 +2506,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
       </div>
       
       <button class="cat-toggle" aria-expanded="false">
-        <span>27 creadores</span>
+        <span>24 creadores</span>
         <svg width="13" height="8" viewBox="0 0 13 8" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 1L6.5 6.5L12 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -2718,7 +2514,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </div>
     <div class="cat-rail">
       <div class="rail-head">
-        <div class="rail-eyebrow">27 creadores</div>
+        <div class="rail-eyebrow">24 creadores</div>
       </div>
       <div class="rail-viewport">
         <div class="rail-wrap">
@@ -2953,7 +2749,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:22">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/tomas_alvarez.webp" alt="Tomas Alvarez" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/tomas_alvarez.webp?v=20261217e" alt="Tomas Alvarez" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Tomas Alvarez</h3>
@@ -2983,7 +2779,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:12">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/tiago_bergallo.webp" alt="Tiago Bergallo" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/tiago_bergallo.webp?v=20261217e" alt="Tiago Bergallo" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Tiago Bergallo</h3>
@@ -2993,36 +2789,6 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
           <a class="bcard-chip" href="https://www.instagram.com/tiagobergallo/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>140 K</span></a>
           <a class="bcard-chip" href="https://www.tiktok.com/@tiagobergallo?lang=es-419" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>615 K</span></a>
           <a class="bcard-chip" href="https://www.youtube.com/@tiagobergallo" target="_blank" rel="noopener"><svg width="16" height="13" viewBox="4 5 12 10" aria-hidden="true"><use href="#ic-youtube"/></svg><span>789 K</span></a>
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:19">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/giuli_lourdes.webp" alt="Giuli Lourdes" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Giuli Lourdes</h3>
-          <p class="bcard-role">Humor · Lifestyle</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/giulilourdes/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>317 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@giulianalourdes?lang=es-419" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>868 K</span></a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:8">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/giuli_bellicoso.webp" alt="Giuli Bellicoso" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Giuli Bellicoso</h3>
-          <p class="bcard-role">Humor · Sketch</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/giuli.bellicoso/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>252 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@giuli.bellicoso" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>748 K</span></a>
-          
         </div>
       </div>
     </article>
@@ -3043,7 +2809,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:11">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/santi_gallo.webp" alt="Santi Gallo" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/santi_gallo.webp?v=20261217e" alt="Santi Gallo" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Santi Gallo</h3>
@@ -3058,7 +2824,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:14">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/inez.webp" alt="Inez" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/inez.webp?v=20261217e" alt="Inez" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Inez</h3>
@@ -3068,21 +2834,6 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
           <a class="bcard-chip" href="https://www.instagram.com/inezzzzzita/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>126 K</span></a>
           <a class="bcard-chip" href="https://www.tiktok.com/@inezzzzzita" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>464 K</span></a>
           <a class="bcard-chip" href="https://www.youtube.com/@mumyratibel" target="_blank" rel="noopener"><svg width="16" height="13" viewBox="4 5 12 10" aria-hidden="true"><use href="#ic-youtube"/></svg><span>4.8 K</span></a>
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:21">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/mely_francano.webp" alt="Mely Francano" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Mely Francano</h3>
-          <p class="bcard-role">Humor · Sketch</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/melyfrancanoo/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>154 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@melyfrancanoo" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>434 K</span></a>
-          
         </div>
       </div>
     </article>
@@ -3103,7 +2854,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:17">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/bruno_rondini.webp" alt="Bruno Rondini" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/bruno_rondini.webp?v=20261217e" alt="Bruno Rondini" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Bruno Rondini</h3>
@@ -3118,7 +2869,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:26">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/facu_garcia.webp" alt="Facu Garcia" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/facu_garcia.webp?v=20261217e" alt="Facu Garcia" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Facu Garcia</h3>
@@ -3198,7 +2949,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:2">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/lucas_monopoli.webp" alt="Lucas Monopoli" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/lucas_monopoli.webp?v=20261217e" alt="Lucas Monopoli" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Lucas Monopoli</h3>
@@ -3229,7 +2980,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
       </div>
       
       <button class="cat-toggle" aria-expanded="false">
-        <span>7 creadores</span>
+        <span>4 creadores</span>
         <svg width="13" height="8" viewBox="0 0 13 8" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 1L6.5 6.5L12 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -3237,7 +2988,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </div>
     <div class="cat-rail">
       <div class="rail-head">
-        <div class="rail-eyebrow">7 creadores</div>
+        <div class="rail-eyebrow">4 creadores</div>
       </div>
       <div class="rail-viewport">
         <div class="rail-wrap">
@@ -3277,7 +3028,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:5">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/martu_morales.webp" alt="Martu Morales" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/martu_morales.webp?v=20261217e" alt="Martu Morales" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Martu Morales</h3>
@@ -3292,7 +3043,7 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
     </article>
     <article class="bcard" style="--i:6">
       <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/tiago_bergallo.webp" alt="Tiago Bergallo" loading="lazy" decoding="async" width="307" height="527">
+        <img class="bcard-photo" src="assets/photos/tiago_bergallo.webp?v=20261217e" alt="Tiago Bergallo" loading="lazy" decoding="async" width="307" height="527">
         <div class="bcard-top-scrim" aria-hidden="true"></div>
         <div class="bcard-top">
           <h3 class="bcard-name">Tiago Bergallo</h3>
@@ -3302,51 +3053,6 @@ html.mz-cerrado .below-hero { height: 0; overflow: clip; visibility: hidden; }
           <a class="bcard-chip" href="https://www.instagram.com/tiagobergallo/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>140 K</span></a>
           <a class="bcard-chip" href="https://www.tiktok.com/@tiagobergallo?lang=es-419" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>615 K</span></a>
           <a class="bcard-chip" href="https://www.youtube.com/@tiagobergallo" target="_blank" rel="noopener"><svg width="16" height="13" viewBox="4 5 12 10" aria-hidden="true"><use href="#ic-youtube"/></svg><span>789 K</span></a>
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:3">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/giuli_lourdes.webp" alt="Giuli Lourdes" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Giuli Lourdes</h3>
-          <p class="bcard-role">Humor · Lifestyle</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/giulilourdes/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>317 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@giulianalourdes?lang=es-419" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>868 K</span></a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:2">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/giuli_bellicoso.webp" alt="Giuli Bellicoso" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Giuli Bellicoso</h3>
-          <p class="bcard-role">Humor · Sketch</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/giuli.bellicoso/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>252 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@giuli.bellicoso" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>748 K</span></a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="bcard" style="--i:4">
-      <div class="bcard-tilt">
-        <img class="bcard-photo" src="assets/photos/mely_francano.webp" alt="Mely Francano" loading="lazy" decoding="async" width="307" height="527">
-        <div class="bcard-top-scrim" aria-hidden="true"></div>
-        <div class="bcard-top">
-          <h3 class="bcard-name">Mely Francano</h3>
-          <p class="bcard-role">Humor · Sketch</p>
-        </div>
-        <div class="bcard-bottom">
-          <a class="bcard-chip" href="https://www.instagram.com/melyfrancanoo/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-instagram"/></svg><span>154 K</span></a>
-          <a class="bcard-chip" href="https://www.tiktok.com/@melyfrancanoo" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="4.5 4.5 11 11" aria-hidden="true"><use href="#ic-tiktok"/></svg><span>434 K</span></a>
-          
         </div>
       </div>
     </article>
@@ -4213,13 +3919,26 @@ document.querySelectorAll('.cat-rail').forEach(catRail => {
 // orden (llegada / alcance) y mezcladas parejo: se ordenan por su posición
 // relativa dentro de su lista, así quedan intercaladas de punta a punta
 // aunque una sea más larga. Cada alta nueva aparece sola.
+// Van en tres tandas: primero quienes tienen foto de estudio (fondo blanco o
+// gris), después quienes tienen una foto sacada de sus redes y recortada
+// sobre el mismo gris (FOTO_DE_REDES) y al final AL_FINAL. Cada tanda se
+// mezcla pareja por su cuenta. Un alta nueva entra en la primera: si su foto
+// no es de estudio, sumarla a FOTO_DE_REDES; si llega una de estudio, sacarla.
+const FOTO_DE_REDES = ['Inez', 'Tomas Alvarez', 'Tiago Bergallo', 'Santi Gallo', 'Lucas Monopoli', 'Facu Garcia', 'Valen Lopez', 'Facundo Trivisonno', 'Bruno Rondini'];
+const AL_FINAL = ['Pauli Veltrano', 'Martu Morales', 'Los Arias Brothers'];
 (() => {
   const grilla = document.getElementById('mzGrilla');
   const leer = (slug) => Array.from(document.querySelectorAll(`#cat-${slug} .bcard`));
-  const listas = [leer('mujeres'), leer('hombres')];
-  const items = listas
-    .flatMap((lista, k) => lista.map((card, i) => ({ card, pos: (i + .5) / lista.length, k })))
-    .sort((a, b) => a.pos - b.pos || a.k - b.k);
+  const tanda = (card) => {
+    const nombre = card.querySelector('.bcard-name')?.textContent.trim();
+    return AL_FINAL.includes(nombre) ? 2 : FOTO_DE_REDES.includes(nombre) ? 1 : 0;
+  };
+  const items = [0, 1, 2].flatMap((t) => {
+    const listas = [leer('mujeres'), leer('hombres')].map((lista) => lista.filter((card) => tanda(card) === t));
+    return listas
+      .flatMap((lista, k) => lista.map((card, i) => ({ card, pos: (i + .5) / lista.length, k })))
+      .sort((a, b) => a.pos - b.pos || a.k - b.k);
+  });
   const frag = document.createDocumentFragment();
   const piezas = items.map(({ card }) => {
     const el = card.cloneNode(true);
