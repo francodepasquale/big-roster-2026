@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe7cb">
+  <title>Bruschimichis × Eukanuba</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Bruschimichis × Eukanuba: dos formatos de contenido donde el Doctor y Pablo son los protagonistas y Eukanuba, parte de su mundo.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/nunito-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bricolage-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261221a">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script type="module" src="app.js?v=20261221a"></script>
+</head>
+<body class="is-cargando sin-barra" data-parada="portada">
+  <h1 class="sr-only">Bruschimichis × Eukanuba: dos formatos de contenido con el Doctor y Pablo, una propuesta de BIG.</h1>
+
+  <div class="fondo" aria-hidden="true"><div class="sol"><div class="sol__rayos"></div><div class="sol__luz"></div></div></div>
+
+  <canvas class="objeto" aria-hidden="true"></canvas>
+  <p class="sr-only" role="status" aria-live="polite" data-carga-texto>Cargando</p>
+
+  <header class="barra">
+    <a class="logo pastilla" href="#tapa" aria-label="BIG · volver al principio" data-tip="Inicio"><img src="assets/img/big-isologo-tinta.svg" alt="" width="98" height="109"></a>
+    <nav class="isla pastilla" aria-label="Capítulos" data-isla></nav>
+    <div class="barra__der"></div>
+  </header>
+
+  <main class="escenario">
+    <section class="capa" data-capa="portada" aria-label="Portada">
+      <div class="ancla" data-ancla="doctor"></div>
+      <button class="sr-only" type="button" data-abrir>Empezar</button>
+    </section>
+
+    <section class="capa" data-capa="tapa" aria-labelledby="t-tapa">
+      <h2 id="t-tapa" class="tapa__marca"><img class="tapa__lockup" src="assets/img/lockup-bruschimichis.svg" alt="Bruschimichis ×" width="470" height="65"><img class="bandera tapa__euk" src="assets/img/eukanuba.png" alt="Eukanuba" width="552" height="117"></h2>
+      <figure class="foto foto--tapa" data-arrastrable>
+        <video data-pablo-video src="assets/video/pablo-doctor.mp4" poster="assets/video/pablo-doctor.jpg" muted loop playsinline preload="auto" aria-label="Pablo Bruschi con el Doctor en brazos" width="540" height="960"></video>
+        <figcaption class="foto__pie">
+          <span class="foto__nombre"><b data-pablo-nombre></b><span data-pablo-rol></span></span>
+          <ul class="redes" data-redes></ul>
+        </figcaption>
+      </figure>
+      <div class="ancla" data-ancla="doctor"></div>
+    </section>
+
+    <section class="capa" data-capa="idea" aria-labelledby="t-idea">
+      <div class="columna idea__columna">
+        <h2 id="t-idea" class="titulo idea__titulo"><span data-idea-titulo></span> <span class="acento" data-idea-remate></span></h2>
+        <p class="panel texto" data-idea-bajada></p>
+      </div>
+      <div class="escritura" data-arrastrable>
+        <p class="escritura__titulo">Escritura de la casa</p>
+        <dl data-escritura></dl>
+        <div class="sello" aria-hidden="true"><span>Aprobado<small>por el Doctor</small></span></div>
+      </div>
+      <div class="ancla" data-ancla="doctor"></div>
+    </section>
+
+    <section class="capa" data-capa="formatos" aria-labelledby="t-formatos">
+      <div class="formatos__cabeza">
+        <div class="panel formatos__texto">
+          <h2 id="t-formatos" class="titulo titulo--m" data-formatos-titulo></h2>
+          <p class="texto" data-formatos-bajada></p>
+        </div>
+        <div class="etapas panel" data-etapas></div>
+      </div>
+      <div class="canales" data-canales></div>
+    </section>
+
+    <section class="capa capa--oscura" data-capa="tv" aria-labelledby="t-tv">
+      <h2 id="t-tv" class="sr-only">Bruschimichis TV</h2>
+      <div class="tele tele--grande">
+        <div class="tele__pantalla">
+          <div class="aire"><svg data-escena="estudio" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="ancla" data-ancla="doctor"></div></div>
+          <p class="prompter" data-tv-texto></p>
+          <div class="zocalos" data-zocalos></div>
+        </div>
+        <span class="tele__ch">CH 1</span>
+      </div>
+    </section>
+
+    <section class="capa capa--oscura" data-capa="secciones" aria-labelledby="t-secciones">
+      <div class="recuadro secciones__recuadro">
+        <div class="recuadro__cabeza"><h2 id="t-secciones" class="recuadro__titulo recuadro__titulo--grande" data-secciones-titulo></h2><img class="recuadro__logo" src="assets/img/titulo-tv.svg" alt="Bruschimichis TV" width="339" height="49"></div>
+        <div class="recuadro__panel"><div class="filas filas--botones" role="tablist" aria-label="Secciones del programa" data-secciones></div></div>
+      </div>
+      <div class="tele secciones__tele">
+        <div class="tele__pantalla" data-aire></div>
+        <span class="tele__ch">CH 1</span>
+        <div class="linea" data-linea="secciones" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      </div>
+    </section>
+
+    <section class="capa capa--oscura" data-capa="ejemplo" aria-labelledby="t-ejemplo">
+      <div class="tele ejemplo__tele">
+        <div class="tele__pantalla" data-episodio>
+          <svg data-escena="cocina" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          <span class="en-vivo"><i></i>En vivo</span>
+          <div class="pip"><svg data-escena="pip" viewBox="0 20 400 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg><span><b>Pablo, desde el estudio</b>«Doctor, le serví hace un rato»</span></div>
+          <div class="urgente"><span class="urgente__rotulo">Último momento</span><p class="urgente__titulo">El plato tiene fondo visible</p><p class="urgente__sub">El Doctor exige explicaciones</p></div>
+          <div class="informa" data-informa>
+            <div><span class="informa__marca"><img src="assets/img/eukanuba.png" alt="Eukanuba" width="552" height="117"><b>informa</b></span><p class="informa__pregunta">¿Cuánto tiene que comer un gato?</p></div>
+            <div class="informa__etapas" data-informa-etapas></div>
+          </div>
+        </div>
+        <span class="tele__ch">CH 1</span>
+        <div class="linea" data-linea="ejemplo" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      </div>
+      <div class="recuadro ejemplo__recuadro">
+        <div class="recuadro__cabeza"><h2 id="t-ejemplo" class="recuadro__titulo recuadro__titulo--grande" data-ejemplo-titulo></h2></div>
+        <div class="recuadro__panel"><ol class="filas" data-ejemplo-pasos></ol></div>
+      </div>
+    </section>
+
+    <section class="capa" data-capa="perros" aria-labelledby="t-perros">
+      <div class="living"><div class="aire"><svg data-escena="living" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg><div class="ancla" data-ancla="doctor"></div></div></div>
+      <div class="panel perros__texto">
+        <img class="perros__logo" src="assets/img/titulo-perros.svg" alt="Como perros y gatos" width="339" height="49">
+        <h2 id="t-perros" class="titulo"><span data-perros-titulo></span> <span class="acento" data-perros-remate></span></h2>
+        <p class="texto" data-perros-bajada></p>
+      </div>
+    </section>
+
+    <section class="capa" data-capa="duelo" aria-labelledby="t-duelo">
+      <div class="duelo__cabeza">
+        <h2 id="t-duelo" class="titulo titulo--m" data-duelo-titulo></h2>
+        <div class="situaciones pastilla" role="tablist" aria-label="Situaciones" data-situaciones></div>
+      </div>
+      <div class="arena" data-arena>
+        <div class="lado lado--pablo"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMax meet" aria-hidden="true" data-lado="pablo"></svg><p class="lado__dice"><b>Pablo</b><span data-dice="pablo"></span></p></div>
+        <div class="lado lado--doc"><svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMax meet" aria-hidden="true" data-lado="doc"></svg><p class="lado__dice"><b>El Doctor</b><span data-dice="doc"></span></p></div>
+        <button class="vs" type="button" role="slider" aria-label="Mover la división entre Pablo y el Doctor" aria-valuemin="15" aria-valuemax="85" aria-valuenow="50" data-vs>VS</button>
+      </div>
+      <div class="dato-euk"><img src="assets/img/eukanuba.png" alt="Eukanuba" width="552" height="117"><p><b data-pregunta></b><span data-duelo-dato></span></p></div>
+    </section>
+
+    <section class="capa capa--lavanda" data-capa="rutina" aria-labelledby="t-rutina">
+      <div class="panel rutina__texto">
+        <h2 id="t-rutina" class="titulo titulo--m" data-rutina-titulo></h2>
+        <p class="texto" data-rutina-bajada></p>
+      </div>
+      <div class="celus" data-celus></div>
+    </section>
+
+    <section class="capa capa--azul" data-capa="porque" aria-labelledby="t-porque">
+      <img class="bandera porque__euk" src="assets/img/eukanuba.png" alt="Eukanuba" width="552" height="117">
+      <h2 id="t-porque" class="titulo porque__titulo"><span data-porque-titulo></span> <span class="acento" data-porque-remate></span></h2>
+      <svg class="huellas" data-escena="huellas" viewBox="0 0 1600 260" preserveAspectRatio="xMinYMid meet" aria-hidden="true"></svg>
+      <p class="panel panel--azul porque__lema" data-porque-lema></p>
+      <div class="ancla" data-ancla="doctor"></div>
+    </section>
+
+    <section class="capa" data-capa="cierre" aria-labelledby="t-cierre">
+      <div class="recuadro cierre__recuadro">
+        <div class="recuadro__cabeza"><h2 id="t-cierre" class="recuadro__titulo recuadro__titulo--grande" data-cierre-titulo></h2></div>
+        <div class="recuadro__panel"><ol class="filas" data-pasos></ol></div>
+        <div class="recuadro__pie">
+          <img class="cierre__lockup" src="assets/img/lockup.svg" alt="Bruschimichis × Eukanuba" width="772" height="65">
+          <a class="boton-pill" data-mail><span data-cierre-boton></span><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+      <div class="ancla" data-ancla="doctor"></div>
+    </section>
+  </main>
+
+  <nav class="mando pastilla" aria-label="Navegación">
+    <button class="redondo" type="button" data-mando="atras" aria-label="Anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
+    <button class="redondo mando__sig" type="button" data-mando="adelante" aria-label="Siguiente" data-tip="Siguiente"><svg class="mando__icono" aria-hidden="true"><use href="#i-idea"/></svg><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
+  </nav>
+  <div class="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>
