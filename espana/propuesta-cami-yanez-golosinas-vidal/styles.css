@@ -1,0 +1,429 @@
+/* BIG — Cami Yañez × Vidal
+   Una página plana con la estética de Vidal (su azul, el blanco y los colores de la fresa; el recurso gráfico es la onda
+   del contorno de su logo), la fresa en 3D que la recorre (un lienzo transparente fijo) y, encima, la interfaz en vidrio claro con el
+   «recuadro deck design». El 3D es solo el objeto: nunca una escena entera.
+   Reglas (las del plugin de diseño de BIG):
+   - Ningún texto de lectura suelto sobre el fondo: todo bloque, título incluido, va en un recuadro.
+   - Si un ícono lo dice, no va la palabra (el nombre queda en el tooltip, data-tip="título|bajada", y en el texto accesible).
+   - Sin chips, etiquetas o eyebrows, cursivas, serif, kerning negativo, numeración de secciones, divisores ni bordes.
+   - Sin instrucciones en pantalla: la interacción se entiende por el hover y por el botón de adelante que late.
+   - Archivo para títulos; Inter para datos; cifras en Inter 600 con números tabulares. Un solo acento (lima).
+   - Mayúsculas solo en títulos cortos y grandes; los títulos largos, en minúscula para leer. */
+
+@font-face { font-family: 'Archivo'; src: url('assets/fonts/archivo-var.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('assets/fonts/inter-variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+:root {
+  /* la marca (app.js los pisa con MARCA.estetica de datos.js) */
+  --m-fondo: #fbeee8;
+  --m-primario: #ff4f8b;
+  --m-secundario: #2b2d6e;
+  --m-suave: #ffd3e0;
+  --acento: #ffe66d;       /* el único acento: el botón de adelante y el capítulo actual */
+  /* los colores de los dedos de Vidal (las formas de la información) y la uña */
+  --rosa: #ff6aa6; --amarillo: #ffd63a; --naranja: #ffab3d; --lima: #86cf52; --una: #e2382f;
+  --tinta: var(--m-secundario);
+  --tinta-suave: color-mix(in srgb, var(--m-secundario) 62%, #ffffff);
+  --cobalto: var(--m-secundario);
+  --verde: #18a87b;
+  --ambar: #e3a11b;        /* solo para lo estimado o lo que falta */
+  --panel: rgba(255, 255, 255, .94);
+  --m: clamp(16px, 3.2vw, 48px);
+  --arriba: 78px;
+  --abajo: 84px;
+  --lado: min(470px, 38vw);
+  --libre: calc(100vw - var(--lado) - var(--m) * 2); /* el ancho libre a la izquierda del recuadro */
+  --titulo: 'Archivo', 'Arial', sans-serif;
+  --datos: 'Inter', 'Arial', sans-serif;
+  --resorte: cubic-bezier(.2, .8, .2, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+html { background: var(--m-fondo); color: var(--tinta); }
+body {
+  margin: 0; overflow: hidden; overscroll-behavior: none; background: var(--m-fondo);
+  font-family: var(--datos); font-size: 16px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  touch-action: none;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sr-only:focus-visible { width: auto; height: auto; clip: auto; margin: 0; left: 50%; bottom: 40px; transform: translateX(-50%); padding: 12px 18px; border-radius: 999px; background: #fff; z-index: 40; }
+svg use { pointer-events: none; }
+.i { width: 20px; height: 20px; stroke-width: 1.7; flex: none; }
+
+/* ── los fondos: planos, uno por parada, con la paleta y el recurso de la marca ── */
+.fondos { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+.fondo { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s .9s; }
+.fondo.is-vivo { opacity: 1; visibility: visible; transition: opacity .9s ease, visibility 0s; }
+.forma { position: absolute; display: block; border-radius: 50%; transition: transform 1.4s var(--resorte); }
+.fondo:not(.is-vivo) .forma { transform: scale(.82); }
+/* la onda de Vidal: el contorno de su logo, como forma plana llena o en trazo */
+.onda { position: absolute; display: block; overflow: visible; transition: transform 1.4s var(--resorte); }
+.fondo:not(.is-vivo) .onda { transform: scale(.86) rotate(-3deg); }
+.onda path { fill: var(--m-suave); }
+.onda--halo { width: min(130vh, 150vw); left: 50%; top: 50%; margin: calc(min(130vh, 150vw) * -.3) 0 0 calc(min(130vh, 150vw) / -2); }
+.onda--halo path { fill: none; stroke: #fff; stroke-width: 7; opacity: .55; }
+.fondo--hablamos .onda--halo, .fondo--idea .onda--halo { width: min(110vh, 62vw); left: calc(var(--m) + var(--libre) / 2); margin: calc(min(110vh, 62vw) * -.3) 0 0 calc(min(110vh, 62vw) / -2); }
+.onda--idea { width: min(62vw, 900px); left: -6vw; bottom: -14vh; }
+.onda--look { width: min(60vw, 860px); left: -4vw; top: 16vh; transform: rotate(-5deg); }
+.onda--ref { width: min(56vw, 800px); left: calc(var(--libre) * .08); top: 8vh; transform: rotate(5deg); }
+.onda--piezas { width: min(64vw, 900px); left: -8vw; top: -12vh; }
+
+.onda--cami { width: min(50vw, 720px); left: calc(var(--libre) * .1); bottom: -8vh; transform: rotate(-4deg); }
+.fondo--portada, .fondo--idea, .fondo--hablamos { background: var(--m-primario); }
+.fondo--look { background: #ff86b4; }
+.fondo--referencias { background: #ffcf3a; }
+.fondo--piezas { background: #36c0bb; }
+.fondo--cami { background: #ff9a45; }
+/* sobre los fondos de color, la onda de Vidal va en trazo blanco */
+.fondo--look .onda path, .fondo--referencias .onda path, .fondo--piezas .onda path, .fondo--cami .onda path { fill: none; stroke: #fff; stroke-width: 7; opacity: .55; }
+/* las ondas alternan el rosa y el verde de la fresa */
+
+/* las gotas de la portada: formas de la marca que flotan y se corren del puntero */
+.gotas { position: absolute; inset: 0; }
+.gota { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform; }
+/* la revelación: el color de la primera parada que se abre en círculo desde el objeto */
+.revela { position: fixed; inset: 0; z-index: 1; background: var(--m-fondo); clip-path: circle(0 at 50% 50%); pointer-events: none; visibility: hidden; }
+.objeto { position: fixed; inset: 0; z-index: 4; width: 100%; height: 100%; display: block; pointer-events: none; transition: opacity .8s ease; }
+.is-cargando .objeto { opacity: 0; }
+.sin-webgl .objeto { display: none; }
+.estallido { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+.estallido i { position: absolute; left: 0; top: 0; border-radius: 50%; }
+
+/* ── la carga: la silueta del objeto que se llena ── */
+.carga { position: fixed; left: 50%; top: 50%; z-index: 10; height: 36vh; aspect-ratio: 100 / 130; transform: translate(-50%, -50%); transition: opacity .6s ease; pointer-events: none; }
+.carga svg { width: 100%; height: 100%; }
+.carga__fondo { fill: rgba(255, 255, 255, .22); }
+.carga__nivel { fill: #fff; transition: transform .4s ease; }
+body:not(.is-cargando) .carga { opacity: 0; }
+
+/* las anclas: dónde va la fresa en cada parada (invisibles; app.js lee su lugar). La fresa es 3:4 */
+.ancla { position: absolute; pointer-events: none; aspect-ratio: 3 / 4; height: var(--h, 40vh); top: calc(50% - var(--h, 40vh) / 2 + var(--dy, 0vh)); left: calc(var(--cx, 50vw) - var(--h, 40vh) * 3 / 8); }
+.capa[data-capa="portada"] .ancla { --h: 48vh; --cx: 50vw; }
+.capa:not([data-capa="portada"]) .ancla { --cx: calc(var(--m) + var(--libre) / 2); }
+.capa[data-capa="idea"] .ancla { --h: 56vh; --dy: 3vh; }
+.capa[data-capa="look"] .ancla { --h: 52vh; --dy: 3vh; }
+.capa[data-capa="referencias"] .ancla { --h: 20vh; --dy: 22vh; --cx: calc(var(--m) + var(--libre) / 2 + min(16vw, 220px)); }
+.capa[data-capa="piezas"] .ancla { --h: 50vh; --dy: 4vh; }
+.capa[data-capa="cami"] .ancla { --h: 22vh; --dy: 22vh; --cx: calc(var(--m) + var(--libre) / 2 + min(23vw, 330px)); }
+.capa[data-capa="hablamos"] .ancla { --h: 50vh; --dy: 2vh; }
+
+/* ── la tarjeta con la foto de Cami: la foto completa, nunca recortada sin fondo ── */
+.tarjeta-foto { position: absolute; margin: 0; height: min(70vh, 640px); aspect-ratio: 577 / 727; left: calc(var(--m) + var(--libre) / 2 - min(70vh, 640px) * 577 / 727 / 2 - min(4vw, 56px)); top: calc(50% - min(70vh, 640px) / 2 + 3vh); padding: 12px 12px 12px; border-radius: 28px; background: #fff; box-shadow: 0 40px 70px -30px rgba(23, 59, 103, .5); transform: rotate(-3deg); }
+.tarjeta-foto img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; }
+
+/* ── el teléfono de las piezas (HTML): un solo vertical que las pasa en el mismo lugar ── */
+.telefono { position: absolute; z-index: 1; height: min(72vh, 680px); aspect-ratio: 9 / 19; left: calc(var(--m) + var(--libre) / 2 - min(72vh, 680px) * 9 / 19 / 2 - min(4vw, 60px)); top: calc(50% - min(72vh, 680px) / 2 + 3vh); pointer-events: auto; padding: 10px; border-radius: 46px; background: #121326; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .08), 0 40px 70px -30px rgba(20, 10, 40, .55); transform: rotate(-4deg); }
+.telefono__pantalla { position: relative; width: 100%; height: 100%; border-radius: 37px; overflow: hidden; background: linear-gradient(160deg, var(--t1, #ff4f8b), var(--t2, #3d63ff)); transition: background .6s; }
+.telefono__avance { position: absolute; left: 14px; right: 14px; top: 16px; display: flex; gap: 4px; z-index: 2; }
+.telefono__avance i { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .35); overflow: hidden; }
+.telefono__avance i b { display: block; height: 100%; width: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
+.telefono__formas i { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .22); animation: deriva 9s ease-in-out infinite alternate; }
+.telefono__formas i:nth-child(1) { width: 70%; aspect-ratio: 1; left: -18%; top: 8%; }
+.telefono__formas i:nth-child(2) { width: 46%; aspect-ratio: 1; right: -10%; top: 52%; background: rgba(10, 10, 30, .18); animation-duration: 7s; }
+.telefono__formas i:nth-child(3) { width: 30%; aspect-ratio: 1; left: 20%; bottom: -6%; animation-duration: 11s; }
+@keyframes deriva { to { transform: translate(14%, -10%) scale(1.08); } }
+.telefono__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #121326; }
+.telefono__audio { position: absolute; right: 12px; top: 30px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--tinta); opacity: .75; transition: opacity .25s, background .25s; }
+.telefono__audio.is-activo { opacity: 1; background: var(--acento); }
+.telefono__audio .i { width: 17px; height: 17px; }
+.telefono__cara { z-index: 2; text-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
+.telefono__icono { position: absolute; left: 50%; top: 46%; width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .2); color: #fff; }
+.telefono__icono svg { width: 52%; height: 52%; stroke-width: 1.6; }
+.telefono__cara { position: absolute; left: 16px; bottom: 18px; display: flex; align-items: center; gap: 8px; color: #fff; font-size: 13px; font-weight: 600; }
+.telefono__cara .cara { --t: 32px; padding: 2px; }
+
+/* ── vidrio claro (barra, botones redondos, píldoras) ── */
+.vidrio {
+  background: rgba(255, 255, 255, .5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 0 0 1px rgba(255, 255, 255, .4), 0 10px 26px -14px rgba(10, 16, 60, .5);
+}
+
+/* ── la barra: la B, la isla con los íconos de los capítulos y el sonido. Se esconde en la portada ── */
+.barra {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 8; height: var(--arriba);
+  padding: 0 var(--m); padding-top: env(safe-area-inset-top);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+  pointer-events: none; transition: opacity .6s ease, transform .6s var(--resorte), visibility 0s;
+}
+.barra > * { pointer-events: auto; }
+.sin-barra .barra { opacity: 0; transform: translateY(-14px); visibility: hidden; transition: opacity .6s ease, transform .6s var(--resorte), visibility 0s .6s; }
+.logo { justify-self: start; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; transition: transform .3s var(--resorte); }
+.logo:hover { transform: scale(1.06); }
+.logo img { width: 19px; height: auto; }
+.isla { justify-self: center; display: inline-flex; align-items: center; gap: 3px; height: 50px; padding: 5px; border-radius: 999px; }
+.isla__cap { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--tinta-suave); transition: background .35s, color .35s, transform .35s var(--resorte); }
+.isla__cap .i { width: 19px; height: 19px; }
+.isla__cap:hover { color: var(--tinta); background: rgba(255, 255, 255, .6); }
+.isla__cap.is-actual { background: var(--acento); color: var(--tinta); transform: scale(1.04); box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--acento) 60%, #000); }
+.barra__der { justify-self: end; display: inline-flex; align-items: center; gap: 8px; }
+/* el botón «Descargar en PDF»: mientras se arma, un aro se completa con el avance (--pdf, de 0 a 1) */
+.pdf { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; position: relative; color: var(--tinta); transition: transform .3s var(--resorte); }
+.pdf:hover { transform: scale(1.06); }
+.pdf .i { width: 19px; height: 19px; }
+.pdf[aria-busy="true"] { cursor: progress; }
+.pdf[aria-busy="true"] .i { animation: pdf-baja 1s ease-in-out infinite; }
+.pdf[aria-busy="true"]::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: conic-gradient(var(--tinta) calc(var(--pdf, 0) * 360deg), transparent 0); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); }
+@keyframes pdf-baja { 0%, 100% { transform: translateY(-1.5px); } 50% { transform: translateY(1.5px); } }
+/* el deck dentro del marco del PDF: sin barra, mando, tooltips ni carga, y con los resúmenes (resumenPdf en app.js) */
+.is-pdf .barra, .is-pdf .mando, .is-pdf .tip, .is-pdf .carga { display: none !important; }
+.is-pdf [data-caras] { display: none; }
+.is-pdf .recuadro__panel:has([data-caras]) { display: none; }
+.filas--resumen .fila { grid-template-columns: 40px minmax(0, 1fr) auto; padding: 6px 2px; }
+.filas--resumen .cara { --t: 40px; padding: 2.5px; }
+.filas--resumen .red { display: inline-flex; align-items: center; gap: 4px; }
+.sonido { justify-self: end; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; position: relative; }
+.ondas { display: inline-flex; align-items: center; gap: 2.5px; height: 15px; }
+.ondas i { display: block; width: 2.5px; height: 100%; border-radius: 2px; background: var(--tinta); animation: onda 1.1s ease-in-out infinite; }
+.ondas i:nth-child(2) { animation-delay: -.35s; } .ondas i:nth-child(3) { animation-delay: -.7s; } .ondas i:nth-child(4) { animation-delay: -.2s; }
+@keyframes onda { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+.sin-sonido .ondas i, .sonido-bloqueado .ondas i { animation: none; transform: scaleY(.28); }
+.sonido-bloqueado .sonido::after { content: ''; position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--acento-hondo); }
+
+/* ── las capas: una por parada (app.js muestra la de la parada) ── */
+.escenario { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+.capa { position: absolute; inset: 0; visibility: hidden; opacity: 0; }
+.capa.is-viva :where(a, button, [data-scroll-libre]) { pointer-events: auto; }
+
+/* ═══ recuadro deck design ═══════════════════════════════════════════════════
+   Todo recuadro con información son cuadros dentro de cuadros:
+   .recuadro (marco de vidrio claro, poca opacidad) > .recuadro__cabeza (título a la izquierda, dato chico a la derecha)
+   + .recuadro__panel (blanco casi opaco, con .filas: ícono en cuadradito de color suave, título y bajada, dato)
+   + .recuadro__pie (solo el botón oscuro en píldora con flecha, a la derecha; sin estado con punto de color).
+   Nunca una etiqueta sobre el título. Los íconos van solo si informan. */
+.recuadro {
+  position: absolute; padding: 8px; border-radius: 30px;
+  background: rgba(255, 255, 255, .34);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 0 0 1px rgba(255, 255, 255, .4), 0 1px 2px rgba(10, 16, 60, .06), 0 30px 70px -30px rgba(6, 10, 50, .6);
+  display: flex; flex-direction: column;
+}
+.recuadro__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 12px 11px 16px; flex: none; }
+.recuadro__titulo { font-family: var(--titulo); font-weight: 800; font-size: 19px; line-height: 1.15; color: var(--tinta); }
+.recuadro__titulo--grande { font-size: clamp(22px, 1.9vw, 30px); }
+.recuadro__titulo--enorme { font-size: clamp(34px, 3.4vw, 54px); line-height: 1.02; }
+.recuadro__dato { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--tinta-suave); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.recuadro__dato .i { width: 17px; height: 17px; }
+.recuadro__panel { position: relative; background: var(--panel); border-radius: 22px; padding: 12px 14px; box-shadow: 0 1px 2px rgba(10, 16, 60, .06), 0 8px 18px -12px rgba(10, 16, 60, .25); min-height: 0; }
+.recuadro__panel + .recuadro__panel { margin-top: 8px; }
+.recuadro__pie { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-height: 58px; padding: 10px 6px 4px 14px; flex: none; }
+.boton-pill { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 20px; border-radius: 999px; background: var(--tinta); color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; transition: transform .25s var(--resorte), background .25s; flex: none; cursor: pointer; }
+.boton-pill svg { width: 16px; height: 16px; stroke-width: 2; }
+.boton-pill:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--tinta) 85%, #fff); }
+.redondo { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; flex: none; transition: transform .25s var(--resorte), background .25s; }
+.redondo svg { width: 18px; height: 18px; stroke-width: 1.9; }
+.redondo:hover { transform: scale(1.06); background: rgba(255, 255, 255, .82); }
+.redondo:disabled { opacity: .3; pointer-events: none; }
+.filas { display: grid; }
+.fila { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 2px; width: 100%; }
+button.fila { border-radius: 14px; padding: 8px 8px; transition: background .25s; }
+button.fila:hover { background: rgba(14, 22, 48, .04); }
+button.fila[aria-selected="true"] { background: color-mix(in srgb, var(--acento) 38%, #fff); }
+.fila__titulo { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--tinta); }
+.fila__bajada { display: block; margin-top: 1px; font-size: 13px; line-height: 1.38; color: var(--tinta-suave); }
+.fila__dato { font-size: 14px; font-weight: 600; color: var(--tinta); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.fila__dato .i { width: 16px; height: 16px; color: var(--tinta-suave); }
+.icono-caja { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: color-mix(in srgb, var(--c, var(--cobalto)) 13%, #fff); color: var(--c, var(--cobalto)); flex: none; }
+.icono-caja .i { width: 19px; height: 19px; }
+
+/* ── las caras: círculos con aro (nunca nombres sueltos ni chips) ── */
+.caras { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cara { --t: 52px; position: relative; display: grid; place-items: center; width: var(--t); height: var(--t); border-radius: 50%; padding: 3px; background: conic-gradient(var(--c) 0 100%); flex: none; transition: transform .35s var(--resorte), box-shadow .35s; }
+.cara > span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(120% 120% at 30% 20%, color-mix(in srgb, var(--c) 30%, #fff), color-mix(in srgb, var(--c) 72%, #0e1630)); box-shadow: 0 0 0 2px #fff; color: #fff; font-family: var(--titulo); font-weight: 800; font-size: calc(var(--t) * .3); overflow: hidden; }
+.cara img { width: 100%; height: 100%; object-fit: cover; }
+button.cara:hover { transform: translateY(-2px) scale(1.04); }
+.cara[aria-selected="true"] { transform: scale(1.1); box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--c) 80%, #000); }
+.caras--elegir { justify-content: space-between; padding: 2px; }
+.caras--apiladas { flex-wrap: nowrap; gap: 0; }
+.caras--apiladas .cara { --t: 30px; padding: 2px; margin-left: -7px; }
+.caras--apiladas .cara:first-child { margin-left: 0; }
+
+/* el perfil del creador elegido */
+.perfil__cabeza { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 2px 8px; }
+.perfil__nombre { font-family: var(--titulo); font-weight: 800; font-size: 22px; line-height: 1.1; }
+.perfil__usuario { font-size: 13.5px; color: var(--tinta-suave); font-weight: 500; }
+.ideal { display: inline-flex; gap: 5px; }
+.ideal span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--c); }
+.ideal .i { width: 16px; height: 16px; }
+
+/* extras de este deck */
+.marca-vidal { width: 84px; height: auto; flex: none; margin-right: auto; }
+.cifra { font-variant-numeric: tabular-nums; font-size: 19px; }
+.perfil__cabeza { justify-content: flex-start; }
+.perfil__quien { display: flex; flex-direction: column; flex: 1; }
+.perfil__cabeza .recuadro__dato { margin-left: auto; }
+.miniatura { width: 36px; height: 48px; border-radius: 9px; overflow: hidden; background: #121326; }
+.miniatura img { width: 100%; height: 100%; object-fit: cover; }
+.recuadro__panel--nota { padding: 10px 14px; background: color-mix(in srgb, var(--acento) 22%, #fff); }
+.nota { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: var(--tinta); }
+a.icono-caja { transition: transform .25s var(--resorte); }
+a.icono-caja:hover { transform: scale(1.08); }
+.fila .cara { --t: 36px; padding: 2.5px; }
+
+/* los números: la cifra grande, tabular, y una barra fina */
+.numero { font-size: clamp(26px, 2.4vw, 34px); font-weight: 600; letter-spacing: 0; font-variant-numeric: tabular-nums; line-height: 1; }
+.barrita { grid-column: 2 / 4; height: 6px; border-radius: 99px; background: rgba(14, 22, 48, .07); overflow: hidden; margin-top: -2px; }
+.barrita i { display: block; height: 100%; width: 100%; border-radius: inherit; background: var(--c, var(--cobalto)); transform-origin: left; transform: scaleX(0); }
+.estimado { color: var(--ambar); margin-right: 2px; }
+
+/* ═══ los dedos: la información suelta, en formas de golosina ═══════════════════════════════════════════════
+   Un dedo de goma con azúcar, acostado: la uña roja a la izquierda lleva el ícono (o una cara, o una miniatura),
+   el texto en el cuerpo y el dato al final. El color sale de --d; --r lo gira y --x lo corre, para que queden
+   sueltos como golosinas. Sin recuadros, pero el texto siempre va sobre una forma: nunca suelto sobre el fondo. */
+.zona { position: absolute; right: var(--m); top: calc(var(--arriba) + 8px); bottom: calc(var(--abajo) - 40px); margin: auto 0; height: max-content; width: min(580px, 46vw); max-height: calc(100vh - var(--arriba) - var(--abajo) + 32px); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 40px 10px 6px; overflow: visible; }
+.zona--cierre { width: min(600px, 48vw); }
+.dedos { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.dedo {
+  --d: var(--rosa);
+  position: relative; display: inline-flex; align-items: center; gap: 14px; max-width: 100%;
+  min-height: 66px; padding: 8px 30px 8px 8px; border-radius: 999px; margin-left: var(--x, 0);
+  transform: rotate(var(--r, 0deg));
+  color: var(--tinta); text-align: left;
+  background-color: var(--d);
+  /* el azúcar: granos blancos finos en dos capas */
+  background-image: radial-gradient(circle at 30% 40%, rgba(255, 255, 255, .55) 0 .9px, transparent 1.4px), radial-gradient(circle at 70% 75%, rgba(255, 255, 255, .38) 0 .8px, transparent 1.3px);
+  background-size: 6px 6px, 9px 8px;
+  box-shadow: inset 0 4px 7px rgba(255, 255, 255, .5), inset 0 -6px 12px rgba(80, 10, 30, .14), 0 16px 26px -16px rgba(75, 18, 41, .55);
+  transition: transform .35s var(--resorte), box-shadow .35s;
+}
+/* los pliegues del nudillo, cerca del final del dedo */
+.dedo::after { content: ''; position: absolute; right: 13px; top: 30%; bottom: 30%; width: 9px; border-left: 2px solid rgba(255, 255, 255, .45); border-right: 2px solid rgba(255, 255, 255, .3); border-radius: 50%; pointer-events: none; }
+.dedo__una {
+  flex: none; display: grid; place-items: center; width: 54px; height: 50px; border-radius: 48% 52% 50% 50% / 50%; color: #fff; overflow: hidden;
+  background-color: var(--una);
+  background-image: radial-gradient(circle at 40% 30%, rgba(255, 255, 255, .5) 0 .9px, transparent 1.4px);
+  background-size: 5px 5px;
+  box-shadow: inset 0 3px 5px rgba(255, 255, 255, .35), inset 0 -4px 8px rgba(80, 0, 0, .25);
+}
+.dedo__una .i { width: 22px; height: 22px; stroke-width: 2; }
+.dedo__una a { display: grid; place-items: center; width: 100%; height: 100%; color: inherit; }
+.dedo__una img { width: 100%; height: 100%; object-fit: cover; }
+.dedo__texto { display: flex; flex-direction: column; min-width: min(240px, 50vw); padding-right: 8px; }
+.dedo--titulo .dedo__texto { min-width: 0; }
+.una-doble { display: flex; gap: 3px; }
+.una-doble .i { width: 17px !important; height: 17px !important; }
+.dedo__dato > span { display: inline-flex; align-items: center; gap: 3px; }
+.dedo__titulo { font-size: 16px; font-weight: 700; line-height: 1.2; }
+.dedo__bajada { font-size: 13.5px; line-height: 1.35; opacity: .82; font-weight: 500; }
+.dedo__dato { margin-left: auto; padding-right: 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dedo__dato .i { width: 17px; height: 17px; }
+.dedo .cifra { font-size: 21px; }
+/* el título: un dedo grande */
+.dedo--titulo { min-height: 84px; padding-right: 38px; margin-bottom: 4px; }
+.dedo--titulo .dedo__una { width: 66px; height: 62px; }
+.dedo--titulo .dedo__texto { font-family: var(--titulo); font-weight: 800; font-size: clamp(24px, 2.3vw, 36px); line-height: 1.04; }
+.dedo--enorme .dedo__texto { font-size: clamp(36px, 3.6vw, 58px); }
+.dedo--enorme { padding-right: 52px; }
+/* la uña con cara: la foto completa dentro del círculo */
+.dedo--cara .dedo__una { background: none; box-shadow: none; overflow: visible; }
+.dedo--cara .cara { --t: 50px; padding: 2.5px; background: var(--una); }
+.dedo--miniatura .dedo__una { border-radius: 40%; }
+button.dedo { cursor: pointer; }
+button.dedo:hover { transform: rotate(0deg) scale(1.03); }
+button.dedo[aria-selected="true"] { box-shadow: inset 0 4px 7px rgba(255, 255, 255, .5), inset 0 -6px 12px rgba(80, 10, 30, .14), 0 0 0 3px #fff, 0 16px 26px -16px rgba(75, 18, 41, .55); }
+.dedo--nota .dedo__titulo { font-size: 14px; font-weight: 600; }
+.dedo--nota::after { display: none; }
+.dedo--logo { min-height: 54px; padding: 6px 18px; background-color: #fff; }
+.dedo--logo::after { display: none; }
+.dedo--logo img { width: 84px; height: auto; }
+.zona__pie { display: flex; align-items: center; justify-content: flex-end; gap: 14px; width: 100%; margin-top: 4px; }
+.zona__pie:has(.dedo--logo) { justify-content: space-between; }
+
+/* los fondos verdes: fresas de gominola por todos lados, flotando apenas */
+.gomitas { position: absolute; inset: -4%; }
+.gomitas img { position: absolute; height: auto; transform: translate(-50%, -50%) rotate(var(--r)); filter: drop-shadow(0 10px 10px rgba(30, 70, 20, .28)); animation: gomita 6s ease-in-out var(--f) infinite alternate; }
+@keyframes gomita { to { transform: translate(-50%, calc(-50% - 10px)) rotate(calc(var(--r) + 6deg)); } }
+
+/* ── el árbol de gominola (la parada de la idea): el arbolito de Vidal con bolitas de colores (foto del mismo 3D)
+   y una guirnalda por punto de la idea, cruzándolo ── */
+.arbol { position: relative; width: min(440px, 34vw, 52vh); aspect-ratio: 593 / 720; margin: 10px auto 0; flex: none; }
+.arbol__img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 22px 22px rgba(20, 60, 20, .4)); }
+.guirnalda { position: absolute; left: 50%; display: flex; align-items: center; gap: 10px; width: max-content; max-width: 112%; padding: 7px 18px 7px 7px; border-radius: 999px; background: rgba(255, 255, 255, .95); color: var(--tinta); box-shadow: 0 12px 22px -12px rgba(40, 10, 20, .6); transform: translateX(-50%) rotate(var(--r)); }
+.guirnalda b { display: block; font-size: 14.5px; line-height: 1.2; }
+.guirnalda small { display: block; font-size: 12.5px; line-height: 1.3; opacity: .78; }
+.guirnalda__icono { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--una); color: #fff; }
+.guirnalda__icono .i { width: 18px; height: 18px; stroke-width: 2; }
+.guirnalda--1 { top: 25%; --r: -4deg; }
+.guirnalda--2 { top: 49%; --r: 3deg; }
+.guirnalda--3 { top: 72%; --r: -2.5deg; }
+.dedos--sin-arbol { display: none; }
+
+/* ═══ dónde van los recuadros: a un costado (escritorio) o abajo (teléfono) ═══ */
+/* centrado en alto sin transform (GSAP anima el transform de la entrada) */
+.lado { right: var(--m); top: calc(var(--arriba) + 8px); bottom: calc(var(--abajo) - 40px); margin: auto 0; height: max-content; width: var(--lado); max-height: calc(100vh - var(--arriba) - var(--abajo) + 32px); }
+.lado--cierre { --lado: min(520px, 42vw); }
+.lado [data-scroll-libre] { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.lado [data-scroll-libre]::-webkit-scrollbar { display: none; }
+
+/* ── el mando y el tooltip ── */
+.mando { position: fixed; bottom: max(18px, 2.6vh); left: calc(var(--m) + var(--libre) / 2); z-index: 6; display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; transition: opacity .5s, transform .6s var(--resorte); }
+.mando.is-visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.mando .redondo { width: 40px; height: 40px; color: var(--tinta); }
+.mando__sig { width: auto !important; padding: 0 10px 0 12px; gap: 4px; border-radius: 999px !important; display: inline-flex !important; background: var(--acento); }
+.mando__sig:hover { background: var(--acento) !important; }
+.mando__sig.late { animation: late 1.8s ease-in-out infinite; }
+@keyframes late { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--acento) 70%, transparent); } 50% { box-shadow: 0 0 0 10px transparent; } }
+.tip { position: fixed; left: 0; top: 0; z-index: 30; padding: 6px 10px; border-radius: 9px; background: rgba(14, 22, 48, .92); color: #fff; font-size: 12.5px; font-weight: 600; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, -100%) translateY(-6px); transition: opacity .15s; }
+.tip.is-visible { opacity: 1; }
+.tip small { display: block; font-weight: 500; opacity: .75; }
+
+/* ═══ teléfono y pantallas angostas: el recuadro abajo, el 3D arriba ═══ */
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  :root { --arriba: 64px; --abajo: 74px; --m: 12px; --lado: calc(100vw - 24px); }
+  .barra { gap: 6px; }
+  .logo, .sonido, .pdf { width: 42px; height: 42px; }
+  .barra__der { gap: 6px; }
+  .isla { height: 46px; gap: 1px; }
+  .isla__cap { width: 36px; height: 36px; }
+  .zona, .zona--cierre { left: 12px; right: 12px; top: auto; bottom: calc(var(--abajo) + 4px); margin: 0; width: auto; max-height: 57vh; overflow-y: auto; padding: 10px 14px 8px 4px; gap: 8px; }
+  .dedo { min-height: 54px; gap: 10px; padding: 6px 24px 6px 6px; margin-left: calc(var(--x, 0px) / 3); max-width: calc(100% - var(--x, 0px) / 3 - 4px); }
+  .dedo__texto { min-width: 0; }
+  .arbol { display: none; }
+  .dedos--sin-arbol { display: flex; }
+  .dedo__dato { font-size: 13px; padding-right: 2px; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .dedo .cifra { white-space: nowrap; }
+  .dedo__una { width: 44px; height: 41px; }
+  .dedo__titulo { font-size: 14.5px; }
+  .dedo__bajada { font-size: 12.5px; }
+  .dedo--titulo { min-height: 64px; }
+  .dedo--titulo .dedo__una { width: 50px; height: 47px; }
+  .dedo--titulo .dedo__texto { font-size: 22px; }
+  .dedo--enorme .dedo__texto { font-size: 32px; }
+  .dedo--cara .cara { --t: 42px; }
+  .dedo .cifra { font-size: 18px; }
+  
+  .lado, .lado--cierre { --lado: calc(100vw - 24px); left: 12px; right: 12px; top: auto; bottom: calc(var(--abajo) + 4px); margin: 0; width: auto; max-height: 56vh; }
+  .lado .recuadro__panel { overflow-y: auto; }
+  .mando { left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); }
+  :root { --libre: 100vw; }
+  .capa .ancla, .capa[data-capa] .ancla { --cx: 50vw; --h: 27vh; --dy: 0vh; top: calc(var(--arriba) + 2vh); }
+  .capa[data-capa="portada"] .ancla { --h: 38vh; top: 30vh; }
+  .capa[data-capa="referencias"] .ancla, .capa[data-capa="cami"] .ancla { --cx: 80vw; --h: 11vh; top: calc(var(--arriba) + 2vh); }
+  .tarjeta-foto { height: 30vh; left: calc(50vw - 30vh * 577 / 727 / 2 - 8vw); top: calc(var(--arriba) + 1vh); padding: 7px; border-radius: 18px; }
+  .tarjeta-foto img { border-radius: 12px; }
+  .onda--ref, .onda--cami { width: 120vw; left: -10vw; top: 2vh; bottom: auto; }
+  .marca-vidal { width: 70px; }
+  .telefono { height: 31vh; left: calc(50vw - 31vh * 9 / 19 / 2 - 8vw); top: calc(var(--arriba) + 2vh); padding: 6px; border-radius: 26px; }
+  .telefono__pantalla { border-radius: 21px; }
+  .telefono__cara { display: none; }
+  .forma--arco { width: 60vw; left: 20vw; height: 52vh; bottom: auto; top: 6vh; }
+  .recuadro__titulo--enorme { font-size: 34px; }
+  .cara { --t: 46px; }
+  .fila__bajada { font-size: 12.5px; }
+}
+@media (max-height: 720px) and (min-width: 761px) {
+  .fila { padding: 5px 2px; }
+  .recuadro__cabeza { padding: 9px 12px 8px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
+}

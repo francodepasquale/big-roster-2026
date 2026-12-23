@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5bb259">
+  <title>Cami Yañez × Vidal · BIG</title>
+  <meta name="claude:search" content="Propuesta comercial interactiva de BIG para Golosinas Vidal: una creadora arma un look inspirado en las golosinas. Se recorre de a un gesto, con una fresa de goma en 3D que viaja entre paradas sobre fondos rosas y verdes: la idea, de la golosina al look, un teléfono con vídeos de referencia, las piezas, el perfil de la creadora y el contacto. Deck web, pitch deck, propuesta de colaboración con influencer.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Propuesta de BIG: Cami Yañez crea un look inspirado en las golosinas Vidal.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{ "imports": { "three": "./assets/vendor/three.module.min.js" } }</script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body class="is-cargando sin-barra" data-parada="portada">
+  <h1 class="sr-only">Cami Yañez × Vidal: la propuesta de BIG.</h1>
+
+  <!-- el recurso de Vidal: la onda del contorno de su logo, como forma plana de fondo -->
+  <svg class="sprite" aria-hidden="true"><defs>
+    <path id="onda" d="M34 46C96 4 168 58 236 40c62-16 92-44 128-36 22 5 30 26 30 52v92c0 30-16 46-44 42-70-10-118 30-196 24-58-4-104 12-132-6C10 200 6 184 6 158V92c0-22 10-34 28-46z"/>
+  </defs></svg>
+
+  <div class="fondos" aria-hidden="true">
+    <div class="fondo fondo--portada" data-fondo="portada"><div class="gomitas" data-gomitas="fresas"></div><svg class="onda onda--halo" viewBox="0 0 400 240"><use href="#onda"/></svg><div class="gotas" data-gotas></div></div>
+    <div class="fondo fondo--idea" data-fondo="idea"><div class="gomitas" data-gomitas="fresas"></div><svg class="onda onda--halo" viewBox="0 0 400 240"><use href="#onda"/></svg></div>
+    <div class="fondo fondo--look" data-fondo="look"><div class="gomitas" data-gomitas="mezcla"></div><svg class="onda onda--look" viewBox="0 0 400 240"><use href="#onda"/></svg></div>
+    <div class="fondo fondo--referencias" data-fondo="referencias"><div class="gomitas" data-gomitas="mezcla"></div><svg class="onda onda--ref" viewBox="0 0 400 240"><use href="#onda"/></svg></div>
+    <div class="fondo fondo--piezas" data-fondo="piezas"><div class="gomitas" data-gomitas="mezcla"></div><svg class="onda onda--piezas" viewBox="0 0 400 240"><use href="#onda"/></svg></div>
+    <div class="fondo fondo--cami" data-fondo="cami"><div class="gomitas" data-gomitas="mezcla"></div><svg class="onda onda--cami" viewBox="0 0 400 240"><use href="#onda"/></svg></div>
+    <div class="fondo fondo--hablamos" data-fondo="hablamos"><div class="gomitas" data-gomitas="fresas"></div><svg class="onda onda--halo" viewBox="0 0 400 240"><use href="#onda"/></svg></div>
+  </div>
+  <div class="revela" aria-hidden="true"></div>
+
+  <!-- el objeto 3D: la fresa de Vidal, en un único lienzo transparente que va y viene entre las anclas -->
+  <canvas class="objeto" aria-hidden="true"></canvas>
+  <div class="estallido" aria-hidden="true" data-estallido></div>
+
+  <!-- la carga: la silueta de la fresa que se llena con la carga real. Sin texto -->
+  <div class="carga" aria-hidden="true">
+    <svg viewBox="0 0 100 130"><defs><clipPath id="silueta"><path d="M50 128C24 116 6 84 8 56c1-12 6-20 14-25l-8-9 16 3 4-14 9 11 7-14 7 14 9-11 4 14 16-3-8 9c8 5 13 13 14 25 2 28-16 60-42 72z"/></clipPath></defs>
+      <g clip-path="url(#silueta)"><rect class="carga__fondo" width="100" height="130"/><rect class="carga__nivel" y="130" width="100" height="130"/></g></svg>
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" data-carga-texto>Cargando</p>
+
+  <header class="barra">
+    <a class="logo vidrio" href="#idea" aria-label="BIG · volver al principio" data-tip="Inicio"><img src="assets/img/big-isologo.svg" alt="" width="98" height="109"></a>
+    <nav class="isla vidrio" aria-label="Capítulos" data-isla></nav>
+    <div class="barra__der">
+      <button class="pdf vidrio" type="button" aria-label="Descargar en PDF" data-tip="Descargar en PDF" data-pdf>
+        <svg class="i" aria-hidden="true"><use href="#i-descargar"/></svg>
+      </button>
+      <button class="sonido vidrio" type="button" aria-pressed="true" aria-label="Sonido" data-tip="Sonido">
+        <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="escenario">
+    <!-- 0 · la portada: la fresa y las golosinas. Sin texto: se agarra y se gira; un toque le hace saltar la corona -->
+    <section class="capa" data-capa="portada" aria-label="Portada">
+      <div class="ancla" data-ancla></div>
+      <button class="sr-only" type="button" data-destapar>Empezar</button>
+    </section>
+
+    <!-- La información va suelta, en formas de golosina: cada dato es un «dedo» de goma con azúcar (la uña lleva el
+         ícono) en los colores de Vidal. Sin recuadros, pero siempre sobre un soporte: nunca texto directo sobre el fondo. -->
+    <!-- 1 · la idea -->
+    <section class="capa" data-capa="idea" aria-labelledby="t-idea">
+      <div class="ancla" data-ancla></div>
+      <div class="zona" data-scroll-libre>
+        <h2 id="t-idea" class="dedo dedo--titulo" style="--d:var(--rosa)"><span class="dedo__una"></span><span class="dedo__texto" data-idea-titulo></span></h2>
+        <!-- el árbol de gominolas: la estructura de la idea. Cada punto va en una guirnalda que lo cruza -->
+        <div class="arbol" data-arbol></div>
+        <ul class="dedos dedos--sin-arbol" data-idea-filas></ul>
+        <div class="zona__pie"><span class="dedo dedo--logo"><img src="assets/img/vidal-logo.png" alt="Vidal" width="96" height="43"></span>
+          <button class="boton-pill" type="button" data-ir="look">El look<svg aria-hidden="true"><use href="#i-flecha"/></svg></button></div>
+      </div>
+    </section>
+
+    <!-- 2 · de la golosina al look -->
+    <section class="capa" data-capa="look" aria-labelledby="t-look">
+      <div class="ancla" data-ancla></div>
+      <div class="zona" data-scroll-libre>
+        <h2 id="t-look" class="dedo dedo--titulo" style="--d:var(--lima)"><span class="dedo__una"></span><span class="dedo__texto" data-look-titulo></span></h2>
+        <ul class="dedos" data-claves></ul>
+        <p class="dedo dedo--nota" style="--d:#fff" data-look-abierto></p>
+        <div class="zona__pie"><button class="boton-pill" type="button" data-ir="referencias">Las referencias<svg aria-hidden="true"><use href="#i-flecha"/></svg></button></div>
+      </div>
+    </section>
+
+    <!-- 3 · las referencias: los vídeos pasan uno por uno en el mismo teléfono -->
+    <section class="capa" data-capa="referencias" aria-labelledby="t-ref">
+      <div class="telefono" data-telefono>
+        <div class="telefono__pantalla" data-pantalla>
+          <div class="telefono__avance" data-avance></div>
+          <video class="telefono__video" playsinline muted loop preload="metadata" data-video></video>
+          <button class="telefono__audio vidrio" type="button" aria-label="Activar el sonido del vídeo" data-tip="Sonido del vídeo" data-audio><svg class="i" aria-hidden="true"><use href="#i-musica"/></svg></button>
+          <span class="telefono__cara" data-pantalla-cara></span>
+        </div>
+      </div>
+      <div class="ancla" data-ancla></div>
+      <div class="zona" data-scroll-libre>
+        <h2 id="t-ref" class="dedo dedo--titulo" style="--d:var(--naranja)"><span class="dedo__una"></span><span class="dedo__texto">Así cuenta Cami un look.</span></h2>
+        <div class="dedos" role="tablist" aria-label="Vídeos de referencia" data-refs></div>
+        <div class="zona__pie"><button class="boton-pill" type="button" data-ir="piezas">Las piezas<svg aria-hidden="true"><use href="#i-flecha"/></svg></button></div>
+      </div>
+    </section>
+
+    <!-- 4 · las piezas -->
+    <section class="capa" data-capa="piezas" aria-labelledby="t-piezas">
+      <div class="ancla" data-ancla></div>
+      <div class="zona" data-scroll-libre>
+        <h2 id="t-piezas" class="dedo dedo--titulo" style="--d:var(--amarillo)"><span class="dedo__una"></span><span class="dedo__texto">Del boceto al look puesto.</span></h2>
+        <ul class="dedos" data-piezas></ul>
+        <div class="zona__pie"><button class="boton-pill" type="button" data-ir="cami">Cami<svg aria-hidden="true"><use href="#i-flecha"/></svg></button></div>
+      </div>
+    </section>
+
+    <!-- 5 · Cami: su foto completa en una tarjeta, y sus cifras -->
+    <section class="capa" data-capa="cami" aria-labelledby="t-cami">
+      <figure class="tarjeta-foto" data-cami-foto></figure>
+      <div class="ancla" data-ancla></div>
+      <div class="zona" data-scroll-libre>
+        <h2 id="t-cami" class="dedo dedo--titulo" style="--d:var(--rosa)"><span class="dedo__una"></span><span class="dedo__texto" data-cami-titulo></span></h2>
+        <ul class="dedos" data-cami-perfil></ul>
+        <div class="zona__pie"><button class="boton-pill" type="button" data-ir="hablamos">¿Hablamos?<svg aria-hidden="true"><use href="#i-flecha"/></svg></button></div>
+      </div>
+    </section>
+
+    <!-- 6 · el cierre: todo junto y un solo botón -->
+    <section class="capa" data-capa="hablamos" aria-labelledby="t-hablamos">
+      <div class="ancla" data-ancla></div>
+      <div class="zona zona--cierre" data-scroll-libre>
+        <h2 id="t-hablamos" class="dedo dedo--titulo dedo--enorme" style="--d:var(--rosa)"><span class="dedo__una"></span><span class="dedo__texto" data-cierre-titulo></span></h2>
+        <ul class="dedos" data-cierre-filas></ul>
+        <div class="zona__pie"><a class="boton-pill" data-mail>Escríbenos<svg aria-hidden="true"><use href="#i-mail"/></svg></a></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mando vidrio" aria-label="Navegación">
+    <button class="redondo" type="button" data-mando="atras" aria-label="Anterior" data-tip="Anterior"><svg aria-hidden="true"><use href="#i-ant"/></svg></button>
+    <button class="redondo mando__sig" type="button" data-mando="adelante" aria-label="Siguiente" data-tip="Siguiente"><svg class="mando__icono" aria-hidden="true"><use href="#i-idea"/></svg><svg aria-hidden="true"><use href="#i-sig"/></svg></button>
+  </nav>
+  <div class="tip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>
